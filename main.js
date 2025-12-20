@@ -179,6 +179,65 @@
   };
 
   /**
+   * Navigation Active State (Scroll Spy)
+   * Highlights the current section in navigation
+   */
+  const ScrollSpy = {
+    ACTIVE_CLASSES: ['text-accent-600', 'dark:text-accent-400', 'font-medium'],
+    INACTIVE_CLASSES: ['text-slate-600', 'dark:text-slate-400'],
+    OFFSET: 100, // pixels from top to trigger section change
+
+    init() {
+      this.sections = document.querySelectorAll('section[id]');
+      this.navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+      if (this.sections.length && this.navLinks.length) {
+        this.bindEvents();
+        this.update(); // Initial check
+      }
+    },
+
+    bindEvents() {
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            this.update();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+    },
+
+    update() {
+      const scrollPos = window.scrollY + this.OFFSET;
+
+      // Find current section
+      let currentSection = '';
+      this.sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+        if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+          currentSection = section.getAttribute('id');
+        }
+      });
+
+      // Update nav links
+      this.navLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href === `#${currentSection}`) {
+          link.classList.remove(...this.INACTIVE_CLASSES);
+          link.classList.add(...this.ACTIVE_CLASSES);
+        } else {
+          link.classList.remove(...this.ACTIVE_CLASSES);
+          link.classList.add(...this.INACTIVE_CLASSES);
+        }
+      });
+    }
+  };
+
+  /**
    * Initialize all modules when DOM is ready
    */
   function init() {
@@ -186,6 +245,7 @@
     MobileMenu.init();
     YearUpdater.init();
     SmoothScroll.init();
+    ScrollSpy.init();
   }
 
   // Run when DOM is ready

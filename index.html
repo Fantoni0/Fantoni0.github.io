@@ -4,6 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <!-- Security Headers (meta tag equivalents for static hosting) -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' https://cdn.tailwindcss.com 'unsafe-inline';
+    style-src 'self' https://fonts.googleapis.com https://cdn.tailwindcss.com 'unsafe-inline';
+    font-src 'self' https://fonts.gstatic.com;
+    img-src 'self' data:;
+    connect-src 'self';
+    frame-ancestors 'none';
+    base-uri 'self';
+    form-action 'self';
+  ">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
   <!-- SEO Meta Tags -->
   <title>Antonio M. Larriba | Cryptography Research Engineer</title>
   <meta name="description" content="Antonio M. Larriba - Cryptography Research Engineer specializing in zero-knowledge proofs, e-voting systems, and privacy-preserving protocols. PhD in Cryptography from Universidad Politécnica de Valencia.">
@@ -170,34 +185,37 @@
           <a href="doc/cv.pdf" download class="text-sm font-medium text-coral-500 dark:text-coral-400 hover:text-coral-600 dark:hover:text-coral-300 transition-colors">CV</a>
         </nav>
 
-        <!-- Theme Toggle -->
-        <button
-          id="theme-toggle"
-          type="button"
-          class="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 dark:focus:ring-offset-dark-base"
-          aria-label="Toggle dark mode"
-        >
-          <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <svg class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
+        <!-- Header Actions -->
+        <div class="flex items-center gap-1 sm:gap-2">
+          <!-- Theme Toggle -->
+          <button
+            id="theme-toggle"
+            type="button"
+            class="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 dark:focus:ring-offset-dark-base"
+            aria-label="Toggle dark mode"
+          >
+            <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
 
-        <!-- Mobile Menu Button -->
-        <button
-          id="mobile-menu-toggle"
-          type="button"
-          class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors focus:outline-none focus:ring-2 focus:ring-accent-500"
-          aria-label="Toggle mobile menu"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-        >
-          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors focus:outline-none focus:ring-2 focus:ring-accent-500"
+            aria-label="Toggle mobile menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <!-- Mobile Navigation -->
@@ -229,6 +247,8 @@
               class="w-32 h-32 rounded-full mx-auto mb-4 object-cover ring-4 ring-accent-100 dark:ring-dark-border"
               width="128"
               height="128"
+              loading="eager"
+              decoding="async"
             >
             <h1 class="text-xl font-bold text-slate-800 dark:text-white mb-1">Antonio M. Larriba</h1>
             <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Cryptography Research Engineer</p>
@@ -267,7 +287,7 @@
                 I received my PhD in cryptography from the
                 <a href="https://www.upv.es/index-en.html" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Universidad Politécnica de Valencia</a>,
                 where I researched electronic voting systems and anonymous identification protocols under the supervision of
-                <a href="http://personales.upv.es/dlopezr/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Damián López Rodríguez</a>
+                <a href="https://personales.upv.es/dlopezr/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Damián López Rodríguez</a>
                 and <a href="https://jsempere.webs.upv.es/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">José M. Sempere</a>
                 in the <a href="https://alfa.webs.upv.es/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">ALFA</a> research group.
               </p>
@@ -415,7 +435,7 @@
               </li>
               <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
                 <span class="text-slate-400">2017</span> - Stance detection at IberEval 2017: A Biased Representation for a Biased Problem - Diego Aineto García & Antonio M. Larriba - IberEval -
-                <a href="http://ceur-ws.org/Vol-1881/StanceCat2017_paper_5.pdf" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Preprint</a>
+                <a href="https://ceur-ws.org/Vol-1881/StanceCat2017_paper_5.pdf" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Preprint</a>
               </li>
             </ul>
           </div>
@@ -437,7 +457,7 @@
               </li>
               <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
                 <span class="text-slate-400">2017</span> - <strong>Master's Thesis</strong> - Character-based Neural Machine Translation - Directors: Francisco Casacuberta Nolla &
-                <a href="http://lvapeab.github.io/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Álvaro Peris Abril</a> -
+                <a href="https://lvapeab.github.io/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Álvaro Peris Abril</a> -
                 <a href="https://riunet.upv.es/handle/10251/89965" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
               </li>
               <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
@@ -594,7 +614,7 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
         <p class="text-sm text-slate-500 dark:text-slate-400">
-          &copy; <span id="current-year">2024</span> Antonio M. Larriba Flor
+          &copy; <span id="current-year">2025</span> Antonio M. Larriba Flor
         </p>
         <div class="flex items-center gap-4">
           <a href="https://www.linkedin.com/in/antoniomlarribaflor/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-accent-600 dark:hover:text-accent-400 transition-colors" aria-label="LinkedIn">
