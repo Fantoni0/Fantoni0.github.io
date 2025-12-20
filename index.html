@@ -78,6 +78,20 @@
               'elevated': '#1a2622',
               'border': '#2a3b35',
             },
+            // Text colors - Light mode (sage-tinted darks)
+            'ink': {
+              'primary': '#1a2e1a',      // Deep forest for headings
+              'secondary': '#3d5a3d',    // Muted forest for body
+              'tertiary': '#5c7a5c',     // Soft sage for captions
+              'muted': '#7a9a7a',        // Light sage for subtle text
+            },
+            // Text colors - Dark mode (warm lights)
+            'chalk': {
+              'primary': '#f0f5f0',      // Warm white for headings
+              'secondary': '#c5d5c5',    // Soft sage-white for body
+              'tertiary': '#9ab59a',     // Muted sage for captions
+              'muted': '#6a8a6a',        // Dimmed sage for subtle text
+            },
             // Accent: Emerald (primary)
             'accent': {
               '50': '#ecfdf5',
@@ -160,7 +174,7 @@
   </script>
 </head>
 
-<body class="bg-light-base dark:bg-dark-base text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+<body class="bg-light-base dark:bg-dark-base text-ink-secondary dark:text-chalk-secondary font-sans antialiased transition-colors duration-300">
   <!-- Skip Link for Accessibility -->
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent-600 focus:text-white focus:rounded-lg focus:outline-none">
     Skip to main content
@@ -171,17 +185,17 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <!-- Logo/Name -->
-        <a href="#" class="text-lg font-semibold text-slate-800 dark:text-white hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
+        <a href="#" class="text-lg font-semibold text-ink-primary dark:text-chalk-primary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
           AML
         </a>
 
         <!-- Navigation -->
         <nav class="hidden md:flex items-center gap-6" aria-label="Main navigation">
-          <a href="#about" class="text-sm text-slate-600 dark:text-slate-400 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">About</a>
-          <a href="#experience" class="text-sm text-slate-600 dark:text-slate-400 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Experience</a>
-          <a href="#publications" class="text-sm text-slate-600 dark:text-slate-400 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Publications</a>
-          <a href="#patents" class="text-sm text-slate-600 dark:text-slate-400 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Patents</a>
-          <a href="#talks" class="text-sm text-slate-600 dark:text-slate-400 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Talks</a>
+          <a href="#about" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">About</a>
+          <a href="#experience" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Experience</a>
+          <a href="#publications" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Publications</a>
+          <a href="#patents" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Patents</a>
+          <a href="#talks" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Talks</a>
           <a href="doc/cv.pdf" download class="text-sm font-medium text-coral-500 dark:text-coral-400 hover:text-coral-600 dark:hover:text-coral-300 transition-colors">CV</a>
         </nav>
 
@@ -191,7 +205,7 @@
           <button
             id="theme-toggle"
             type="button"
-            class="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 dark:focus:ring-offset-dark-base"
+            class="p-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 dark:focus:ring-offset-dark-base"
             aria-label="Toggle dark mode"
           >
             <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -206,7 +220,7 @@
           <button
             id="mobile-menu-toggle"
             type="button"
-            class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors focus:outline-none focus:ring-2 focus:ring-accent-500"
+            class="md:hidden p-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors focus:outline-none focus:ring-2 focus:ring-accent-500"
             aria-label="Toggle mobile menu"
             aria-expanded="false"
             aria-controls="mobile-menu"
@@ -221,11 +235,11 @@
       <!-- Mobile Navigation -->
       <nav id="mobile-menu" class="md:hidden hidden pb-4" aria-label="Mobile navigation">
         <div class="flex flex-col gap-2">
-          <a href="#about" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">About</a>
-          <a href="#experience" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Experience</a>
-          <a href="#publications" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Publications</a>
-          <a href="#patents" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Patents</a>
-          <a href="#talks" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Talks</a>
+          <a href="#about" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">About</a>
+          <a href="#experience" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Experience</a>
+          <a href="#publications" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Publications</a>
+          <a href="#patents" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Patents</a>
+          <a href="#talks" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Talks</a>
           <a href="doc/cv.pdf" download class="px-3 py-2 rounded-lg font-medium text-coral-500 dark:text-coral-400 hover:bg-coral-50 dark:hover:bg-coral-900/20 transition-colors">Download CV</a>
         </div>
       </nav>
@@ -250,25 +264,25 @@
               loading="eager"
               decoding="async"
             >
-            <h1 class="text-xl font-bold text-slate-800 dark:text-white mb-1">Antonio M. Larriba</h1>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Cryptography Research Engineer</p>
+            <h1 class="text-xl font-bold text-ink-primary dark:text-chalk-primary mb-1">Antonio M. Larriba</h1>
+            <p class="text-sm text-ink-secondary dark:text-chalk-tertiary mb-4">Cryptography Research Engineer</p>
 
             <!-- Social Links -->
             <div class="flex justify-center gap-3">
-              <a href="https://www.linkedin.com/in/antoniomlarribaflor/" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg text-slate-500 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors" aria-label="LinkedIn Profile">
+              <a href="https://www.linkedin.com/in/antoniomlarribaflor/" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg text-ink-tertiary hover:text-accent-600 dark:hover:text-accent-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors" aria-label="LinkedIn Profile">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
                 </svg>
               </a>
-              <a href="https://www.researchgate.net/profile/Antonio-Larriba" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg text-slate-500 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors" aria-label="ResearchGate Profile">
+              <a href="https://www.researchgate.net/profile/Antonio-Larriba" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg text-ink-tertiary hover:text-accent-600 dark:hover:text-accent-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors" aria-label="ResearchGate Profile">
                 <span class="font-bold text-sm" aria-hidden="true">RG</span>
               </a>
-              <a href="https://scholar.google.es/citations?user=bKQXy50AAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg text-slate-500 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors" aria-label="Google Scholar Profile">
+              <a href="https://scholar.google.es/citations?user=bKQXy50AAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg text-ink-tertiary hover:text-accent-600 dark:hover:text-accent-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors" aria-label="Google Scholar Profile">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/>
                 </svg>
               </a>
-              <a href="https://github.com/Fantoni0" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg text-slate-500 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors" aria-label="GitHub Profile">
+              <a href="https://github.com/Fantoni0" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg text-ink-tertiary hover:text-accent-600 dark:hover:text-accent-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors" aria-label="GitHub Profile">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
                 </svg>
@@ -280,8 +294,8 @@
         <!-- Bio Card -->
         <div class="md:col-span-2">
           <div class="bg-light-surface dark:bg-dark-surface rounded-2xl p-6 sm:p-8 shadow-sm border border-light-border dark:border-dark-border">
-            <h2 class="text-2xl font-bold text-slate-800 dark:text-white mb-4">About Me</h2>
-            <div class="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+            <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-4">About Me</h2>
+            <div class="space-y-4 text-ink-secondary dark:text-chalk-secondary leading-relaxed">
               <p>
                 I am a Computer Scientist specializing in cryptography and blockchain technology.
                 I received my PhD in cryptography from the
@@ -307,11 +321,11 @@
 
     <!-- Skills Section -->
     <section id="skills" class="mb-16">
-      <h2 class="text-2xl font-bold text-slate-800 dark:text-white mb-6">Skills</h2>
+      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Skills</h2>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- Cryptographic Research - Emerald accent -->
         <div class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border">
-          <h3 class="font-semibold text-slate-800 dark:text-white mb-3">Cryptographic Research</h3>
+          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mb-3">Cryptographic Research</h3>
           <div class="flex flex-wrap gap-2">
             <span class="px-3 py-1 text-sm bg-accent-50 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 rounded-full">Zero-Knowledge</span>
             <span class="px-3 py-1 text-sm bg-accent-50 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 rounded-full">Folding Schemes</span>
@@ -322,7 +336,7 @@
 
         <!-- Research & Development - Coral accent -->
         <div class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border">
-          <h3 class="font-semibold text-slate-800 dark:text-white mb-3">Research & Development</h3>
+          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mb-3">Research & Development</h3>
           <div class="flex flex-wrap gap-2">
             <span class="px-3 py-1 text-sm bg-coral-50 dark:bg-coral-700/20 text-coral-600 dark:text-coral-300 rounded-full">Rust</span>
             <span class="px-3 py-1 text-sm bg-coral-50 dark:bg-coral-700/20 text-coral-600 dark:text-coral-300 rounded-full">Protocol Research</span>
@@ -333,7 +347,7 @@
 
         <!-- Leadership - Golden accent -->
         <div class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border">
-          <h3 class="font-semibold text-slate-800 dark:text-white mb-3">Leadership</h3>
+          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mb-3">Leadership</h3>
           <div class="flex flex-wrap gap-2">
             <span class="px-3 py-1 text-sm bg-golden-50 dark:bg-golden-600/20 text-golden-600 dark:text-golden-300 rounded-full">Team Leadership</span>
             <span class="px-3 py-1 text-sm bg-golden-50 dark:bg-golden-600/20 text-golden-600 dark:text-golden-300 rounded-full">Technical Writing</span>
@@ -345,18 +359,18 @@
 
     <!-- Experience Section -->
     <section id="experience" class="mb-16">
-      <h2 class="text-2xl font-bold text-slate-800 dark:text-white mb-6">Experience</h2>
+      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Experience</h2>
       <div class="space-y-4">
         <!-- Nethermind -->
         <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
             <div>
-              <h3 class="font-semibold text-slate-800 dark:text-white">Cryptography Research Engineer</h3>
+              <h3 class="font-semibold text-ink-primary dark:text-chalk-primary">Cryptography Research Engineer</h3>
               <p class="text-accent-600 dark:text-accent-400">Nethermind</p>
             </div>
-            <span class="text-sm text-slate-500 dark:text-slate-400 whitespace-nowrap">2023 - Present</span>
+            <span class="text-sm text-ink-tertiary dark:text-chalk-tertiary whitespace-nowrap">2023 - Present</span>
           </div>
-          <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300 text-sm">
+          <ul class="list-disc list-inside space-y-1 text-ink-secondary dark:text-chalk-secondary text-sm">
             <li>Research and development of zero-knowledge technology</li>
             <li>Design and implementation of privacy-preserving protocols</li>
             <li>Contributed to the development of folding schemes and ZKML solutions</li>
@@ -367,12 +381,12 @@
         <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
             <div>
-              <h3 class="font-semibold text-slate-800 dark:text-white">Head of Research</h3>
+              <h3 class="font-semibold text-ink-primary dark:text-chalk-primary">Head of Research</h3>
               <p class="text-accent-600 dark:text-accent-400">Advanced Blockchain & Composable Finance</p>
             </div>
-            <span class="text-sm text-slate-500 dark:text-slate-400 whitespace-nowrap">2021 - 2023</span>
+            <span class="text-sm text-ink-tertiary dark:text-chalk-tertiary whitespace-nowrap">2021 - 2023</span>
           </div>
-          <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300 text-sm">
+          <ul class="list-disc list-inside space-y-1 text-ink-secondary dark:text-chalk-secondary text-sm">
             <li>Lead research and development of different bridging solutions</li>
             <li>Managed a small team of researchers and developers</li>
             <li>Performed protocol research on different blockchains</li>
@@ -383,12 +397,12 @@
         <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
             <div>
-              <h3 class="font-semibold text-slate-800 dark:text-white">PhD Researcher</h3>
+              <h3 class="font-semibold text-ink-primary dark:text-chalk-primary">PhD Researcher</h3>
               <p class="text-accent-600 dark:text-accent-400">Universidad Politécnica de Valencia</p>
             </div>
-            <span class="text-sm text-slate-500 dark:text-slate-400 whitespace-nowrap">2017 - 2023</span>
+            <span class="text-sm text-ink-tertiary dark:text-chalk-tertiary whitespace-nowrap">2017 - 2023</span>
           </div>
-          <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300 text-sm">
+          <ul class="list-disc list-inside space-y-1 text-ink-secondary dark:text-chalk-secondary text-sm">
             <li>Developed novel cryptographic protocols for e-voting and anonymous authentication</li>
             <li>Published multiple research papers in top-tier cryptography journals</li>
             <li>Supervised undergraduate and master's theses</li>
@@ -399,42 +413,42 @@
 
     <!-- Publications Section -->
     <section id="publications" class="mb-16">
-      <h2 class="text-2xl font-bold text-slate-800 dark:text-white mb-6">Publications</h2>
+      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Publications</h2>
       <div class="space-y-4">
         <!-- Journal Articles -->
         <details class="group bg-light-surface dark:bg-dark-surface rounded-xl shadow-sm border border-light-border dark:border-dark-border overflow-hidden">
           <summary class="flex items-center justify-between p-5 cursor-pointer hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">
-            <span class="font-semibold text-slate-800 dark:text-white">Journal Articles</span>
-            <svg class="w-5 h-5 text-slate-400 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <span class="font-semibold text-ink-primary dark:text-chalk-primary">Journal Articles</span>
+            <svg class="w-5 h-5 text-ink-muted transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
           </summary>
           <div class="px-5 pb-5">
-            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+            <ul class="space-y-3 text-sm text-ink-secondary dark:text-chalk-secondary">
               <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-slate-400">2023</span> - Study and Automatic Translation of Toki Pona - Pablo Baggetto, Damián López, Antonio M. Larriba -
+                <span class="text-ink-muted">2023</span> - Study and Automatic Translation of Toki Pona - Pablo Baggetto, Damián López, Antonio M. Larriba -
                 <a href="https://link.springer.com/chapter/10.1007/978-3-031-36616-1_52" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
               </li>
               <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-slate-400">2022</span> - How to Grant Anonymous Access - Antonio M. Larriba, Damián López - IEEE Transactions on Information Forensics and Security -
+                <span class="text-ink-muted">2022</span> - How to Grant Anonymous Access - Antonio M. Larriba, Damián López - IEEE Transactions on Information Forensics and Security -
                 <a href="https://www.researchgate.net/publication/366144662_How_to_Grant_Anonymous_Access" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Preprint</a>
                 <a href="https://github.com/Fantoni0/ara2" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Code</a>
               </li>
               <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-slate-400">2022</span> - SUVS: Secure Unencrypted Voting Scheme - Antonio M. Larriba, Damián López - Informatica -
+                <span class="text-ink-muted">2022</span> - SUVS: Secure Unencrypted Voting Scheme - Antonio M. Larriba, Damián López - Informatica -
                 <a href="https://www.researchgate.net/publication/366072785_SUVS_Secure_Unencrypted_Voting_Scheme" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
               </li>
               <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-slate-400">2021</span> - Distributed Trust, a Blockchain Election Scheme - Antonio M. Larriba, Aleix Cerdà i Cucó, José M. Sempere & Damián López - Informatica -
+                <span class="text-ink-muted">2021</span> - Distributed Trust, a Blockchain Election Scheme - Antonio M. Larriba, Aleix Cerdà i Cucó, José M. Sempere & Damián López - Informatica -
                 <a href="https://www.researchgate.net/publication/349132615_Distributed_Trust_a_Blockchain_Election_Scheme" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Preprint</a>
                 <a href="https://github.com/Fantoni0/RingCTPerformance" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Code</a>
               </li>
               <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-slate-400">2020</span> - A two authorities electronic vote scheme - Antonio M. Larriba, José M. Sempere & Damián López - Computers & Security -
+                <span class="text-ink-muted">2020</span> - A two authorities electronic vote scheme - Antonio M. Larriba, José M. Sempere & Damián López - Computers & Security -
                 <a href="https://www.researchgate.net/publication/342431273_A_two_authorities_electronic_vote_scheme" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Preprint</a>
               </li>
               <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-slate-400">2017</span> - Stance detection at IberEval 2017: A Biased Representation for a Biased Problem - Diego Aineto García & Antonio M. Larriba - IberEval -
+                <span class="text-ink-muted">2017</span> - Stance detection at IberEval 2017: A Biased Representation for a Biased Problem - Diego Aineto García & Antonio M. Larriba - IberEval -
                 <a href="https://ceur-ws.org/Vol-1881/StanceCat2017_paper_5.pdf" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Preprint</a>
               </li>
             </ul>
@@ -444,24 +458,24 @@
         <!-- Theses -->
         <details class="group bg-light-surface dark:bg-dark-surface rounded-xl shadow-sm border border-light-border dark:border-dark-border overflow-hidden">
           <summary class="flex items-center justify-between p-5 cursor-pointer hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">
-            <span class="font-semibold text-slate-800 dark:text-white">Theses</span>
-            <svg class="w-5 h-5 text-slate-400 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <span class="font-semibold text-ink-primary dark:text-chalk-primary">Theses</span>
+            <svg class="w-5 h-5 text-ink-muted transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
           </summary>
           <div class="px-5 pb-5">
-            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+            <ul class="space-y-3 text-sm text-ink-secondary dark:text-chalk-secondary">
               <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-slate-400">2023</span> - <strong>Doctoral Thesis</strong> - Distributed Cryptographic Protocols - Directors: Damián López Rodríguez & José María Sempere Luna -
+                <span class="text-ink-muted">2023</span> - <strong>Doctoral Thesis</strong> - Distributed Cryptographic Protocols - Directors: Damián López Rodríguez & José María Sempere Luna -
                 <a href="https://riunet.upv.es/bitstream/handle/10251/198106/Larriba%20-%20Distributed%20Cryptographic%20Protocols.pdf?sequence=4" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
               </li>
               <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-slate-400">2017</span> - <strong>Master's Thesis</strong> - Character-based Neural Machine Translation - Directors: Francisco Casacuberta Nolla &
+                <span class="text-ink-muted">2017</span> - <strong>Master's Thesis</strong> - Character-based Neural Machine Translation - Directors: Francisco Casacuberta Nolla &
                 <a href="https://lvapeab.github.io/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Álvaro Peris Abril</a> -
                 <a href="https://riunet.upv.es/handle/10251/89965" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
               </li>
               <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-slate-400">2016</span> - <strong>Bachelor's Thesis</strong> - Design, implementation and evaluation of update mechanism for distributed system based on passive replication - Director:
+                <span class="text-ink-muted">2016</span> - <strong>Bachelor's Thesis</strong> - Design, implementation and evaluation of update mechanism for distributed system based on passive replication - Director:
                 <a href="https://dialnet.unirioja.es/servlet/autor?codigo=571740" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Francisco Daniel Muñoz Escoí</a> -
                 <a href="https://riunet.upv.es/handle/10251/68601" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
                 <a href="https://github.com/Fantoni0/Proyecto" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Code</a>
@@ -473,26 +487,26 @@
         <!-- Directed Research Works -->
         <details class="group bg-light-surface dark:bg-dark-surface rounded-xl shadow-sm border border-light-border dark:border-dark-border overflow-hidden">
           <summary class="flex items-center justify-between p-5 cursor-pointer hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">
-            <span class="font-semibold text-slate-800 dark:text-white">Directed Research Works</span>
-            <svg class="w-5 h-5 text-slate-400 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <span class="font-semibold text-ink-primary dark:text-chalk-primary">Directed Research Works</span>
+            <svg class="w-5 h-5 text-ink-muted transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
           </summary>
           <div class="px-5 pb-5 space-y-4">
             <!-- Bachelor's Theses -->
             <div>
-              <h4 class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wide">Bachelor's Theses (TFGs)</h4>
-              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
-                <li class="pl-4 border-l-2 border-slate-200 dark:border-slate-700">
-                  <span class="text-slate-400">2023</span> - Implementación distribuida de un protocolo de voto electrónico - Óscar Roselló Ibáñez -
+              <h4 class="text-sm font-medium text-ink-tertiary dark:text-chalk-tertiary mb-2 uppercase tracking-wide">Bachelor's Theses (TFGs)</h4>
+              <ul class="space-y-2 text-sm text-ink-secondary dark:text-chalk-secondary">
+                <li class="pl-4 border-l-2 border-light-border dark:border-dark-border">
+                  <span class="text-ink-muted">2023</span> - Implementación distribuida de un protocolo de voto electrónico - Óscar Roselló Ibáñez -
                   <a href="https://riunet.upv.es/bitstream/handle/10251/197197/Rosello%20-%20Implementacion%20distribuida%20de%20un%20protocolo%20de%20voto%20electronico.pdf?sequence=1&isAllowed=y" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
                 </li>
-                <li class="pl-4 border-l-2 border-slate-200 dark:border-slate-700">
-                  <span class="text-slate-400">2022</span> - Study and automatic translation of a language with limited resources - José Pablo Baggetto Chamero -
+                <li class="pl-4 border-l-2 border-light-border dark:border-dark-border">
+                  <span class="text-ink-muted">2022</span> - Study and automatic translation of a language with limited resources - José Pablo Baggetto Chamero -
                   <a href="https://riunet.upv.es/bitstream/handle/10251/185062/Baggetto%20-%20Study%20and%20automatic%20translation%20of%20a%20language%20with%20limited%20resources.pdf?sequence=1&isAllowed=y" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
                 </li>
-                <li class="pl-4 border-l-2 border-slate-200 dark:border-slate-700">
-                  <span class="text-slate-400">2020</span> - An e-voting scheme based on Blockchain - Aleix Cerdà i Cucó -
+                <li class="pl-4 border-l-2 border-light-border dark:border-dark-border">
+                  <span class="text-ink-muted">2020</span> - An e-voting scheme based on Blockchain - Aleix Cerdà i Cucó -
                   <a href="https://riunet.upv.es/bitstream/handle/10251/150385/Cerd%c3%a0%20-%20Un%20sistema%20de%20voto%20electr%c3%b3nico%20basado%20en%20la%20tecnolog%c3%ada%20blockchain.pdf?sequence=1&isAllowed=y" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
                 </li>
               </ul>
@@ -500,10 +514,10 @@
 
             <!-- Master's Theses -->
             <div>
-              <h4 class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wide">Master's Theses</h4>
-              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
-                <li class="pl-4 border-l-2 border-slate-200 dark:border-slate-700">
-                  <span class="text-slate-400">2023</span> - Interfaz web 3.0 para un protocolo de voto electrónico desplegado en blockchain - Héctor González Campos -
+              <h4 class="text-sm font-medium text-ink-tertiary dark:text-chalk-tertiary mb-2 uppercase tracking-wide">Master's Theses</h4>
+              <ul class="space-y-2 text-sm text-ink-secondary dark:text-chalk-secondary">
+                <li class="pl-4 border-l-2 border-light-border dark:border-dark-border">
+                  <span class="text-ink-muted">2023</span> - Interfaz web 3.0 para un protocolo de voto electrónico desplegado en blockchain - Héctor González Campos -
                   <a href="https://riunet.upv.es/bitstream/handle/10251/198269/Gonzalez%20-%20Interfaz%20web%2030%20para%20un%20protocolo%20de%20voto%20electronico%20desplegado%20en%20blockchain.pdf?sequence=1&isAllowed=y" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
                 </li>
               </ul>
@@ -515,25 +529,25 @@
 
     <!-- Patents Section -->
     <section id="patents" class="mb-16">
-      <h2 class="text-2xl font-bold text-slate-800 dark:text-white mb-6">Patents</h2>
+      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Patents</h2>
       <div class="grid sm:grid-cols-2 gap-4">
         <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border">
-          <span class="text-sm text-slate-400">2021</span>
-          <h3 class="font-semibold text-slate-800 dark:text-white mt-1 mb-2">Distributed Registration Method for Anonymous Access</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mb-2">Antonio M. Larriba & Damián López</p>
+          <span class="text-sm text-ink-muted">2021</span>
+          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mt-1 mb-2">Distributed Registration Method for Anonymous Access</h3>
+          <p class="text-sm text-ink-secondary dark:text-chalk-secondary mb-2">Antonio M. Larriba & Damián López</p>
           <div class="flex items-center gap-2 text-xs">
             <span class="px-2 py-1 bg-golden-50 dark:bg-golden-600/20 text-golden-600 dark:text-golden-300 rounded">Published</span>
-            <span class="text-slate-400">Application: 202130890</span>
+            <span class="text-ink-muted">Application: 202130890</span>
           </div>
         </article>
 
         <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border">
-          <span class="text-sm text-slate-400">2021</span>
-          <h3 class="font-semibold text-slate-800 dark:text-white mt-1 mb-2">Electronic Voting Control Method</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mb-2">Antonio M. Larriba & Damián López</p>
+          <span class="text-sm text-ink-muted">2021</span>
+          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mt-1 mb-2">Electronic Voting Control Method</h3>
+          <p class="text-sm text-ink-secondary dark:text-chalk-secondary mb-2">Antonio M. Larriba & Damián López</p>
           <div class="flex items-center gap-2 text-xs">
             <span class="px-2 py-1 bg-golden-50 dark:bg-golden-600/20 text-golden-600 dark:text-golden-300 rounded">Published</span>
-            <span class="text-slate-400">Application: 202131209</span>
+            <span class="text-ink-muted">Application: 202131209</span>
           </div>
         </article>
       </div>
@@ -541,12 +555,12 @@
 
     <!-- Talks Section -->
     <section id="talks" class="mb-16">
-      <h2 class="text-2xl font-bold text-slate-800 dark:text-white mb-6">Talks & Seminars</h2>
+      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Talks & Seminars</h2>
       <div class="grid sm:grid-cols-2 gap-4">
         <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border group hover:border-accent-300 dark:hover:border-accent-600 transition-colors">
-          <span class="text-sm text-slate-400">2021</span>
-          <h3 class="font-semibold text-slate-800 dark:text-white mt-1 mb-1">Cryptography & Blockchain</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">Master's Degree in Cybersecurity and Cyberintelligence</p>
+          <span class="text-sm text-ink-muted">2021</span>
+          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mt-1 mb-1">Cryptography & Blockchain</h3>
+          <p class="text-sm text-ink-tertiary dark:text-chalk-tertiary mb-3">Master's Degree in Cybersecurity and Cyberintelligence</p>
           <a href="doc/pres_criptography_blockchain.pdf" download class="inline-flex items-center gap-1 text-sm text-coral-500 dark:text-coral-400 hover:underline">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -556,9 +570,9 @@
         </article>
 
         <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border group hover:border-accent-300 dark:hover:border-accent-600 transition-colors">
-          <span class="text-sm text-slate-400">2021</span>
-          <h3 class="font-semibold text-slate-800 dark:text-white mt-1 mb-1">DEFI LAB: Blockchain, DeFi & Friends</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">ABAG & Etsinf Seminar</p>
+          <span class="text-sm text-ink-muted">2021</span>
+          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mt-1 mb-1">DEFI LAB: Blockchain, DeFi & Friends</h3>
+          <p class="text-sm text-ink-tertiary dark:text-chalk-tertiary mb-3">ABAG & Etsinf Seminar</p>
           <a href="doc/pres_block_intro.pdf" download class="inline-flex items-center gap-1 text-sm text-coral-500 dark:text-coral-400 hover:underline">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -568,9 +582,9 @@
         </article>
 
         <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border group hover:border-accent-300 dark:hover:border-accent-600 transition-colors">
-          <span class="text-sm text-slate-400">2021</span>
-          <h3 class="font-semibold text-slate-800 dark:text-white mt-1 mb-1">Secure E-voting Protocols</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">VRAIN Seminars</p>
+          <span class="text-sm text-ink-muted">2021</span>
+          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mt-1 mb-1">Secure E-voting Protocols</h3>
+          <p class="text-sm text-ink-tertiary dark:text-chalk-tertiary mb-3">VRAIN Seminars</p>
           <a href="doc/pres_evoting.pdf" download class="inline-flex items-center gap-1 text-sm text-coral-500 dark:text-coral-400 hover:underline">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -580,9 +594,9 @@
         </article>
 
         <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border group hover:border-accent-300 dark:hover:border-accent-600 transition-colors">
-          <span class="text-sm text-slate-400">2018</span>
-          <h3 class="font-semibold text-slate-800 dark:text-white mt-1 mb-1">Character-based Neural Machine Translation</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">V Meeting of PhD Students UPV</p>
+          <span class="text-sm text-ink-muted">2018</span>
+          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mt-1 mb-1">Character-based Neural Machine Translation</h3>
+          <p class="text-sm text-ink-tertiary dark:text-chalk-tertiary mb-3">V Meeting of PhD Students UPV</p>
           <a href="doc/pres_char_based_nmt.pdf" download class="inline-flex items-center gap-1 text-sm text-coral-500 dark:text-coral-400 hover:underline">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -613,21 +627,21 @@
   <footer class="border-t border-light-border dark:border-dark-border py-8">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p class="text-sm text-slate-500 dark:text-slate-400">
+        <p class="text-sm text-ink-tertiary dark:text-chalk-tertiary">
           &copy; <span id="current-year">2025</span> Antonio M. Larriba Flor
         </p>
         <div class="flex items-center gap-4">
-          <a href="https://www.linkedin.com/in/antoniomlarribaflor/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-accent-600 dark:hover:text-accent-400 transition-colors" aria-label="LinkedIn">
+          <a href="https://www.linkedin.com/in/antoniomlarribaflor/" target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-accent-600 dark:hover:text-accent-400 transition-colors" aria-label="LinkedIn">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
             </svg>
           </a>
-          <a href="https://github.com/Fantoni0" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-accent-600 dark:hover:text-accent-400 transition-colors" aria-label="GitHub">
+          <a href="https://github.com/Fantoni0" target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-accent-600 dark:hover:text-accent-400 transition-colors" aria-label="GitHub">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
             </svg>
           </a>
-          <a href="https://scholar.google.es/citations?user=bKQXy50AAAAJ" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-accent-600 dark:hover:text-accent-400 transition-colors" aria-label="Google Scholar">
+          <a href="https://scholar.google.es/citations?user=bKQXy50AAAAJ" target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-accent-600 dark:hover:text-accent-400 transition-colors" aria-label="Google Scholar">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/>
             </svg>
@@ -640,7 +654,7 @@
   <!-- Templates -->
   <template id="publication-item">
     <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-      <span class="year text-slate-400"></span> -
+      <span class="year text-ink-muted"></span> -
       <span class="title"></span> -
       <span class="authors"></span>
       <span class="links"></span>

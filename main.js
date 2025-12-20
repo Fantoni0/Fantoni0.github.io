@@ -184,7 +184,7 @@
    */
   const ScrollSpy = {
     ACTIVE_CLASSES: ['text-accent-600', 'dark:text-accent-400', 'font-medium'],
-    INACTIVE_CLASSES: ['text-slate-600', 'dark:text-slate-400'],
+    INACTIVE_CLASSES: ['text-ink-secondary', 'dark:text-chalk-tertiary'],
     OFFSET: 100, // pixels from top to trigger section change
 
     init() {
