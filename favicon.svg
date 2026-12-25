@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#4f46e5"/>
-  <text x="16" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">AL</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <style>
+    path { fill: #000 }
+    @media (prefers-color-scheme: dark) { path { fill: #fff } }
+  </style>
+  <path d="M5 0h1v1h-1zM14 0h1v1h-1zM4 1h12v1h-12zM4 2h2v1h-2zM13 2h2v1h-2zM3 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM1 4h2v1h-2zM10 4h2v1h-2zM14 4h1v1h-1zM0 5h12v1h-12zM14 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM10 10h1v1h-1zM13 10h3v1h-3zM1 11h1v1h-1zM10 11h1v1h-1zM13 11h2v1h-2zM1 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM1 13h1v1h-1zM10 13h2v1h-2zM0 14h12v1h-12zM1 15h1v1h-1zM10 15h1v1h-1z"/>
 </svg>
