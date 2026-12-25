@@ -9,8 +9,8 @@
 
   <!-- SEO Meta Tags -->
   <title>Antonio M. Larriba | Cryptography Research Engineer</title>
-  <meta name="description" content="Antonio M. Larriba - Cryptography Research Engineer specializing in zero-knowledge proofs, e-voting systems, and privacy-preserving protocols. PhD in Cryptography from Universidad Politécnica de Valencia.">
-  <meta name="keywords" content="cryptography, zero-knowledge proofs, blockchain, e-voting, privacy, research, PhD">
+  <meta name="description" content="Antonio M. Larriba, cryptography research engineer at Nethermind. Zero-knowledge proofs, privacy protocols, electronic voting and post-quantum security, from the paper to the code.">
+  <meta name="keywords" content="applied cryptography, zero-knowledge proofs, folding schemes, privacy protocols, electronic voting, post-quantum cryptography, PQAI, Rust">
   <meta name="author" content="Antonio M. Larriba">
   <link rel="canonical" href="https://fantoni0.github.io/">
 
@@ -18,14 +18,14 @@
   <meta property="og:title" content="Antonio M. Larriba | Cryptography Research Engineer">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fantoni0.github.io/">
-  <meta property="og:description" content="Cryptography Research Engineer specializing in zero-knowledge proofs, e-voting systems, and privacy-preserving protocols.">
+  <meta property="og:description" content="Cryptography research engineer at Nethermind. Zero-knowledge proofs, privacy protocols, electronic voting and post-quantum security, from the paper to the code.">
   <meta property="og:image" content="https://fantoni0.github.io/imgs/me.jpeg">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Antonio M. Larriba | Cryptography Research Engineer">
-  <meta name="twitter:description" content="Cryptography Research Engineer specializing in zero-knowledge proofs, e-voting systems, and privacy-preserving protocols.">
+  <meta name="twitter:description" content="Cryptography research engineer at Nethermind. Zero-knowledge proofs, privacy protocols, electronic voting and post-quantum security, from the paper to the code.">
   <meta name="twitter:image" content="https://fantoni0.github.io/imgs/me.jpeg">
 
   <!-- Favicons -->
@@ -51,7 +51,7 @@
     },
     "alumniOf": {
       "@type": "CollegeOrUniversity",
-      "name": "Universidad Politécnica de Valencia"
+      "name": "Universitat Politècnica de València"
     },
     "url": "https://fantoni0.github.io/",
     "sameAs": [
@@ -60,7 +60,7 @@
       "https://scholar.google.es/citations?user=bKQXy50AAAAJ",
       "https://www.researchgate.net/profile/Antonio-Larriba"
     ],
-    "knowsAbout": ["Cryptography", "Zero-Knowledge Proofs", "E-Voting", "Blockchain", "Privacy"]
+    "knowsAbout": ["Applied Cryptography", "Zero-Knowledge Proofs", "Folding Schemes", "Privacy Protocols", "Electronic Voting", "Post-Quantum Cryptography"]
   }
   </script>
 </head>
@@ -83,6 +83,8 @@
         <!-- Navigation -->
         <nav class="hidden md:flex items-center gap-6" aria-label="Main navigation">
           <a href="#about" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">About</a>
+          <a href="#work" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Work</a>
+          <a href="#pqai" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">PQAI</a>
           <a href="#experience" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Experience</a>
           <a href="#publications" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Publications</a>
           <a href="#patents" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Patents</a>
@@ -127,6 +129,8 @@
       <nav id="mobile-menu" class="md:hidden hidden pb-4" aria-label="Mobile navigation">
         <div class="flex flex-col gap-2">
           <a href="#about" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">About</a>
+          <a href="#work" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Work</a>
+          <a href="#pqai" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">PQAI</a>
           <a href="#experience" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Experience</a>
           <a href="#publications" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Publications</a>
           <a href="#patents" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Patents</a>
@@ -185,65 +189,155 @@
         <!-- Bio Card -->
         <div class="md:col-span-2">
           <div class="bg-light-surface dark:bg-dark-surface rounded-2xl p-6 sm:p-8 shadow-sm border border-light-border dark:border-dark-border">
-            <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-4">About Me</h2>
+            <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-4">About</h2>
             <div class="space-y-4 text-ink-secondary dark:text-chalk-secondary leading-relaxed">
-              <p>
-                I am a Computer Scientist specializing in cryptography and blockchain technology.
-                I received my PhD in cryptography from the
-                <a href="https://www.upv.es/index-en.html" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Universidad Politécnica de Valencia</a>,
-                where I researched electronic voting systems and anonymous identification protocols under the supervision of
-                <a href="https://personales.upv.es/dlopezr/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Damián López Rodríguez</a>
-                and <a href="https://jsempere.webs.upv.es/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">José M. Sempere</a>
-                in the <a href="https://alfa.webs.upv.es/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">ALFA</a> research group.
-              </p>
-              <p>
-                Currently, I work as a Cryptography Research Engineer at
-                <a href="https://www.nethermind.com/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Nethermind</a>,
-                focusing on zero-knowledge technology and privacy-preserving solutions.
-              </p>
-              <p>
-                My research interests include cryptography, e-voting, privacy, and blockchain.
-              </p>
+              <p>I design <strong class="font-semibold text-ink-primary dark:text-chalk-primary">privacy protocols</strong> and I build them. My work sits between the paper and the codebase: I start from the cryptography and turn it into circuits, smart contracts and Rust that other people can run.</p>
+              <p>Since 2023 I have been a <strong class="font-semibold text-ink-primary dark:text-chalk-primary">Cryptography Research Engineer</strong> at <a href="https://www.nethermind.com/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Nethermind</a>. I work on <a href="#work" class="text-accent-600 dark:text-accent-400 hover:underline">Stellar Private Payments</a>, a shielded pool where transfers stay confidential and compliance rules still apply. Before that I worked on folding schemes, first over lattices and then for neural network inference.</p>
+              <p>I did my <strong class="font-semibold text-ink-primary dark:text-chalk-primary">PhD</strong> at the <a href="https://www.upv.es/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Universitat Politècnica de València</a>, in the <a href="https://alfa.webs.upv.es/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">ALFA</a> group, supervised by <a href="https://personales.upv.es/dlopezr/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Damián López</a> and <a href="https://jsempere.webs.upv.es/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">José M. Sempere</a>. The question behind it was how people can vote, or get access to a service, when no single authority deserves all the trust.</p>
+              <p>Today I am most interested in <strong class="font-semibold text-ink-primary dark:text-chalk-primary">PQAI</strong>: cryptography that holds against quantum computers and against AI-assisted cryptanalysis. <a href="#pqai" class="text-accent-600 dark:text-accent-400 hover:underline">Below</a> I explain why these are two different problems.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="mb-16">
-      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Skills</h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Cryptographic Research - Emerald accent -->
-        <div class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border">
-          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mb-3">Cryptographic Research</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 text-sm bg-accent-50 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 rounded-full">Zero-Knowledge</span>
-            <span class="px-3 py-1 text-sm bg-accent-50 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 rounded-full">Folding Schemes</span>
-            <span class="px-3 py-1 text-sm bg-accent-50 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 rounded-full">ZKML</span>
-            <span class="px-3 py-1 text-sm bg-accent-50 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 rounded-full">Homomorphic Crypto</span>
+    <!-- Work Section -->
+    <section id="work" class="mb-16">
+      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Selected work</h2>
+      <p class="-mt-3 mb-6 text-ink-secondary dark:text-chalk-secondary">What each project is, and my part in it.</p>
+      <div class="space-y-4">
+        <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
+            <h3 class="font-semibold text-ink-primary dark:text-chalk-primary">Stellar Private Payments</h3>
+            <span class="text-sm text-ink-tertiary dark:text-chalk-tertiary whitespace-nowrap">Since 2025</span>
           </div>
-        </div>
+          <div class="space-y-4 text-ink-secondary dark:text-chalk-secondary leading-relaxed">
+            <p>A shielded pool for the Stellar network, commissioned by the Stellar Development Foundation. Inside the pool, amounts and counterparties stay hidden. Each transaction still proves that its user is on the allow list and not on the block list.</p>
+            <p>I work across the stack: the Circom circuits, the Soroban contracts, the client that proves in the browser, selective disclosure and viewing keys. It is a developer preview on the Stellar testnet, open source and not audited.</p>
+          </div>
+          <p class="mt-4 flex flex-wrap gap-4 text-sm">
+            <a href="https://www.nethermind.io/blog/stellar-private-payments-confidential-and-compliant-transfers-on-public-rails" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Article</a>
+            <a href="https://github.com/NethermindEth/stellar-private-payments" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Code</a>
+            <a href="https://nethermindeth.github.io/stellar-private-payments/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Demo</a>
+          </p>
+        </article>
+        <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
+            <h3 class="font-semibold text-ink-primary dark:text-chalk-primary">Folding for verifiable inference</h3>
+            <span class="text-sm text-ink-tertiary dark:text-chalk-tertiary whitespace-nowrap">2025</span>
+          </div>
+          <div class="space-y-4 text-ink-secondary dark:text-chalk-secondary leading-relaxed">
+            <p>A fork of the <a href="https://github.com/privacy-scaling-explorations/sonobe" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Sonobe</a> library with a folding scheme for matrix products, the core operation of neural network inference. The goal is to prove that an output comes from a given model.</p>
+            <p>I implemented the matrix folding scheme, and compared Hyrax and Pedersen as commitments for the matrices.</p>
+          </div>
+          <p class="mt-4 flex flex-wrap gap-4 text-sm">
+            <a href="https://github.com/NethermindEth/sonobe" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Code</a>
+          </p>
+        </article>
+        <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
+            <h3 class="font-semibold text-ink-primary dark:text-chalk-primary">LatticeFold in Rust</h3>
+            <span class="text-sm text-ink-tertiary dark:text-chalk-tertiary whitespace-nowrap">2024</span>
+          </div>
+          <div class="space-y-4 text-ink-secondary dark:text-chalk-secondary leading-relaxed">
+            <p>A proof of concept of LatticeFold, the folding scheme by Dan Boneh and Binyi Chen. It rests on lattice assumptions where earlier schemes need discrete logarithms, so it is a candidate for recursive proofs that resist quantum computers.</p>
+            <p>I wrote tests, and the benchmarks of its linearization, decomposition and folding steps.</p>
+          </div>
+          <p class="mt-4 flex flex-wrap gap-4 text-sm">
+            <a href="https://eprint.iacr.org/2024/257" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Paper</a>
+            <a href="https://github.com/NethermindEth/latticefold" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Code</a>
+          </p>
+        </article>
+        <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
+            <h3 class="font-semibold text-ink-primary dark:text-chalk-primary">Anonymous access</h3>
+            <span class="text-sm text-ink-tertiary dark:text-chalk-tertiary whitespace-nowrap">2022</span>
+          </div>
+          <div class="space-y-4 text-ink-secondary dark:text-chalk-secondary leading-relaxed">
+            <p>Three protocols that share the power to grant anonymous access among competing authorities. No subset of them can forge or alter an access token, and two of the protocols resist quantum computers.</p>
+            <p>I designed them with Damián López, and wrote the proof of concept.</p>
+          </div>
+          <p class="mt-4 flex flex-wrap gap-4 text-sm">
+            <a href="https://doi.org/10.1109/TIFS.2022.3226561" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Paper</a>
+            <a href="https://github.com/Fantoni0/ara2" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Code</a>
+          </p>
+        </article>
+        <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
+            <h3 class="font-semibold text-ink-primary dark:text-chalk-primary">Electronic voting</h3>
+            <span class="text-sm text-ink-tertiary dark:text-chalk-tertiary whitespace-nowrap">2020 to 2026</span>
+          </div>
+          <div class="space-y-4 text-ink-secondary dark:text-chalk-secondary leading-relaxed">
+            <p>Six years on one question: whom do we have to trust to count a vote? The <a href="https://doi.org/10.1016/j.cose.2020.101940" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">first scheme</a> needs two authorities that never share information. The <a href="https://doi.org/10.15388/20-INFOR440" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">second</a> makes the political parties partners in the election, on a public blockchain.</p>
+            <p><a href="https://doi.org/10.15388/22-INFOR503" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">SUVS</a> hides each vote by splitting it among those parties, without encryption. The most recent, <a href="https://doi.org/10.15388/25-INFOR616" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">DiReCT</a>, identifies who is at fault when a voter is blocked or a ballot is refused.</p>
+          </div>
+        </article>
+      </div>
+    </section>
 
-        <!-- Research & Development - Coral accent -->
-        <div class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border">
-          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mb-3">Research & Development</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 text-sm bg-coral-50 dark:bg-coral-700/20 text-coral-600 dark:text-coral-300 rounded-full">Rust</span>
-            <span class="px-3 py-1 text-sm bg-coral-50 dark:bg-coral-700/20 text-coral-600 dark:text-coral-300 rounded-full">Protocol Research</span>
-            <span class="px-3 py-1 text-sm bg-coral-50 dark:bg-coral-700/20 text-coral-600 dark:text-coral-300 rounded-full">E-voting Systems</span>
-            <span class="px-3 py-1 text-sm bg-coral-50 dark:bg-coral-700/20 text-coral-600 dark:text-coral-300 rounded-full">Privacy Solutions</span>
+    <!-- PQAI Section -->
+    <section id="pqai" class="mb-16">
+      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Cryptography for two attackers</h2>
+      <div class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
+        <div class="space-y-4 text-ink-secondary dark:text-chalk-secondary leading-relaxed">
+          <p>For years, preparing cryptography for the future meant preparing for a quantum computer. In 2026 a second attacker became real: ordinary computers, with AI looking for better algorithms. <a href="https://blog.ethereum.org/2026/11/23/pqai-0" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">PQAI</a> names the goal of holding against both, post-quantum and post-AI security.</p>
+          <ul class="list-disc pl-5 space-y-3">
+            <li><strong class="font-semibold text-ink-primary dark:text-chalk-primary">The quantum attacker</strong> needs a large, error-corrected machine that nobody has built yet. With one, elliptic curves, pairings and RSA fall. Hash functions and the NIST lattice standards are expected to hold.</li>
+            <li><strong class="font-semibold text-ink-primary dark:text-chalk-primary">The AI-assisted attacker</strong> improves the attack itself, so it can reach any scheme with structure to exploit. In July 2026, researchers using an AI model <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">halved the effective key size</a> of HAWK, a candidate post-quantum signature. Its designers withdrew it the next day.</li>
+          </ul>
+          <p>A scheme can pass the first test and fail the second. The ground can also move without an explanation: in December 2026 the Ethereum Foundation <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">warned</a> that BN254, a curve behind many deployed SNARKs, should be treated as insecure even against classical attackers, and gave no cause. I take three design rules from this.</p>
+          <ol class="list-decimal pl-5 space-y-3">
+            <li><strong class="font-semibold text-ink-primary dark:text-chalk-primary">Assume less.</strong> Hash functions come first, because they have the least structure to attack. Lattices come next: their structure gives us key exchange and folding, and it also gives an attacker something to study. In November 2026 an AI model found <a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">a quantum algorithm</a> that exploits this structure. At the sizes of ML-KEM and ML-DSA it is <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">far slower</a> than the attacks known before, so the standards hold.</li>
+            <li><strong class="font-semibold text-ink-primary dark:text-chalk-primary">Make every scheme replaceable.</strong> The list of safe schemes can change faster than a deployed system. Keys, proofs and ciphertexts need versions, and a contract needs a way to retire its verifier.</li>
+            <li><strong class="font-semibold text-ink-primary dark:text-chalk-primary">Protect first what cannot be replaced.</strong> In a shielded pool, a new proof system stops future forgeries. The encrypted notes already on the ledger stay there, and anyone can store them now and open them years later. Their key exchange should move first.</li>
+          </ol>
+          <p>Some problems need no assumption at all. In <a href="https://doi.org/10.15388/22-INFOR503" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">SUVS</a>, each vote is split into shares among the competing parties. Whoever misses one share learns nothing about the vote, with any computer and any algorithm, because its secrecy comes from information theory.</p>
+          <div class="overflow-x-auto" role="region" aria-labelledby="pqai-table" tabindex="0">
+            <table class="w-full min-w-[40rem] text-sm text-left">
+              <caption id="pqai-table" class="text-left pb-3 text-ink-tertiary dark:text-chalk-tertiary">What a large quantum computer would do to each building block, and today's best candidates to replace it. Status in December 2026.</caption>
+              <thead class="font-semibold text-ink-primary dark:text-chalk-primary">
+                <tr class="border-b border-light-border dark:border-dark-border">
+                  <th scope="col" class="py-3 pr-4 align-top">Building block</th>
+                  <th scope="col" class="py-3 pr-4 align-top">In use today</th>
+                  <th scope="col" class="py-3 pr-4 align-top">Under a quantum attacker</th>
+                  <th scope="col" class="py-3 pr-4 align-top">Where to move</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-light-border dark:border-dark-border">
+                  <th scope="row" class="py-3 pr-4 align-top font-semibold text-ink-primary dark:text-chalk-primary">Signatures</th>
+                  <td class="py-3 pr-4 align-top">ECDSA, EdDSA, BLS</td>
+                  <td class="py-3 pr-4 align-top">Can be forged</td>
+                  <td class="py-3 pr-4 align-top"><a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">SLH-DSA</a> and XMSS (hashes), <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">ML-DSA</a> (lattices)</td>
+                </tr>
+                <tr class="border-b border-light-border dark:border-dark-border">
+                  <th scope="row" class="py-3 pr-4 align-top font-semibold text-ink-primary dark:text-chalk-primary">Key exchange</th>
+                  <td class="py-3 pr-4 align-top">ECDH</td>
+                  <td class="py-3 pr-4 align-top">Opens, together with any traffic recorded before</td>
+                  <td class="py-3 pr-4 align-top"><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">ML-KEM</a> (lattices), combined with ECDH</td>
+                </tr>
+                <tr class="border-b border-light-border dark:border-dark-border">
+                  <th scope="row" class="py-3 pr-4 align-top font-semibold text-ink-primary dark:text-chalk-primary">Succinct proofs</th>
+                  <td class="py-3 pr-4 align-top">Groth16, PLONK with KZG</td>
+                  <td class="py-3 pr-4 align-top">Can be forged, but old Groth16 proofs still hide their witness</td>
+                  <td class="py-3 pr-4 align-top">FRI and WHIR (hashes), LatticeFold (lattices)</td>
+                </tr>
+                <tr class="border-b border-light-border dark:border-dark-border">
+                  <th scope="row" class="py-3 pr-4 align-top font-semibold text-ink-primary dark:text-chalk-primary">Hash functions</th>
+                  <td class="py-3 pr-4 align-top">SHA-2, SHA-3</td>
+                  <td class="py-3 pr-4 align-top">Hold, with a smaller margin</td>
+                  <td class="py-3 pr-4 align-top">Keep them, with outputs of 256 bits or more</td>
+                </tr>
+                <tr class="border-b border-light-border dark:border-dark-border">
+                  <th scope="row" class="py-3 pr-4 align-top font-semibold text-ink-primary dark:text-chalk-primary">Secret sharing</th>
+                  <td class="py-3 pr-4 align-top">Shamir</td>
+                  <td class="py-3 pr-4 align-top">Holds, because it needs no assumption</td>
+                  <td class="py-3 pr-4 align-top">Keep it</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-        </div>
-
-        <!-- Leadership - Golden accent -->
-        <div class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border">
-          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mb-3">Leadership</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 text-sm bg-golden-50 dark:bg-golden-600/20 text-golden-600 dark:text-golden-300 rounded-full">Team Leadership</span>
-            <span class="px-3 py-1 text-sm bg-golden-50 dark:bg-golden-600/20 text-golden-600 dark:text-golden-300 rounded-full">Technical Writing</span>
-            <span class="px-3 py-1 text-sm bg-golden-50 dark:bg-golden-600/20 text-golden-600 dark:text-golden-300 rounded-full">Project Scoping</span>
-          </div>
+          <p>For the wider picture, my colleagues at Nethermind keep the two threats on <a href="https://www.nethermind.io/blog/pqai-two-clocks-on-digital-asset-cryptography" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">separate clocks</a> and date what is known about each.</p>
         </div>
       </div>
     </section>
@@ -251,53 +345,31 @@
     <!-- Experience Section -->
     <section id="experience" class="mb-16">
       <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Experience</h2>
-      <div class="space-y-4">
-        <!-- Nethermind -->
-        <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
-          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
-            <div>
-              <h3 class="font-semibold text-ink-primary dark:text-chalk-primary">Cryptography Research Engineer</h3>
-              <p class="text-accent-600 dark:text-accent-400">Nethermind</p>
-            </div>
-            <span class="text-sm text-ink-tertiary dark:text-chalk-tertiary whitespace-nowrap">2023 - Present</span>
-          </div>
-          <ul class="list-disc list-inside space-y-1 text-ink-secondary dark:text-chalk-secondary text-sm">
-            <li>Research and development of zero-knowledge technology</li>
-            <li>Design and implementation of privacy-preserving protocols</li>
-            <li>Contributed to the development of folding schemes and ZKML solutions</li>
-          </ul>
-        </article>
+      <div class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
+        <div class="space-y-4 text-ink-secondary dark:text-chalk-secondary leading-relaxed">
+          <p>Since 2023 I have been a <strong class="font-semibold text-ink-primary dark:text-chalk-primary">Cryptography Research Engineer</strong> at <a href="https://www.nethermind.com/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Nethermind</a>. I design and implement zero-knowledge protocols, from the circuit to the contract that verifies it, and I write about how they work.</p>
+          <p>From 2021 to 2023 I was <strong class="font-semibold text-ink-primary dark:text-chalk-primary">Head of Research</strong> at Advanced Blockchain and Composable Finance. I managed a small team of researchers and developers, and we designed bridges between blockchains.</p>
+          <p>From 2017 to 2023 I was a <strong class="font-semibold text-ink-primary dark:text-chalk-primary">predoctoral researcher</strong> at the <a href="https://www.upv.es/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Universitat Politècnica de València</a>. I started in the PRHLT group with neural machine translation, and moved to cryptography in 2019 with the <a href="https://alfa.webs.upv.es/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">ALFA</a> group. There I worked on electronic voting and anonymous access, and supervised four bachelor's and master's theses.</p>
+          <p>From 2019 to 2021 I was also a <strong class="font-semibold text-ink-primary dark:text-chalk-primary">blockchain developer</strong> at Geminis Tools, in Valencia.</p>
+        </div>
+      </div>
+    </section>
 
-        <!-- Advanced Blockchain -->
+    <!-- Toolbox Section -->
+    <section id="toolbox" class="mb-16">
+      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Toolbox</h2>
+      <div class="grid md:grid-cols-3 gap-4">
         <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
-          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
-            <div>
-              <h3 class="font-semibold text-ink-primary dark:text-chalk-primary">Head of Research</h3>
-              <p class="text-accent-600 dark:text-accent-400">Advanced Blockchain & Composable Finance</p>
-            </div>
-            <span class="text-sm text-ink-tertiary dark:text-chalk-tertiary whitespace-nowrap">2021 - 2023</span>
-          </div>
-          <ul class="list-disc list-inside space-y-1 text-ink-secondary dark:text-chalk-secondary text-sm">
-            <li>Lead research and development of different bridging solutions</li>
-            <li>Managed a small team of researchers and developers</li>
-            <li>Performed protocol research on different blockchains</li>
-          </ul>
+          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mb-3">Cryptography</h3>
+          <p class="text-sm leading-relaxed text-ink-secondary dark:text-chalk-secondary">Groth16, folding schemes, sumcheck and GKR. Hash functions for circuits, such as Poseidon2. Secret sharing, blind signatures, MPC and homomorphic cryptography.</p>
         </article>
-
-        <!-- UPV -->
         <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
-          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
-            <div>
-              <h3 class="font-semibold text-ink-primary dark:text-chalk-primary">PhD Researcher</h3>
-              <p class="text-accent-600 dark:text-accent-400">Universidad Politécnica de Valencia</p>
-            </div>
-            <span class="text-sm text-ink-tertiary dark:text-chalk-tertiary whitespace-nowrap">2017 - 2023</span>
-          </div>
-          <ul class="list-disc list-inside space-y-1 text-ink-secondary dark:text-chalk-secondary text-sm">
-            <li>Developed novel cryptographic protocols for e-voting and anonymous authentication</li>
-            <li>Published multiple research papers in top-tier cryptography journals</li>
-            <li>Supervised undergraduate and master's theses</li>
-          </ul>
+          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mb-3">Engineering</h3>
+          <p class="text-sm leading-relaxed text-ink-secondary dark:text-chalk-secondary">Rust, with arkworks and Soroban. Circom, Solidity and WebAssembly. Python and JavaScript for tools and prototypes.</p>
+        </article>
+        <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
+          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mb-3">Research</h3>
+          <p class="text-sm leading-relaxed text-ink-secondary dark:text-chalk-secondary">Protocol design and security analysis. Technical writing. Leading small teams, and scoping what they can deliver.</p>
         </article>
       </div>
     </section>
@@ -305,6 +377,7 @@
     <!-- Publications Section -->
     <section id="publications" class="mb-16">
       <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Publications</h2>
+      <p class="-mt-3 mb-6 text-ink-secondary dark:text-chalk-secondary">Seven papers on electronic voting and anonymous access, and two on language technology.</p>
       <div class="space-y-4">
         <!-- Journal Articles -->
         <details class="group bg-light-surface dark:bg-dark-surface rounded-xl shadow-sm border border-light-border dark:border-dark-border overflow-hidden">
@@ -402,10 +475,10 @@
           </div>
         </details>
 
-        <!-- Directed Research Works -->
+        <!-- Supervised Theses -->
         <details class="group bg-light-surface dark:bg-dark-surface rounded-xl shadow-sm border border-light-border dark:border-dark-border overflow-hidden">
           <summary class="flex items-center justify-between p-5 cursor-pointer hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">
-            <span class="font-semibold text-ink-primary dark:text-chalk-primary">Directed Research Works</span>
+            <span class="font-semibold text-ink-primary dark:text-chalk-primary">Supervised Theses</span>
             <svg class="w-5 h-5 text-ink-muted transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
@@ -413,7 +486,7 @@
           <div class="px-5 pb-5 space-y-4">
             <!-- Bachelor's Theses -->
             <div>
-              <h4 class="text-sm font-medium text-ink-tertiary dark:text-chalk-tertiary mb-2 uppercase tracking-wide">Bachelor's Theses (TFGs)</h4>
+              <h4 class="text-sm font-medium text-ink-tertiary dark:text-chalk-tertiary mb-2 uppercase tracking-wide">Bachelor's Theses</h4>
               <ul class="space-y-2 text-sm text-ink-secondary dark:text-chalk-secondary">
                 <li class="pl-4 border-l-2 border-light-border dark:border-dark-border">
                   <span class="text-ink-muted">2023</span> - Implementación distribuida de un protocolo de voto electrónico - Óscar Roselló Ibáñez -
@@ -448,6 +521,7 @@
     <!-- Patents Section -->
     <section id="patents" class="mb-16">
       <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Patents</h2>
+      <p class="-mt-3 mb-6 text-ink-secondary dark:text-chalk-secondary">Two applications that come from my PhD, both with Damián López.</p>
       <div class="grid sm:grid-cols-2 gap-4">
         <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border">
           <span class="text-sm text-ink-muted">2021</span>
@@ -473,7 +547,7 @@
 
     <!-- Talks Section -->
     <section id="talks" class="mb-16">
-      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Talks & Seminars</h2>
+      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Talks and seminars</h2>
       <div class="grid sm:grid-cols-2 gap-4">
         <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border group hover:border-accent-300 dark:hover:border-accent-600 transition-colors">
           <span class="text-sm text-ink-muted">2021</span>
@@ -483,7 +557,7 @@
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
-            Download Slides
+            Slides
           </a>
         </article>
 
@@ -495,7 +569,7 @@
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
-            Download Slides
+            Slides
           </a>
         </article>
 
@@ -507,7 +581,7 @@
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
-            Download Slides
+            Slides
           </a>
         </article>
 
@@ -519,7 +593,7 @@
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
-            Download Slides
+            Slides
           </a>
         </article>
       </div>
@@ -528,8 +602,8 @@
     <!-- Contact Section -->
     <section id="contact" class="mb-16">
       <div class="bg-gradient-to-br from-accent-500 to-accent-700 dark:from-accent-600 dark:to-accent-800 rounded-2xl p-8 text-center text-white">
-        <h2 class="text-2xl font-bold mb-2">Get in Touch</h2>
-        <p class="text-accent-100 mb-4">Feel free to reach out for collaborations or questions</p>
+        <h2 class="text-2xl font-bold mb-2">Contact</h2>
+        <p class="text-accent-100 mb-4">Write to me about privacy protocols, electronic voting or a move to post-quantum cryptography.</p>
         <a href="mailto:antoniomlf@protonmail.com" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-accent-700 font-medium rounded-lg hover:bg-accent-50 transition-colors">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
