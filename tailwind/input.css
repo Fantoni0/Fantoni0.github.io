@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom focus ring that works with Tailwind - emerald accent */
+:focus-visible {
+  outline: 2px solid rgb(16 185 129);
+  outline-offset: 2px;
+}
+
+/* Remove default button styles */
+button {
+  font: inherit;
+}
+
+/* Details/summary marker customization */
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details summary {
+  list-style: none;
+}
+
+/* Print styles */
+@media print {
+  /* Hide interactive elements */
+  header,
+  footer,
+  #theme-toggle,
+  #mobile-menu-toggle,
+  nav {
+    display: none !important;
+  }
+
+  /* Reset colors for print */
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Ensure good contrast */
+  * {
+    color: black !important;
+    background: white !important;
+    box-shadow: none !important;
+    border-color: #ccc !important;
+  }
+
+  /* Show URLs for links */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #666 !important;
+  }
+
+  /* Prevent page breaks inside sections */
+  section,
+  article {
+    page-break-inside: avoid;
+  }
+
+  /* Full width layout */
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}
+
+/* Ensure image doesn't exceed container on small screens */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Custom scrollbar for webkit browsers (optional, subtle) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(180 190 180);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(140 155 145);
+}
+
+/* Dark mode scrollbar - forest tint */
+.dark ::-webkit-scrollbar-thumb {
+  background: rgb(42 59 53);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgb(60 85 75);
+}
