@@ -1,7 +1,7 @@
-// Runs before first paint so a stored theme does not flash.
+// Runs before first paint, so that neither the wrong theme nor the still pictures flash.
 (function () {
   const root = document.documentElement;
-  root.classList.add('js');
+  if (window.WebGL2RenderingContext) root.classList.add('figures');
   const system = matchMedia('(prefers-color-scheme: dark)');
   const notify = () => document.dispatchEvent(new Event('themechange'));
 

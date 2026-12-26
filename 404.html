@@ -13,23 +13,33 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 
-  <link rel="preload" href="/fonts/departure-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-pixel.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/main.css">
   <script src="/theme.js"></script>
   <script src="/main.js" defer></script>
+  <script src="/studio.js" defer></script>
+  <script src="/figures.js" defer></script>
 </head>
 
 <body>
   <header class="bar">
     <a class="mark" href="/">AML</a>
-    <button id="invert" type="button" aria-label="Invert colors" hidden>Invert</button>
+    <div class="tools">
+      <button id="motion" type="button" aria-label="Pause the figures" title="Pause the figures" aria-pressed="false" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="play" d="M5 2h2v1h2v1h2v2h2v4h-2v2H9v1H7v1H5z"/></svg></button>
+      <button id="invert" type="button" aria-label="Invert colors" title="Invert colors" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2zm3 1v12h3v-1h1v-1h1v-2h1V6h-1V4h-1V3h-1V2z"/></svg></button>
+    </div>
   </header>
 
-  <main class="intro">
-    <h1>404</h1>
-    <p class="role">This point is not in the lattice.</p>
-    <p class="lede">The page doesn't exist, or it has moved. The closest valid point is the <a href="/">home page</a>.</p>
+  <main class="hero">
+    <div class="intro">
+      <h1>404</h1>
+      <p class="role">This point is not in the lattice.</p>
+      <p class="lede">The page doesn't exist, or it has moved. The closest valid point is the <a href="/">home page</a>.</p>
+    </div>
+    <div class="stage" data-scene="lost">
+      <img src="/imgs/lost.webp" width="1440" height="560" loading="lazy" alt="A field of lattice points, with one point that falls between them">
+    </div>
   </main>
 </body>
 </html>

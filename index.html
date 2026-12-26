@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://fantoni0.github.io/imgs/card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Antonio M. Larriba, cryptography research engineer, next to a lattice drawn in black and white pixels">
+  <meta property="og:image:alt" content="Antonio M. Larriba, cryptography research engineer, above a field of lattice points drawn in greys">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -26,13 +26,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="favicon-192.png">
 
-  <link rel="preload" href="fonts/departure-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-pixel.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="main.css">
   <script src="theme.js"></script>
   <script src="main.js" defer></script>
-  <script src="lattice.js" defer></script>
-  <script src="decode.js" defer></script>
+  <script src="studio.js" defer></script>
+  <script src="figures.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -68,7 +68,10 @@
       <a href="#talks">Talks</a>
       <a href="doc/cv.pdf">CV</a>
     </nav>
-    <button id="invert" type="button" aria-label="Invert colors" hidden>Invert</button>
+    <div class="tools">
+      <button id="motion" type="button" aria-label="Pause the figures" title="Pause the figures" aria-pressed="false" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="play" d="M5 2h2v1h2v1h2v2h2v4h-2v2H9v1H7v1H5z"/></svg></button>
+      <button id="invert" type="button" aria-label="Invert colors" title="Invert colors" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2zm3 1v12h3v-1h1v-1h1v-2h1V6h-1V4h-1V3h-1V2z"/></svg></button>
+    </div>
   </header>
 
   <main id="main">
@@ -85,27 +88,23 @@
           <a href="#contact">Email</a>
         </p>
       </div>
-      <figure id="lattice">
-        <div class="stage">
-          <img class="still" src="imgs/lattice.png" width="660" height="604" loading="lazy" alt="A lattice of points in three dimensions with three basis vectors, in black and white pixels">
-          <canvas hidden role="img" aria-label="A lattice of points in three dimensions with three basis vectors. The LLL algorithm shortens the vectors step by step while the points stay in place."></canvas>
-          <span data-vector aria-hidden="true" hidden>b1</span>
-          <span data-vector aria-hidden="true" hidden>b2</span>
-          <span data-vector aria-hidden="true" hidden>b3</span>
+      <figure>
+        <div class="stage" data-scene="field">
+          <img src="imgs/field.webp" width="1440" height="560" loading="lazy" alt="A field of lattice points that fades into the distance, with two basis vectors that get shorter while the points stay in place">
+          <span class="tag" aria-hidden="true">b<sub>1</sub></span>
+          <span class="tag" aria-hidden="true">b<sub>2</sub></span>
         </div>
-        <div class="controls" hidden>
-          <p data-status aria-hidden="true"></p>
-          <button type="button" data-toggle>Pause</button>
-          <button type="button" data-restart>New basis</button>
-        </div>
-        <figcaption>LLL reduces the basis of a lattice: the points stay in place and the vectors get shorter. In three dimensions this is easy. In a thousand, basis reduction is the best known way to attack ML-KEM, and it is <a href="https://cirg.org/statements/1/">far beyond practical reach</a>.</figcaption>
+        <figcaption>
+          <p>LLL reduces the basis of a lattice: the points stay in place and the vectors get shorter. In two dimensions this is easy. In a thousand, basis reduction is the best known way to attack <span class="whole">ML-KEM</span>, and it is <a href="https://cirg.org/statements/1/">far beyond practical reach</a>.</p>
+          <p class="status"><span data-status aria-hidden="true"></span> <button type="button" data-again hidden>New basis</button></p>
+        </figcaption>
       </figure>
     </div>
 
     <section id="about">
       <h2>About</h2>
       <div class="entry">
-        <img class="portrait" src="imgs/portrait.png" width="216" height="270" alt="Portrait of Antonio M. Larriba in black and white pixels">
+        <img class="portrait" src="imgs/portrait.webp" width="216" height="270" alt="Portrait of Antonio M. Larriba">
         <div class="body">
           <p>Since 2023 I have been a <strong>Cryptography Research Engineer</strong> at <a href="https://www.nethermind.com/">Nethermind</a>. I work on <a href="#work">Stellar Private Payments</a>, a shielded pool where transfers stay confidential and compliance rules still apply. Before that I worked on folding schemes, first over lattices and then for neural network inference.</p>
           <p>I did my <strong>PhD</strong> at the <a href="https://www.upv.es/">Universitat Politècnica de València</a>, in the <a href="https://alfa.webs.upv.es/">ALFA</a> group, supervised by <a href="https://personales.upv.es/dlopezr/">Damián López</a> and <a href="https://jsempere.webs.upv.es/">José M. Sempere</a>. The question behind it was how people can vote, or get access to a service, when no single authority deserves all the trust.</p>
@@ -116,131 +115,153 @@
 
     <section id="work">
       <h2>Selected work</h2>
-      <article class="entry work">
-        <h3>Stellar Private Payments</h3>
-        <p class="when">Since 2025</p>
-        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1h12v1h-12zM2 2h1v1h-1zM13 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM4 6h2v1h-2zM8 6h2v1h-2zM12 6h2v1h-2zM2 7h2v1h-2zM5 7h3v1h-3zM9 7h3v1h-3zM13 7h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h2v1h-2zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h2v1h-2zM3 10h2v1h-2zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM4 11h2v1h-2zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM10 12h1v1h-1zM6 13h2v1h-2zM9 13h1v1h-1zM7 14h2v1h-2z"/></svg>
-        <div class="body">
-          <p>A shielded pool for the Stellar network, commissioned by the Stellar Development Foundation. Inside the pool, amounts and counterparties stay hidden. Each transaction still proves that its user is on the allow list and not on the block list.</p>
-          <p>I work across the stack: the Circom circuits, the Soroban contracts, the client that proves in the browser, selective disclosure and viewing keys. It is a developer preview on the Stellar testnet, open source and not audited.</p>
-          <p class="links"><a href="https://www.nethermind.io/blog/stellar-private-payments-confidential-and-compliant-transfers-on-public-rails">Article</a> <a href="https://github.com/NethermindEth/stellar-private-payments">Code</a> <a href="https://nethermindeth.github.io/stellar-private-payments/">Demo</a></p>
-        </div>
-      </article>
-      <article class="entry work">
-        <h3>Folding for verifiable inference</h3>
-        <p class="when">2025</p>
-        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h2v1h-2zM13 1h2v1h-2zM1 2h1v1h-1zM3 2h2v1h-2zM11 2h2v1h-2zM14 2h1v1h-1zM1 3h1v1h-1zM5 3h2v1h-2zM9 3h2v1h-2zM12 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM7 4h2v1h-2zM11 4h1v1h-1zM13 4h2v1h-2zM1 5h1v1h-1zM8 5h2v1h-2zM12 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h2v1h-2zM1 7h1v1h-1zM8 7h2v1h-2zM11 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM8 9h2v1h-2zM11 9h1v1h-1zM13 9h2v1h-2zM1 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM1 11h2v1h-2zM8 11h2v1h-2zM11 11h1v1h-1zM13 11h2v1h-2zM3 12h2v1h-2zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h2v1h-2zM5 13h2v1h-2zM8 13h4v1h-4zM7 14h2v1h-2z"/></svg>
-        <div class="body">
-          <p>A fork of the <a href="https://github.com/privacy-scaling-explorations/sonobe">Sonobe</a> library with a folding scheme for matrix products, the core operation of neural network inference. The goal is to prove that an output comes from a given model.</p>
-          <p>I implemented the matrix folding scheme, and compared Hyrax and Pedersen as commitments for the matrices.</p>
-          <p class="links"><a href="https://github.com/NethermindEth/sonobe">Code</a></p>
-        </div>
-      </article>
-      <article class="entry work">
-        <h3>LatticeFold in Rust</h3>
-        <p class="when">2024</p>
-        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 0h1v1h-1zM14 0h1v1h-1zM4 1h12v1h-12zM4 2h2v1h-2zM13 2h2v1h-2zM3 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM1 4h2v1h-2zM10 4h2v1h-2zM14 4h1v1h-1zM0 5h12v1h-12zM14 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM10 10h1v1h-1zM13 10h3v1h-3zM1 11h1v1h-1zM10 11h1v1h-1zM13 11h2v1h-2zM1 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM1 13h1v1h-1zM10 13h2v1h-2zM0 14h12v1h-12zM1 15h1v1h-1zM10 15h1v1h-1z"/></svg>
-        <div class="body">
-          <p>A proof of concept of LatticeFold, the folding scheme by Dan Boneh and Binyi Chen. It rests on lattice assumptions where earlier schemes need discrete logarithms, so it is a candidate for recursive proofs that resist quantum computers.</p>
-          <p>I wrote tests, and the benchmarks of its linearization, decomposition and folding steps.</p>
-          <p class="links"><a href="https://eprint.iacr.org/2024/257">Paper</a> <a href="https://github.com/NethermindEth/latticefold">Code</a></p>
-        </div>
-      </article>
-      <article class="entry work">
-        <h3>Anonymous access</h3>
-        <p class="when">2022</p>
-        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h4v1h-4zM11 3h4v1h-4zM0 4h1v1h-1zM5 4h6v1h-6zM15 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM3 6h3v1h-3zM10 6h3v1h-3zM15 6h1v1h-1zM0 7h1v1h-1zM2 7h5v1h-5zM9 7h5v1h-5zM15 7h1v1h-1zM0 8h1v1h-1zM3 8h3v1h-3zM10 8h3v1h-3zM15 8h1v1h-1zM0 9h1v1h-1zM7 9h2v1h-2zM15 9h1v1h-1zM1 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM3 12h2v1h-2zM11 12h2v1h-2z"/></svg>
-        <div class="body">
-          <p>Three protocols that share the power to grant anonymous access among competing authorities. No subset of them can forge or alter an access token, and two of the protocols resist quantum computers.</p>
-          <p>I designed them with Damián López, and wrote the proof of concept.</p>
-          <p class="links"><a href="https://doi.org/10.1109/TIFS.2022.3226561">Paper</a> <a href="https://github.com/Fantoni0/ara2">Code</a></p>
-        </div>
-      </article>
-      <article class="entry work">
-        <h3>Electronic voting</h3>
-        <p class="when">2020 to 2026</p>
-        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 0h8v1h-8zM4 1h1v1h-1zM11 1h1v1h-1zM4 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM11 4h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM2 6h3v1h-3zM11 6h3v1h-3zM2 7h1v1h-1zM4 7h8v1h-8zM13 7h1v1h-1zM1 8h14v1h-14zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM1 13h1v1h-1zM14 13h1v1h-1zM1 14h14v1h-14z"/></svg>
-        <div class="body">
-          <p>Six years on one question: whom do we have to trust to count a vote? The <a href="https://doi.org/10.1016/j.cose.2020.101940">first scheme</a> needs two authorities that never share information. The <a href="https://doi.org/10.15388/20-INFOR440">second</a> makes the political parties partners in the election, on a public blockchain.</p>
-          <p><a href="https://doi.org/10.15388/22-INFOR503">SUVS</a> hides each vote by splitting it among those parties, without encryption. The most recent, <a href="https://doi.org/10.15388/25-INFOR616">DiReCT</a>, identifies who is at fault when a voter is blocked or a ballot is refused.</p>
-        </div>
-      </article>
+      <div class="works">
+        <article class="work">
+          <figure>
+            <div class="stage" data-scene="tree">
+              <img src="imgs/tree.webp" width="720" height="540" loading="lazy" alt="A tree of cubes on a grid. The cubes from one leaf up to the root are highlighted.">
+            </div>
+            <figcaption>The notes in the pool are the leaves of a Merkle tree, and each new one changes the path up to the root. To spend a note, its owner proves that the path exists without showing which one it is.</figcaption>
+          </figure>
+          <div class="body">
+            <h3>Stellar Private Payments</h3>
+            <p class="when">Since 2025</p>
+            <p>A shielded pool for the Stellar network, commissioned by the Stellar Development Foundation. Inside the pool, amounts and counterparties stay hidden. Each transaction still proves that its user is on the allow list and not on the block list.</p>
+            <p>I work across the stack: the Circom circuits, the Soroban contracts, the client that proves in the browser, selective disclosure and viewing keys. It is a developer preview on the Stellar testnet, open source and not audited.</p>
+            <p class="links"><a href="https://www.nethermind.io/blog/stellar-private-payments-confidential-and-compliant-transfers-on-public-rails">Article</a> <a href="https://github.com/NethermindEth/stellar-private-payments">Code</a> <a href="https://nethermindeth.github.io/stellar-private-payments/">Demo</a></p>
+          </div>
+        </article>
+        <article class="work">
+          <figure>
+            <div class="stage" data-scene="matrices">
+              <img src="imgs/matrices.webp" width="720" height="540" loading="lazy" alt="A grid of columns floats above another one and lands on it, and the two become one.">
+            </div>
+            <figcaption>Folding adds a random multiple of each new matrix to a running one. The size stays the same, and one check at the end covers them all.</figcaption>
+          </figure>
+          <div class="body">
+            <h3>Folding for verifiable inference</h3>
+            <p class="when">2025</p>
+            <p>A fork of the <a href="https://github.com/privacy-scaling-explorations/sonobe">Sonobe</a> library with a folding scheme for matrix products, the core operation of neural network inference. The goal is to prove that an output comes from a given model.</p>
+            <p>I implemented the matrix folding scheme, and compared Hyrax and Pedersen as commitments for the matrices.</p>
+            <p class="links"><a href="https://github.com/NethermindEth/sonobe">Code</a></p>
+          </div>
+        </article>
+        <article class="work">
+          <figure>
+            <div class="stage" data-scene="sheet">
+              <img src="imgs/sheet.webp" width="720" height="540" loading="lazy" alt="A sheet of sixteen panels, each with a point in the middle, folds in half four times into a small block.">
+            </div>
+            <figcaption>Four folds turn sixteen instances into one. With lattices, the scheme also has to keep the numbers small after every fold.</figcaption>
+          </figure>
+          <div class="body">
+            <h3>LatticeFold in Rust</h3>
+            <p class="when">2024</p>
+            <p>A proof of concept of LatticeFold, the folding scheme by Dan Boneh and Binyi Chen. It rests on lattice assumptions where earlier schemes need discrete logarithms, so it is a candidate for recursive proofs that resist quantum computers.</p>
+            <p>I wrote tests, and the benchmarks of its linearization, decomposition and folding steps.</p>
+            <p class="links"><a href="https://eprint.iacr.org/2024/257">Paper</a> <a href="https://github.com/NethermindEth/latticefold">Code</a></p>
+          </div>
+        </article>
+        <article class="work">
+          <figure>
+            <div class="stage" data-scene="token">
+              <img src="imgs/token.webp" width="720" height="540" loading="lazy" alt="Three bars lock together and hold a sphere between them. When one bar leaves, the sphere is gone.">
+            </div>
+            <figcaption>The authorities hold the token together. If one of them leaves, there is no token.</figcaption>
+          </figure>
+          <div class="body">
+            <h3>Anonymous access</h3>
+            <p class="when">2022</p>
+            <p>Three protocols that share the power to grant anonymous access among competing authorities. No subset of them can forge or alter an access token, and two of the protocols resist quantum computers.</p>
+            <p>I designed them with Damián López, and wrote the proof of concept.</p>
+            <p class="links"><a href="https://doi.org/10.1109/TIFS.2022.3226561">Paper</a> <a href="https://github.com/Fantoni0/ara2">Code</a></p>
+          </div>
+        </article>
+        <article class="work">
+          <figure>
+            <div class="stage" data-scene="vote">
+              <img src="imgs/vote.webp" width="720" height="540" loading="lazy" alt="Many curves pass through two points, and a single curve passes through all five. It meets the vertical axis at the vote.">
+              <span class="tag" aria-hidden="true">vote</span>
+            </div>
+            <figcaption>In SUVS the vote is the height where a curve meets the axis, and each party receives some points of the curve. Many curves fit the points of one party. Only one fits them all.</figcaption>
+          </figure>
+          <div class="body">
+            <h3>Electronic voting</h3>
+            <p class="when">2020 to 2026</p>
+            <p>Six years on one question: whom do we have to trust to count a vote? The <a href="https://doi.org/10.1016/j.cose.2020.101940">first scheme</a> needs two authorities that never share information. The <a href="https://doi.org/10.15388/20-INFOR440">second</a> makes the political parties partners in the election, on a public blockchain.</p>
+            <p><a href="https://doi.org/10.15388/22-INFOR503">SUVS</a> hides each vote by splitting it among those parties, without encryption. The most recent, <a href="https://doi.org/10.15388/25-INFOR616">DiReCT</a>, identifies who is at fault when a voter is blocked or a ballot is refused.</p>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section id="pqai">
       <h2>Cryptography for two attackers</h2>
-      <div class="entry">
-        <div class="body">
-          <p>For years, preparing cryptography for the future meant preparing for a quantum computer. In 2026 a second attacker became real: ordinary computers, with AI looking for better algorithms. <a href="https://blog.ethereum.org/2026/11/23/pqai-0">PQAI</a> names the goal of holding against both, post-quantum and post-AI security.</p>
+      <div class="body">
+        <p>For years, preparing cryptography for the future meant preparing for a quantum computer. In 2026 a second attacker became real: ordinary computers, with AI looking for better algorithms. <a href="https://blog.ethereum.org/2026/11/23/pqai-0">PQAI</a> names the goal of holding against both, post-quantum and post-AI security.</p>
+      </div>
+      <div class="pair">
+        <div>
+          <figure>
+            <div class="stage" data-scene="quantum">
+              <img src="imgs/quantum.webp" width="720" height="540" loading="lazy" alt="A field of square columns. It starts flat, forms waves, and ends as a few tall columns in a regular pattern.">
+            </div>
+            <figcaption>Shor's algorithm on a small discrete logarithm. The amplitudes add up until only a few outcomes are likely, and almost any of them reveals the key.</figcaption>
+          </figure>
+          <h3>The quantum attacker</h3>
+          <p>Needs a large, error-corrected machine that nobody has built yet. With one, elliptic curves, pairings and RSA fall. Hash functions and the NIST lattice standards are expected to hold.</p>
+        </div>
+        <div>
+          <figure>
+            <div class="stage" data-scene="search">
+              <img src="imgs/search.webp" width="720" height="540" loading="lazy" alt="Spheres roll down a hilly landscape of cubes. Most stop in shallow valleys.">
+            </div>
+            <figcaption>Many searches start at random and run downhill. Most of them stop in a shallow valley. One in the deepest is enough.</figcaption>
+          </figure>
+          <h3>The AI-assisted attacker</h3>
+          <p>Improves the attack itself, so it can reach any scheme with structure to exploit. In July 2026, researchers using an AI model <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">halved the effective key size</a> of HAWK, a candidate post-quantum signature. Its designers withdrew it the next day.</p>
         </div>
       </div>
-      <dl>
-        <div class="entry">
-          <dt>The quantum attacker</dt>
-          <dd class="body">
-            <p>Needs a large, error-corrected machine that nobody has built yet. With one, elliptic curves, pairings and RSA fall. Hash functions and the NIST lattice standards are expected to hold.</p>
-          </dd>
-        </div>
-        <div class="entry">
-          <dt>The AI-assisted attacker</dt>
-          <dd class="body">
-            <p>Improves the attack itself, so it can reach any scheme with structure to exploit. In July 2026, researchers using an AI model <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">halved the effective key size</a> of HAWK, a candidate post-quantum signature. Its designers withdrew it the next day.</p>
-          </dd>
-        </div>
-      </dl>
-      <div class="entry">
-        <div class="body">
-          <p>A scheme can pass the first test and fail the second. The ground can also move without an explanation: in December 2026 the Ethereum Foundation <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">warned</a> that BN254, a curve behind many deployed SNARKs, should be treated as insecure even against classical attackers, and gave no cause. I take three design rules from this.</p>
-        </div>
+      <div class="body">
+        <p>A scheme can pass the first test and fail the second. The ground can also move without an explanation: in December 2026 the Ethereum Foundation <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">warned</a> that BN254, a curve behind many deployed SNARKs, should be treated as insecure even against classical attackers, and gave no cause. I take three design rules from this.</p>
       </div>
-      <dl>
-        <div class="entry">
-          <dt>1. Assume less</dt>
-          <dd class="body">
-            <p>Hash functions come first, because they have the least structure to attack. Lattices come next: their structure gives us key exchange and folding, and it also gives an attacker something to study.</p>
-            <p>In November 2026 an AI model found <a href="https://github.com/anthropics/formal-math/tree/main/lattices">a quantum algorithm</a> that exploits this structure. At the sizes of ML-KEM and ML-DSA it is <a href="https://cirg.org/statements/1/">far slower</a> than the attacks known before, so the standards hold.</p>
-          </dd>
-        </div>
-        <div class="entry">
-          <dt>2. Make every scheme replaceable</dt>
-          <dd class="body">
-            <p>The list of safe schemes can change faster than a deployed system. Keys, proofs and ciphertexts need versions, and a contract needs a way to retire its verifier.</p>
-          </dd>
-        </div>
-        <div class="entry">
-          <dt>3. Protect first what cannot be replaced</dt>
-          <dd class="body">
-            <p>In a shielded pool, a new proof system stops future forgeries. The encrypted notes already on the ledger stay there, and anyone can store them now and open them years later. Their key exchange should move first.</p>
-          </dd>
-        </div>
-      </dl>
+      <ol class="rules">
+        <li>
+          <h3>Assume less</h3>
+          <p>Hash functions come first, because they have the least structure to attack. Lattices come next: their structure gives us key exchange and folding, and it also gives an attacker something to study.</p>
+          <p>In November 2026 an AI model found <a href="https://github.com/anthropics/formal-math/tree/main/lattices">a quantum algorithm</a> that exploits this structure. At the sizes of <span class="whole">ML-KEM</span> and <span class="whole">ML-DSA</span> it is <a href="https://cirg.org/statements/1/">far slower</a> than the attacks known before, so the standards hold.</p>
+        </li>
+        <li>
+          <h3>Make every scheme replaceable</h3>
+          <p>The list of safe schemes can change faster than a deployed system. Keys, proofs and ciphertexts need versions, and a contract needs a way to retire its verifier.</p>
+        </li>
+        <li>
+          <h3>Protect first what cannot be replaced</h3>
+          <p>In a shielded pool, a new proof system stops future forgeries. The encrypted notes already on the ledger stay there, and anyone can store them now and open them years later. Their key exchange should move first.</p>
+        </li>
+      </ol>
 
-      <figure id="decode" class="entry" hidden>
+      <figure id="decode" hidden>
         <figcaption>
           <h3>How noise hides a message</h3>
-        </figcaption>
-        <div class="body">
-          <p>Both panels show the same lattice and the same message: a lattice point, the ring, plus a little noise, the cross. Decoding moves the cross to the center of its tile.</p>
-          <p>With a short basis, the secret key, that is the original point. With a long basis, the public key, it is usually another one. ML-KEM is more refined, but the idea is the same: only the secret key removes the noise.</p>
-          <div class="panels">
-            <div>
-              <div class="panel-size"><canvas role="img" aria-label="A noisy point decoded with the short basis. It always returns to the original lattice point."></canvas></div>
-              <p>Secret key, short basis<br><output data-result for="noise"></output></p>
-            </div>
-            <div>
-              <div class="panel-size"><canvas role="img" aria-label="The same noisy point decoded with the long basis. It usually lands on a different lattice point."></canvas></div>
-              <p>Public key, long basis<br><output data-result for="noise"></output></p>
-            </div>
-          </div>
+          <p>Both panels show the same message: one point of the lattice, moved by a little noise. Decoding rounds it to the center of its tile, marked with a ring.</p>
+          <p>With a short basis, the secret key, that is the original point. With a long basis, the public key, it is usually another one. <span class="whole">ML-KEM</span> is more refined, but the idea is the same: only the secret key removes the noise.</p>
           <label for="noise">Turn the noise</label>
           <input id="noise" type="range" min="0" max="355" step="5" value="110">
+        </figcaption>
+        <div class="panels">
+          <div>
+            <div class="stage" data-scene="short" data-label="A noisy point next to a lattice point, decoded with the short basis. It always returns to the original point."></div>
+            <p>Secret key, short basis<br><output for="noise"></output></p>
+          </div>
+          <div>
+            <div class="stage" data-scene="long" data-label="The same noisy point decoded with the long basis. It usually lands on another point."></div>
+            <p>Public key, long basis<br><output for="noise"></output></p>
+          </div>
         </div>
       </figure>
 
-      <div class="entry">
-        <div class="body">
-          <p>Some problems need no assumption at all. In <a href="https://doi.org/10.15388/22-INFOR503">SUVS</a>, each vote is split into shares among the competing parties. Whoever misses one share learns nothing about the vote, with any computer and any algorithm, because its secrecy comes from information theory.</p>
-        </div>
+      <div class="body">
+        <p>Some problems need no assumption at all. In <a href="https://doi.org/10.15388/22-INFOR503">SUVS</a>, each vote is split into shares among the competing parties. Whoever misses one share learns nothing about the vote, with any computer and any algorithm, because its secrecy comes from information theory.</p>
       </div>
 
       <table>
@@ -258,13 +279,13 @@
             <th scope="row">Signatures</th>
             <td data-label="In use today">ECDSA, EdDSA, BLS</td>
             <td data-label="Under a quantum attacker">Can be forged</td>
-            <td data-label="Where to move"><a href="https://csrc.nist.gov/pubs/fips/205/final">SLH-DSA</a> and XMSS (hashes), <a href="https://csrc.nist.gov/pubs/fips/204/final">ML-DSA</a> (lattices)</td>
+            <td data-label="Where to move"><a href="https://csrc.nist.gov/pubs/fips/205/final">SLH-DSA</a> and XMSS (hashes), <a href="https://csrc.nist.gov/pubs/fips/204/final"><span class="whole">ML-DSA</span></a> (lattices)</td>
           </tr>
           <tr>
             <th scope="row">Key exchange</th>
             <td data-label="In use today">ECDH</td>
             <td data-label="Under a quantum attacker">Opens, together with any traffic recorded before</td>
-            <td data-label="Where to move"><a href="https://csrc.nist.gov/pubs/fips/203/final">ML-KEM</a> (lattices), combined with ECDH</td>
+            <td data-label="Where to move"><a href="https://csrc.nist.gov/pubs/fips/203/final"><span class="whole">ML-KEM</span></a> (lattices), combined with ECDH</td>
           </tr>
           <tr>
             <th scope="row">Succinct proofs</th>
@@ -287,10 +308,8 @@
         </tbody>
       </table>
 
-      <div class="entry">
-        <div class="body">
-          <p>For the wider picture, my colleagues at Nethermind keep the two threats on <a href="https://www.nethermind.io/blog/pqai-two-clocks-on-digital-asset-cryptography">separate clocks</a> and date what is known about each.</p>
-        </div>
+      <div class="body">
+        <p>For the wider picture, my colleagues at Nethermind keep the two threats on <a href="https://www.nethermind.io/blog/pqai-two-clocks-on-digital-asset-cryptography">separate clocks</a> and date what is known about each.</p>
       </div>
     </section>
 
@@ -343,11 +362,7 @@
 
     <section id="papers">
       <h2>Publications</h2>
-      <div class="entry">
-        <div class="body">
-          <p>Seven papers on electronic voting and anonymous access, and two on language technology.</p>
-        </div>
-      </div>
+      <p>Seven papers on electronic voting and anonymous access, and two on language technology.</p>
       <h3 class="group">Journal articles</h3>
       <ol class="entries">
         <li>
@@ -423,14 +438,14 @@
           <span class="when">2021</span>
           <div class="body">
             <h4>Distributed Registration Method for Anonymous Access</h4>
-            <p><strong>Antonio M. Larriba</strong>, Damián López. Application 202130890, published. <span class="links"></span></p>
+            <p><strong>Antonio M. Larriba</strong>, Damián López. Application 202130890, published.</p>
           </div>
         </li>
         <li>
           <span class="when">2021</span>
           <div class="body">
             <h4>Electronic Voting Control Method</h4>
-            <p><strong>Antonio M. Larriba</strong>, Damián López. Application 202131209, published. <span class="links"></span></p>
+            <p><strong>Antonio M. Larriba</strong>, Damián López. Application 202131209, published.</p>
           </div>
         </li>
       </ol>
@@ -529,7 +544,10 @@
   <footer id="contact">
     <h2>Contact</h2>
     <p>Write to me about privacy protocols, electronic voting or a move to post-quantum cryptography.</p>
-    <p class="mail"><a href="mailto:antoniomlf@protonmail.com">antoniomlf@protonmail.com</a></p>
+    <p class="mail"><a href="mailto:antoniomlf@protonmail.com">antoniomlf@<wbr>protonmail.com</a></p>
+    <div class="stage" data-scene="night">
+      <img src="imgs/field.webp" width="1440" height="560" loading="lazy" alt="">
+    </div>
     <p class="small">&copy; <span id="year">2026</span> Antonio M. Larriba Flor. No cookies, no trackers, no third-party requests.</p>
   </footer>
 </body>

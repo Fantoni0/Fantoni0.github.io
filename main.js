@@ -10,16 +10,20 @@
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // The observed band is a thin strip just below the sticky header.
-  const links = document.querySelectorAll('nav a[href^="#"]');
+  // The current section is the last one that crosses a band just below the sticky header.
+  const links = [...document.querySelectorAll('nav a[href^="#"]')];
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const seen = new Set();
   const observer = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
-      for (const link of links) {
-        if (link.hash !== `#${target.id}`) continue;
-        if (isIntersecting) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      }
+      if (isIntersecting) seen.add(`#${target.id}`);
+      else seen.delete(`#${target.id}`);
     }
-  }, { rootMargin: '-110px 0px -80% 0px' });
+    const current = links.filter((link) => seen.has(link.hash)).pop();
+    for (const link of links) {
+      if (link === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  }, { rootMargin: `${-5 * rem}px 0px -75% 0px` });
   document.querySelectorAll('section[id]').forEach((section) => observer.observe(section));
 })();

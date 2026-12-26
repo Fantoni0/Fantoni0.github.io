@@ -1,7 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <style>
-    path { fill: #000 }
-    @media (prefers-color-scheme: dark) { path { fill: #fff } }
+    .top { fill: #cfcfcf }
+    .left { fill: #7d7d7d }
+    .right { fill: #0a0a0a }
+    @media (prefers-color-scheme: dark) {
+      .top { fill: #f5f5f5 }
+      .left { fill: #9a9a9a }
+      .right { fill: #4d4d4d }
+    }
   </style>
-  <path d="M5 0h1v1h-1zM14 0h1v1h-1zM4 1h12v1h-12zM4 2h2v1h-2zM13 2h2v1h-2zM3 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM1 4h2v1h-2zM10 4h2v1h-2zM14 4h1v1h-1zM0 5h12v1h-12zM14 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM10 10h1v1h-1zM13 10h3v1h-3zM1 11h1v1h-1zM10 11h1v1h-1zM13 11h2v1h-2zM1 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM1 13h1v1h-1zM10 13h2v1h-2zM0 14h12v1h-12zM1 15h1v1h-1zM10 15h1v1h-1z"/>
+  <path class="top" d="M16 1 30 8 16 15 2 8Z"/>
+  <path class="left" d="M2 8 16 15V31L2 24Z"/>
+  <path class="right" d="M30 8 16 15V31L30 24Z"/>
 </svg>
