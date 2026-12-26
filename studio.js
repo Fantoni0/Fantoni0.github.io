@@ -14,13 +14,16 @@
   // `pixel` holds the size of a pixel in the scene: a constant part, and a part that grows with the depth.
   const COMMON = `#version 300 es
     precision highp float;
+    precision highp sampler2D;
     precision highp sampler2DShadow;
     uniform mat4 view, projection, shadowMatrix;
     uniform vec3 light;
-    uniform vec2 fog, pixel;
+    uniform vec2 pixel;
+    uniform vec4 fog;
     uniform float dark, depthOnly, perspective, level, seam, texel;
     uniform sampler2DShadow shadowMap;
-    float footprint(float depth) { return pixel.x + pixel.y * depth; }`;
+    float footprint(float depth) { return pixel.x + pixel.y * depth; }
+    float visible(float depth) { return smoothstep(fog.x, fog.y, depth) * (1. - smoothstep(fog.z, fog.w, depth)); }`;
 
   const SHADE = `${COMMON}
     out vec4 color;
@@ -53,7 +56,7 @@
 
     void emit(float brightness, float depth, float coverage) {
       float ink = mix(1. - brightness, brightness, dark);
-      color = vec4(vec3(ink * (1. - smoothstep(fog.x, fog.y, depth))), coverage);
+      color = vec4(vec3(ink * visible(depth)), coverage);
     }`;
 
   const GROUND = `${COMMON}
@@ -170,7 +173,7 @@
       void main() {
         float w = length(vec2(dFdx(vAcross), dFdy(vAcross)));
         float coverage = max(min(vHalf, vAcross + .5 * w) - max(-vHalf, vAcross - .5 * w), 0.) / w;
-        color = vec4(vec3(1.), vAlpha * coverage * (1. - smoothstep(fog.x, fog.y, vDepth)));
+        color = vec4(vec3(1.), vAlpha * coverage * visible(vDepth));
       }`],
 
     ground: [GROUND, `${SHADE}
@@ -180,14 +183,16 @@
       void main() {
         float shadow = 1. - lit(vPosition, vec3(0., 1., 0.));
         float inside = 1. - smoothstep(.6, 1., max(abs(vEdge.x), abs(vEdge.y)));
-        color = vec4(vec3(1.), shadow * .2 * (1. - dark) * inside * (1. - smoothstep(fog.x, fog.y, vDepth)));
+        color = vec4(vec3(1.), shadow * .2 * (1. - dark) * inside * visible(vDepth));
       }`],
 
     // Shadows of a lattice of spheres on the ground, without a shadow map. They get softer with the distance.
+    // A texture holds how much each sphere is lifted.
     floor: [GROUND, `${COMMON}
       uniform vec2 cellA, cellB;
       uniform vec4 loose;
-      uniform float radius;
+      uniform float radius, count;
+      uniform sampler2D lifts;
       in vec3 vPosition;
       in float vDepth;
       out vec4 color;
@@ -199,13 +204,15 @@
       }
       void main() {
         mat2 cell = mat2(cellA, cellB);
-        vec2 corner = floor(inverse(cell) * (vPosition.xz + light.xz / light.y * radius));
+        vec2 corner = floor(inverse(cell) * (vPosition.xz + light.xz / light.y * (radius + .1)));
         float shadow = loose.w > 0. ? hidden(loose.xyz, loose.w) : 0.;
         for (int i = 0; i < 4; i++) {
-          vec2 at = cell * (corner + vec2(i & 1, i >> 1));
-          shadow = max(shadow, hidden(vec3(at.x, radius, at.y), radius));
+          vec2 point = corner + vec2(i & 1, i >> 1);
+          vec2 at = cell * point;
+          float lift = texelFetch(lifts, ivec2(clamp(point + (count - 1.) * .5, 0., count - 1.)), 0).r;
+          shadow = max(shadow, hidden(vec3(at.x, radius + max(lift, 0.), at.y), radius));
         }
-        color = vec4(vec3(1.), shadow * .22 * (1. - dark) * (1. - smoothstep(fog.x, fog.y, vDepth)));
+        color = vec4(vec3(1.), shadow * .22 * (1. - dark) * visible(vDepth));
       }`],
 
     // Maps the image from the paper to the ink.
@@ -251,7 +258,7 @@
 
   const NEAR = 0.5;
   const FAR = 120;
-  const CLEAR = [1e4, 2e4];
+  const CLEAR = [-2, -1, 1e4, 2e4];
   const orthographic = (w, h, [ox, oy] = [0, 0]) =>
     [1 / w, 0, 0, 0, 0, 1 / h, 0, 0, 0, 0, -2 / (FAR - NEAR), 0, ox, oy, -(FAR + NEAR) / (FAR - NEAR), 1];
   const frustum = (w, h, [ox, oy] = [0, 0]) =>
@@ -271,6 +278,14 @@
     // Box with any orientation, given by its three half axes.
     slab(center, ax, ay, az, tone) {
       this.boxes.push(...center, tone, ...ax, ...ay, ...az);
+    }
+
+    // Upright box that leans to a side. The lean holds the slopes of its axis.
+    crate(center, half, [x, z], tone) {
+      const up = unit([x, 1, z]);
+      const right = unit(cross(up, [0, 0, 1]));
+      const axes = [right, up, cross(right, up)];
+      this.slab(center, ...axes.map((axis, i) => axis.map((c) => c * half[i])), tone);
     }
 
     rod(a, b, width, tone) {
@@ -335,7 +350,8 @@
     }
   }
 
-  let programs, quad, meshes, shadow, image, targets;
+  const FLAT = { size: 1, heights: new Float32Array(1) };
+  let programs, quad, meshes, shadow, lifts, image, targets;
 
   function compile([vertex, fragment]) {
     const program = gl.createProgram();
@@ -424,6 +440,10 @@
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadow.texture, 0);
     gl.drawBuffers([gl.NONE]);
 
+    lifts = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, lifts);
+    for (const filter of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, filter, gl.NEAREST);
+
     const supported = [gl.R8, gl.DEPTH_COMPONENT24].map((format) =>
       gl.getInternalformatParameter(gl.RENDERBUFFER, format, gl.SAMPLES)?.[0] ?? 4);
     image = { target: gl.createFramebuffer(), width: 0, height: 0 };
@@ -467,7 +487,7 @@
       else if (type === gl.FLOAT_VEC4) gl.uniform4fv(at, value);
       else if (type === gl.FLOAT_VEC3) gl.uniform3fv(at, value);
       else if (type === gl.FLOAT_VEC2) gl.uniform2fv(at, value);
-      else if (type) gl.uniform1f(at, Number(value));
+      else if (type === gl.FLOAT) gl.uniform1f(at, Number(value));
     }
   }
 
@@ -540,8 +560,14 @@
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.disable(gl.DEPTH_TEST);
-    if (lattice) drawQuad('floor', { ...values, loose: [0, 0, 0, 0], ...lattice });
-    else if (ground !== undefined) drawQuad('ground', values);
+    if (lattice) {
+      const { size, heights } = lattice.lifts ?? FLAT;
+      gl.bindTexture(gl.TEXTURE_2D, lifts);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, size, size, 0, gl.RED, gl.FLOAT, heights);
+      drawQuad('floor', { ...values, loose: [0, 0, 0, 0], ...lattice, count: size });
+      gl.bindTexture(gl.TEXTURE_2D, shadow.texture);
+    }
+    if (!lattice && ground !== undefined) drawQuad('ground', values);
     draw('flat', frame.flats, values);
     gl.enable(gl.DEPTH_TEST);
     draw('box', frame.boxes, values);
