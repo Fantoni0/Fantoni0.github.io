@@ -90,12 +90,12 @@
       </div>
       <figure>
         <div class="stage" data-scene="field">
-          <img src="imgs/field.webp" width="1440" height="560" loading="lazy" alt="A field of lattice points that fades into the distance, with two basis vectors that get shorter while the points stay in place">
+          <img src="imgs/field.svg" width="1440" height="560" loading="lazy" alt="A field of lattice points that fades into the distance, with two basis vectors that get shorter while the points stay in place">
           <span class="tag" aria-hidden="true">b<sub>1</sub></span>
           <span class="tag" aria-hidden="true">b<sub>2</sub></span>
         </div>
         <figcaption>
-          <p>LLL reduces the basis of a lattice: the points stay in place and the vectors get shorter. In two dimensions this is easy. In a thousand, basis reduction is the best known way to attack <span class="whole">ML-KEM</span>, and it is <a href="https://cirg.org/statements/1/">far beyond practical reach</a>.</p>
+          <p>LLL reduces the basis of a lattice: the points stay in place and the vectors get shorter. In two dimensions this is easy. In a thousand, basis reduction is the best known way to attack <span class="whole">ML-KEM</span>, and it is <a href="https://cirg.org/statements/1/">far beyond practical reach</a>. <span class="hint">Drag an arrow to choose another basis. The figures on this page also turn.</span></p>
           <p class="status"><span data-status aria-hidden="true"></span> <button type="button" data-again hidden>New basis</button></p>
         </figcaption>
       </figure>
@@ -119,9 +119,9 @@
         <article class="work">
           <figure>
             <div class="stage" data-scene="tree">
-              <img src="imgs/tree.webp" width="720" height="540" loading="lazy" alt="A tree of cubes on a grid. The cubes from one leaf up to the root are highlighted.">
+              <img src="imgs/tree.svg" width="720" height="540" loading="lazy" alt="A tree of cubes on a grid. The cubes from one leaf up to the root are highlighted.">
             </div>
-            <figcaption>The notes in the pool are the leaves of a Merkle tree, and each new one changes the path up to the root. To spend a note, its owner proves that the path exists without showing which one it is.</figcaption>
+            <figcaption>The notes in the pool are the leaves of a Merkle tree, and each new one changes the path up to the root. To spend a note, its owner proves that the path exists without showing which one it is. <span class="hint">Move a note to another leaf, and the path goes with it.</span></figcaption>
           </figure>
           <div class="body">
             <h3>Stellar Private Payments</h3>
@@ -134,9 +134,9 @@
         <article class="work">
           <figure>
             <div class="stage" data-scene="matrices">
-              <img src="imgs/matrices.webp" width="720" height="540" loading="lazy" alt="A grid of columns floats above another one and lands on it, and the two become one.">
+              <img src="imgs/matrices.svg" width="720" height="540" loading="lazy" alt="A grid of columns floats above another one and lands on it, and the two become one.">
             </div>
-            <figcaption>Folding adds a random multiple of each new matrix to a running one. The size stays the same, and one check at the end covers them all.</figcaption>
+            <figcaption>Folding adds a random multiple of each new matrix to a running one. The size stays the same, and one check at the end covers them all. <span class="hint">Push the new matrix down to fold it.</span></figcaption>
           </figure>
           <div class="body">
             <h3>Folding for verifiable inference</h3>
@@ -149,9 +149,9 @@
         <article class="work">
           <figure>
             <div class="stage" data-scene="sheet">
-              <img src="imgs/sheet.webp" width="720" height="540" loading="lazy" alt="A sheet of sixteen panels, each with a point in the middle, folds in half four times into a small block.">
+              <img src="imgs/sheet.svg" width="720" height="540" loading="lazy" alt="A sheet of sixteen panels, each with a point in the middle, folds in half four times into a small block.">
             </div>
-            <figcaption>Four folds turn sixteen instances into one. With lattices, the scheme also has to keep the numbers small after every fold.</figcaption>
+            <figcaption>Four folds turn sixteen instances into one. With lattices, the scheme also has to keep the numbers small after every fold. <span class="hint">Drag the sheet to fold it or to open it.</span></figcaption>
           </figure>
           <div class="body">
             <h3>LatticeFold in Rust</h3>
@@ -164,9 +164,9 @@
         <article class="work">
           <figure>
             <div class="stage" data-scene="token">
-              <img src="imgs/token.webp" width="720" height="540" loading="lazy" alt="Three bars lock together and hold a sphere between them. When one bar leaves, the sphere is gone.">
+              <img src="imgs/token.svg" width="720" height="540" loading="lazy" alt="Three bars lock together and hold a sphere between them. When one bar leaves, the sphere is gone.">
             </div>
-            <figcaption>The authorities hold the token together. If one of them leaves, there is no token.</figcaption>
+            <figcaption>The authorities hold the token together. If one of them leaves, there is no token. <span class="hint">Pull out any of the bars.</span></figcaption>
           </figure>
           <div class="body">
             <h3>Anonymous access</h3>
@@ -179,10 +179,10 @@
         <article class="work">
           <figure>
             <div class="stage" data-scene="vote">
-              <img src="imgs/vote.webp" width="720" height="540" loading="lazy" alt="Many curves pass through two points, and a single curve passes through all five. It meets the vertical axis at the vote.">
+              <img src="imgs/vote.svg" width="720" height="540" loading="lazy" alt="Many curves pass through two points, and a single curve passes through all five. It meets the vertical axis at the vote.">
               <span class="tag" aria-hidden="true">vote</span>
             </div>
-            <figcaption>In SUVS the vote is the height where a curve meets the axis, and each party receives some points of the curve. Many curves fit the points of one party. Only one fits them all.</figcaption>
+            <figcaption>In SUVS the vote is the height where a curve meets the axis, and each party receives some points of the curve. Many curves fit the points of one party. Only one fits them all. <span class="hint">Drag the vote: the points of two parties stay in place, because without the third any vote is possible.</span></figcaption>
           </figure>
           <div class="body">
             <h3>Electronic voting</h3>
@@ -203,9 +203,9 @@
         <div>
           <figure>
             <div class="stage" data-scene="quantum">
-              <img src="imgs/quantum.webp" width="720" height="540" loading="lazy" alt="A field of square columns. It starts flat, forms waves, and ends as a few tall columns in a regular pattern.">
+              <img src="imgs/quantum.svg" width="720" height="540" loading="lazy" alt="A field of square columns. It starts flat, forms waves, and ends as a few tall columns in a regular pattern.">
             </div>
-            <figcaption>Shor's algorithm on a small discrete logarithm. The amplitudes add up until only a few outcomes are likely, and almost any of them reveals the key.</figcaption>
+            <figcaption>Shor's algorithm on a small discrete logarithm. The amplitudes add up until only a few outcomes are likely, and almost any of them reveals the key. <span class="hint">Pick a column to see how.</span><span class="count" data-status aria-hidden="true"></span></figcaption>
           </figure>
           <h3>The quantum attacker</h3>
           <p>Needs a large, error-corrected machine that nobody has built yet. With one, elliptic curves, pairings and RSA fall. Hash functions and the NIST lattice standards are expected to hold.</p>
@@ -213,9 +213,9 @@
         <div>
           <figure>
             <div class="stage" data-scene="search">
-              <img src="imgs/search.webp" width="720" height="540" loading="lazy" alt="Spheres roll down a hilly landscape of cubes. Most stop in shallow valleys.">
+              <img src="imgs/search.svg" width="720" height="540" loading="lazy" alt="Spheres roll down a hilly landscape of cubes. Most stop in shallow valleys.">
             </div>
-            <figcaption>Many searches start at random and run downhill. Most of them stop in a shallow valley. One in the deepest is enough.</figcaption>
+            <figcaption>Many searches start at random and run downhill. Most of them stop in a shallow valley. One in the deepest is enough. <span class="hint">Drop a sphere somewhere else.</span><span class="count" data-status aria-hidden="true"></span></figcaption>
           </figure>
           <h3>The AI-assisted attacker</h3>
           <p>Improves the attack itself, so it can reach any scheme with structure to exploit. In July 2026, researchers using an AI model <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">halved the effective key size</a> of HAWK, a candidate post-quantum signature. Its designers withdrew it the next day.</p>
@@ -245,7 +245,7 @@
           <h3>How noise hides a message</h3>
           <p>Both panels show the same message: one point of the lattice, moved by a little noise. Decoding rounds it to the center of its tile, marked with a ring.</p>
           <p>With a short basis, the secret key, that is the original point. With a long basis, the public key, it is usually another one. <span class="whole">ML-KEM</span> is more refined, but the idea is the same: only the secret key removes the noise.</p>
-          <label for="noise">Turn the noise</label>
+          <label for="noise">Drag the noise in a panel, or turn it here</label>
           <input id="noise" type="range" min="0" max="355" step="5" value="110">
         </figcaption>
         <div class="panels">
@@ -546,7 +546,7 @@
     <p>Write to me about privacy protocols, electronic voting or a move to post-quantum cryptography.</p>
     <p class="mail"><a href="mailto:antoniomlf@protonmail.com">antoniomlf@<wbr>protonmail.com</a></p>
     <div class="stage" data-scene="night">
-      <img src="imgs/field.webp" width="1440" height="560" loading="lazy" alt="">
+      <img src="imgs/field.svg" width="1440" height="560" loading="lazy" alt="">
     </div>
     <p class="small">&copy; <span id="year">2026</span> Antonio M. Larriba Flor. No cookies, no trackers, no third-party requests.</p>
   </footer>

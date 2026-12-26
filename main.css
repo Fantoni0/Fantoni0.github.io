@@ -294,14 +294,21 @@ nav a[aria-current] {
 
 canvas {
   position: absolute;
-  top: 0;
-  left: 0;
-  image-rendering: pixelated;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
+/* The figures turn when dragged sideways. Dragging a finger up or down still scrolls the page. */
 .turns {
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.press {
+  cursor: pointer;
 }
 
 .turns:active {
@@ -347,8 +354,20 @@ sub {
 }
 
 html:not(.figures) .tag,
-.stills .tag {
+html:not(.figures) .hint,
+.stills .tag,
+.stills .hint {
   display: none;
+}
+
+.hint {
+  color: var(--ink);
+}
+
+.count {
+  display: block;
+  min-height: 1.5em;
+  font-variant-numeric: tabular-nums;
 }
 
 .hero .stage {
@@ -656,7 +675,7 @@ footer .stage {
   }
 
   .hero .stage {
-    height: clamp(20rem, 100svh - 35rem, 40rem);
+    height: clamp(20rem, 100svh - 36.5rem, 40rem);
   }
 
   .hero figcaption {

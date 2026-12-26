@@ -1,10 +1,9 @@
 // Small WebGL2 renderer for grey scenes made of boxes, spheres and flat strokes, with soft shadows.
-// All the figures share one context, which draws off screen and copies the result to each canvas.
+// All the figures share one context, which draws off screen at full resolution and copies the result to each canvas.
 (function () {
   'use strict';
 
-  const SAMPLES = 3;
-  const SHADOW_SIZE = 1024;
+  const SHADOW_SIZE = 2048;
   const LIGHT = unit([-0.42, 0.8, 0.44]);
 
   const source = document.createElement('canvas');
@@ -12,35 +11,62 @@
   if (!gl) return;
 
   // Tone 0 is close to the paper and tone 1 is the ink, in both themes.
+  // `pixel` holds the size of a pixel in the scene: a constant part, and a part that grows with the depth.
   const COMMON = `#version 300 es
     precision highp float;
     precision highp sampler2DShadow;
     uniform mat4 view, projection, shadowMatrix;
     uniform vec3 light;
-    uniform vec2 fog;
-    uniform float dark, depthOnly, perspective, level;
-    uniform sampler2DShadow shadowMap;`;
+    uniform vec2 fog, pixel;
+    uniform float dark, depthOnly, perspective, level, seam, texel;
+    uniform sampler2DShadow shadowMap;
+    float footprint(float depth) { return pixel.x + pixel.y * depth; }`;
 
   const SHADE = `${COMMON}
     out vec4 color;
+
+    // Tent filter over 7x7 texels of the shadow map, where each read compares 2x2 of them.
     float lit(vec3 position, vec3 normal) {
-      vec4 p = shadowMatrix * vec4(position + normal * .05, 1.) * .5 + .5;
+      vec3 p = (shadowMatrix * vec4(position + normal * texel * 4.5, 1.)).xyz * .5 + .5;
+      vec2 at = floor(p.xy * ${SHADOW_SIZE}. + .5);
+      vec2 f = p.xy * ${SHADOW_SIZE}. + .5 - at;
+      vec4 wx = vec4(6., 28., 17., 1.) + vec4(-5., -11., 11., 5.) * f.x;
+      vec4 wy = vec4(6., 28., 17., 1.) + vec4(-5., -11., 11., 5.) * f.y;
+      vec4 x = (vec4(5., 16., 5., 0.) + vec4(-4., -4., 7., 1.) * f.x) / wx + vec4(-3.5, -1.5, .5, 2.5);
+      vec4 y = (vec4(5., 16., 5., 0.) + vec4(-4., -4., 7., 1.) * f.y) / wy + vec4(-3.5, -1.5, .5, 2.5);
       float sum = 0.;
-      for (int i = 0; i < 16; i++) {
-        vec2 offset = vec2(i & 3, i >> 2) - 1.5;
-        sum += texture(shadowMap, vec3(p.xy + offset * 2.2 / ${SHADOW_SIZE}., p.z - .0012));
+      for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+          sum += wx[i] * wy[j] * texture(shadowMap, vec3((at + vec2(x[i], y[j])) / ${SHADOW_SIZE}., p.z - 5e-5));
+        }
       }
-      return sum / 16.;
+      return sum / 2704.;
     }
+
     float shade(float tone, vec3 position, vec3 normal) {
-      float direct = max(dot(normal, light), 0.);
-      if (direct > 0.) direct *= lit(position, normal);
+      float facing = dot(normal, light);
+      // Without cast shadows, the light fades out gradually around the edge of the lit side.
+      float direct = texel == 0. ? .5 * (facing + sqrt(facing * facing + .03)) : facing > 0. ? facing * lit(position, normal) : 0.;
       float albedo = mix(mix(.97, .1, tone), mix(.36, 1., tone), dark);
       return albedo * (.42 + .08 * normal.y + .56 * direct);
     }
-    void emit(float brightness, float distance) {
+
+    void emit(float brightness, float depth, float coverage) {
       float ink = mix(1. - brightness, brightness, dark);
-      color = vec4(ink * (1. - smoothstep(fog.x, fog.y, distance)));
+      color = vec4(vec3(ink * (1. - smoothstep(fog.x, fog.y, depth))), coverage);
+    }`;
+
+  const GROUND = `${COMMON}
+    layout(location = 0) in vec2 corner;
+    out vec3 vPosition;
+    out vec2 vEdge;
+    out float vDepth;
+    void main() {
+      vPosition = vec3(corner.x * 60., level, corner.y * 60.);
+      vec4 p = view * vec4(vPosition, 1.);
+      vDepth = -p.z;
+      gl_Position = projection * p;
+      vEdge = gl_Position.xy * (1. - perspective);
     }`;
 
   const SHADERS = {
@@ -51,95 +77,138 @@
       layout(location = 3) in vec3 ax;
       layout(location = 4) in vec3 ay;
       layout(location = 5) in vec3 az;
-      out vec3 vPosition, vNormal;
-      out float vTone, vDistance;
+      out vec3 vPosition, vNormal, vLocal;
+      out float vDepth;
+      flat out vec3 vExtent, vFacing;
+      flat out float vTone;
       void main() {
         vPosition = center.xyz + mat3(ax, ay, az) * corner;
         vNormal = ax / dot(ax, ax) * normal.x + ay / dot(ay, ay) * normal.y + az / dot(az, az) * normal.z;
+        vExtent = vec3(length(ax), length(ay), length(az));
+        vLocal = corner * vExtent;
+        vFacing = abs(normal);
         vTone = center.w;
         vec4 p = view * vec4(vPosition, 1.);
-        vDistance = -p.z;
+        vDepth = -p.z;
         gl_Position = projection * p;
       }`, `${SHADE}
-      in vec3 vPosition, vNormal;
-      in float vTone, vDistance;
+      in vec3 vPosition, vNormal, vLocal;
+      in float vDepth;
+      flat in vec3 vExtent, vFacing;
+      flat in float vTone;
       void main() {
         if (depthOnly > .5) return;
-        emit(shade(vTone, vPosition, normalize(vNormal)), vDistance);
+        // Share of the pixel under the seams, the thin lines between columns that touch each other.
+        vec3 dx = dFdx(vLocal), dy = dFdy(vLocal);
+        vec3 w = sqrt(dx * dx + dy * dy) + 1e-6;
+        vec3 gap = vExtent - abs(vLocal);
+        vec3 line = max(min(vec3(seam), gap + .5 * w) - max(vec3(-seam), gap - .5 * w), 0.) / w * (1. - vFacing);
+        float brightness = shade(vTone, vPosition, normalize(vNormal));
+        brightness *= (.97 + .03 * vLocal.y / vExtent.y) * (1. - .3 * max(line.x, max(line.y, line.z)));
+        emit(brightness, vDepth, 1.);
       }`],
 
-    // A sphere is a quad that faces the camera, and each fragment intersects its ray with the sphere.
+    // A sphere is a disc parallel to the screen, so that perspective never stretches it, with the normals of a sphere.
     ball: [`${COMMON}
       layout(location = 0) in vec2 corner;
       layout(location = 2) in vec4 ball;
       layout(location = 3) in float tone;
-      out vec3 vRay;
+      out vec2 vDisc;
       flat out vec4 vBall;
       flat out float vTone;
       void main() {
         vBall = vec4((view * vec4(ball.xyz, 1.)).xyz, ball.w);
         vTone = tone;
-        vec3 toward = perspective > .5 ? -normalize(vBall.xyz) : vec3(0., 0., 1.);
-        vec3 across = normalize(cross(vec3(0., 1., 0.), toward));
-        vRay = vBall.xyz + (across * corner.x + cross(toward, across) * corner.y) * ball.w * 1.08;
-        gl_Position = projection * vec4(vRay, 1.);
+        vDisc = corner * (ball.w + footprint(-vBall.z));
+        gl_Position = projection * vec4(vBall.xyz + vec3(vDisc, 0.), 1.);
       }`, `${SHADE}
-      in vec3 vRay;
+      in vec2 vDisc;
       flat in vec4 vBall;
       flat in float vTone;
       void main() {
-        vec3 origin = perspective > .5 ? vec3(0.) : vec3(vRay.xy, 0.);
-        vec3 ray = perspective > .5 ? normalize(vRay) : vec3(0., 0., -1.);
-        vec3 offset = origin - vBall.xyz;
-        float b = dot(offset, ray);
-        float h = b * b - dot(offset, offset) + vBall.w * vBall.w;
-        if (h < 0.) discard;
-        vec3 hit = origin - ray * (b + sqrt(h));
+        float gap = length(vDisc);
+        float coverage = depthOnly > .5 ? step(gap, vBall.w) : clamp((vBall.w - gap) / footprint(-vBall.z) + .5, 0., 1.);
+        if (coverage == 0.) discard;
+        vec3 toward = perspective > .5 ? -normalize(vBall.xyz) : vec3(0., 0., 1.);
+        vec3 across = normalize(cross(vec3(0., 1., 0.), toward));
+        vec3 local = vec3(vDisc / max(gap, vBall.w), 0.);
+        local.z = sqrt(max(1. - dot(local, local), 0.));
+        vec3 normal = mat3(across, cross(toward, across), toward) * local;
+        vec3 hit = vBall.xyz + normal * vBall.w;
         vec4 clip = projection * vec4(hit, 1.);
         gl_FragDepth = clip.z / clip.w * .5 + .5;
         if (depthOnly > .5) return;
-        vec3 normal = (hit - vBall.xyz) / vBall.w;
         mat3 toWorld = transpose(mat3(view));
-        float gloss = pow(max(dot(reflect(ray, normal), mat3(view) * light), 0.), 24.);
+        float gloss = pow(max(dot(reflect(-toward, normal), mat3(view) * light), 0.), 24.);
         float brightness = shade(vTone, toWorld * (hit - view[3].xyz), toWorld * normal);
-        emit(brightness + gloss * .35 * vTone * (1. - dark), -hit.z);
+        emit(brightness + gloss * .35 * vTone * (1. - dark), -hit.z, coverage);
       }`],
 
+    // Each piece of a band joins two consecutive points of the buffer.
+    // It is some pixels wider than it looks, and the coverage of each pixel gives it a smooth edge.
     flat: [`${COMMON}
-      layout(location = 0) in vec4 vertex;
-      out float vAlpha, vDistance;
-      void main() {
-        vec4 p = view * vec4(vertex.xyz, 1.);
-        vAlpha = vertex.w;
-        vDistance = -p.z;
-        gl_Position = projection * p;
-      }`, `${COMMON}
-      in float vAlpha, vDistance;
-      out vec4 color;
-      void main() { color = vec4(vec3(1.), vAlpha * (1. - smoothstep(fog.x, fog.y, vDistance))); }`],
-
-    ground: [`${COMMON}
       layout(location = 0) in vec2 corner;
-      out vec3 vPosition;
-      out vec2 vEdge;
-      out float vDistance;
+      layout(location = 1) in vec4 start;
+      layout(location = 2) in vec4 startSide;
+      layout(location = 3) in vec4 end;
+      layout(location = 4) in vec4 endSide;
+      out float vDepth, vAcross, vHalf;
+      flat out float vAlpha;
       void main() {
-        vPosition = vec3(corner.x * 60., level, corner.y * 60.);
-        vec4 p = view * vec4(vPosition, 1.);
-        vDistance = -p.z;
-        gl_Position = projection * p;
-        vEdge = gl_Position.xy * (1. - perspective);
-      }`, `${SHADE}
+        vec4 point = corner.x < 0. ? start : end;
+        vec4 side = corner.x < 0. ? startSide : endSide;
+        vAlpha = start.w;
+        vHalf = side.w;
+        vAcross = corner.y * (vHalf + 3. * footprint(-(view * vec4(point.xyz, 1.)).z));
+        vec4 p = view * vec4(point.xyz + side.xyz * vAcross, 1.);
+        vDepth = -p.z;
+        gl_Position = vAlpha == 0. ? vec4(2., 2., 2., 1.) : projection * p;
+      }`, `${COMMON}
+      in float vDepth, vAcross, vHalf;
+      flat in float vAlpha;
+      out vec4 color;
+      void main() {
+        float w = length(vec2(dFdx(vAcross), dFdy(vAcross)));
+        float coverage = max(min(vHalf, vAcross + .5 * w) - max(-vHalf, vAcross - .5 * w), 0.) / w;
+        color = vec4(vec3(1.), vAlpha * coverage * (1. - smoothstep(fog.x, fog.y, vDepth)));
+      }`],
+
+    ground: [GROUND, `${SHADE}
       in vec3 vPosition;
       in vec2 vEdge;
-      in float vDistance;
+      in float vDepth;
       void main() {
         float shadow = 1. - lit(vPosition, vec3(0., 1., 0.));
         float inside = 1. - smoothstep(.6, 1., max(abs(vEdge.x), abs(vEdge.y)));
-        color = vec4(shadow * .2 * (1. - dark) * inside * (1. - smoothstep(fog.x, fog.y, vDistance)));
+        color = vec4(vec3(1.), shadow * .2 * (1. - dark) * inside * (1. - smoothstep(fog.x, fog.y, vDepth)));
       }`],
 
-    // Averages the samples of each pixel and maps them from the paper to the ink.
+    // Shadows of a lattice of spheres on the ground, without a shadow map. They get softer with the distance.
+    floor: [GROUND, `${COMMON}
+      uniform vec2 cellA, cellB;
+      uniform vec4 loose;
+      uniform float radius;
+      in vec3 vPosition;
+      in float vDepth;
+      out vec4 color;
+      float hidden(vec3 center, float r) {
+        vec3 to = center - vPosition;
+        float along = max(dot(to, light), .001);
+        float gap = length(to - along * light);
+        return 1. - smoothstep(r - .35 * along, r + .35 * along, gap);
+      }
+      void main() {
+        mat2 cell = mat2(cellA, cellB);
+        vec2 corner = floor(inverse(cell) * (vPosition.xz + light.xz / light.y * radius));
+        float shadow = loose.w > 0. ? hidden(loose.xyz, loose.w) : 0.;
+        for (int i = 0; i < 4; i++) {
+          vec2 at = cell * (corner + vec2(i & 1, i >> 1));
+          shadow = max(shadow, hidden(vec3(at.x, radius, at.y), radius));
+        }
+        color = vec4(vec3(1.), shadow * .22 * (1. - dark) * (1. - smoothstep(fog.x, fog.y, vDepth)));
+      }`],
+
+    // Maps the image from the paper to the ink.
     screen: [`#version 300 es
       layout(location = 0) in vec2 corner;
       void main() { gl_Position = vec4(corner, 0., 1.); }`, `#version 300 es
@@ -147,13 +216,7 @@
       uniform sampler2D image;
       uniform vec3 paper, ink;
       out vec4 color;
-      void main() {
-        float sum = 0.;
-        for (int i = 0; i < ${SAMPLES * SAMPLES}; i++) {
-          sum += texelFetch(image, ivec2(gl_FragCoord.xy) * ${SAMPLES} + ivec2(i % ${SAMPLES}, i / ${SAMPLES}), 0).r;
-        }
-        color = vec4(mix(paper, ink, sum / ${SAMPLES * SAMPLES}.), 1.);
-      }`],
+      void main() { color = vec4(mix(paper, ink, texelFetch(image, ivec2(gl_FragCoord.xy), 0).r), 1.); }`],
   };
 
   function dot(a, b) {
@@ -221,22 +284,35 @@
       this.balls.push(...center, radius, tone);
     }
 
-    // Flat shapes go under the solids, or over everything when `above` is set.
-    fill(points, alpha) {
+    // Band along a line. Each point comes with the direction across the band and with half of its width there.
+    // Bands go under the solids, or over everything when `above` is set. The last point is clear, to end the band.
+    band(points, alpha) {
       const list = this.above ? this.overlays : this.flats;
-      for (let i = 1; i + 1 < points.length; i++) {
-        for (const p of [points[0], points[i], points[i + 1]]) list.push(...p, alpha);
-      }
+      points.forEach(([[x, y, z], [ax, ay, az], half], i) => {
+        list.push(x, y, z, i + 1 < points.length ? alpha : 0, ax, ay, az, half);
+      });
+    }
+
+    // Parallelogram given by a corner and two sides.
+    tile(corner, u, v, alpha) {
+      const half = Math.sqrt(dot(v, v)) / 2;
+      const at = (s) => [corner.map((x, i) => x + u[i] * s + v[i] / 2), unit(v), half];
+      this.band([at(0), at(1)], alpha);
     }
 
     // Flat line of constant width that lies on the plane with the given normal.
     stroke(points, width, alpha, normal = [0, 1, 0]) {
-      const sides = points.map((_, i) => {
+      this.band(points.map((p, i) => {
         const [a, b] = [points[Math.max(i - 1, 0)], points[Math.min(i + 1, points.length - 1)]];
-        return unit(cross(b.map((x, k) => x - a[k]), normal)).map((x) => (x * width) / 2);
-      });
-      const at = (i, side) => points[i].map((x, k) => x + side * sides[i][k]);
-      for (let i = 0; i + 1 < points.length; i++) this.fill([at(i, -1), at(i + 1, -1), at(i + 1, 1), at(i, 1)], alpha);
+        return [p, unit(cross([b[0] - a[0], b[1] - a[1], b[2] - a[2]], normal)), width / 2];
+      }), alpha);
+    }
+
+    ring([x, y, z], radius, width, alpha) {
+      this.band(Array.from({ length: 65 }, (_, i) => {
+        const across = [Math.cos((i * Math.PI) / 32), 0, Math.sin((i * Math.PI) / 32)];
+        return [[x + radius * across[0], y, z + radius * across[2]], across, width / 2];
+      }), alpha);
     }
 
     // Arrow between two spheres of radius `gap`, turned towards the camera.
@@ -244,15 +320,22 @@
       const along = to.map((x, i) => x - from[i]);
       const length = Math.sqrt(dot(along, along));
       const u = unit(along);
-      const side = unit(cross(u, axes(camera)[2]));
-      const at = (s, w) => from.map((x, i) => x + u[i] * s + side[i] * w * width);
-      const [tip, neck] = [length - gap, length - gap - width * 6];
-      this.fill([at(gap, -0.5), at(neck, -0.5), at(neck, 0.5), at(gap, 0.5)], 1);
-      this.fill([at(neck, -2), at(tip, 0), at(neck, 2)], 1);
+      const across = unit(cross(u, axes(camera)[2]));
+      const size = Math.min(1, (length - 2 * gap) / (width * 8));
+      if (size <= 0) return;
+      const at = (s, half) => [from.map((x, i) => x + u[i] * s), across, half * width * size];
+      const neck = length - gap - width * 6 * size;
+      this.band([at(gap, 0.5), at(neck, 0.5)], 1);
+      this.band([at(neck, 2), at(length - gap, 0)], 1);
+    }
+
+    equals(other) {
+      return ['boxes', 'balls', 'flats', 'overlays'].every((name) =>
+        this[name].length === other[name].length && this[name].every((x, i) => x === other[name][i]));
     }
   }
 
-  let programs, quad, meshes, shadow, image;
+  let programs, quad, meshes, shadow, image, targets;
 
   function compile([vertex, fragment]) {
     const program = gl.createProgram();
@@ -265,8 +348,8 @@
     gl.linkProgram(program);
     const uniforms = {};
     for (let i = 0; i < (gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS) ?? 0); i++) {
-      const { name } = gl.getActiveUniform(program, i);
-      uniforms[name] = gl.getUniformLocation(program, name);
+      const { name, type } = gl.getActiveUniform(program, i);
+      uniforms[name] = { at: gl.getUniformLocation(program, name), type };
     }
     return { program, uniforms };
   }
@@ -279,8 +362,7 @@
   }
 
   // Interleaved attributes: each entry of the layout is [location, size].
-  function attributes(layout, divisor) {
-    const stride = layout.reduce((sum, [, size]) => sum + size, 0);
+  function attributes(layout, divisor, stride = layout.reduce((sum, [, size]) => sum + size, 0)) {
     let offset = 0;
     for (const [location, size] of layout) {
       gl.enableVertexAttribArray(location);
@@ -288,7 +370,7 @@
       gl.vertexAttribDivisor(location, divisor);
       offset += size;
     }
-    return stride;
+    return { stride, overlap: offset / stride - 1 };
   }
 
   function cube() {
@@ -318,22 +400,21 @@
   function setup() {
     programs = Object.fromEntries(Object.entries(SHADERS).map(([name, shaders]) => [name, compile(shaders)]));
 
-    const mesh = (vertices, layout, instances) => {
+    // Every shape is an instance of a cube or of a square. The pieces of a band overlap: the end of each one starts the next.
+    const mesh = ([vertices, layout], instances, stride) => {
       const array = gl.createVertexArray();
       gl.bindVertexArray(array);
-      if (vertices) {
-        gl.bindBuffer(gl.ARRAY_BUFFER, vertices.buffer);
-        attributes(vertices.layout, 0);
-      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, vertices);
+      attributes(layout, 0);
       const target = buffer();
-      return { array, target, stride: attributes(layout, instances ? 1 : 0), instances };
+      return { array, target, ...attributes(instances, 1, stride) };
     };
-    quad = { buffer: buffer([-1, -1, 1, -1, -1, 1, 1, 1]), layout: [[0, 2]] };
-    quad.array = mesh(quad, [], 0).array;
+    const square = [buffer([-1, -1, 1, -1, -1, 1, 1, 1]), [[0, 2]]];
+    quad = mesh(square, []).array;
     meshes = {
-      box: mesh({ buffer: buffer(cube()), layout: [[0, 3], [1, 3]] }, [[2, 4], [3, 3], [4, 3], [5, 3]], [gl.TRIANGLES, 36]),
-      ball: mesh(quad, [[2, 4], [3, 1]], [gl.TRIANGLE_STRIP, 4]),
-      flat: mesh(null, [[0, 4]]),
+      box: mesh([buffer(cube()), [[0, 3], [1, 3]]], [[2, 4], [3, 3], [4, 3], [5, 3]]),
+      ball: mesh(square, [[2, 4], [3, 1]]),
+      flat: mesh(square, [[1, 4], [2, 4], [3, 4], [4, 4]], 8),
     };
 
     shadow = { texture: texture(gl.DEPTH_COMPONENT24, SHADOW_SIZE, SHADOW_SIZE), target: gl.createFramebuffer() };
@@ -342,108 +423,138 @@
     gl.bindFramebuffer(gl.FRAMEBUFFER, shadow.target);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadow.texture, 0);
     gl.drawBuffers([gl.NONE]);
+
+    const supported = [gl.R8, gl.DEPTH_COMPONENT24].map((format) =>
+      gl.getInternalformatParameter(gl.RENDERBUFFER, format, gl.SAMPLES)?.[0] ?? 4);
     image = { target: gl.createFramebuffer(), width: 0, height: 0 };
+    targets = { most: Math.min(8, ...supported) };
   }
 
-  // The off-screen image only grows, so that figures of different sizes can share it.
+  // Returns a multisampled target. Targets only grow, so that figures of different sizes can share them.
   function reserve(width, height) {
-    if (width <= image.width && height <= image.height) return;
-    image.width = source.width = Math.max(width, image.width);
-    image.height = source.height = Math.max(height, image.height);
-    gl.deleteTexture(image.texture);
-    gl.deleteRenderbuffer(image.depth);
-    image.texture = texture(gl.RGBA8, image.width * SAMPLES, image.height * SAMPLES);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-    image.depth = gl.createRenderbuffer();
-    gl.bindRenderbuffer(gl.RENDERBUFFER, image.depth);
-    gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, image.width * SAMPLES, image.height * SAMPLES);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, image.target);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, image.texture, 0);
-    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, image.depth);
+    if (width > image.width || height > image.height) {
+      image.width = source.width = Math.max(width, image.width);
+      image.height = source.height = Math.max(height, image.height);
+      gl.deleteTexture(image.texture);
+      image.texture = texture(gl.R8, image.width, image.height);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, image.target);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, image.texture, 0);
+    }
+    const samples = Math.min(targets.most, width * height > 2e6 ? 4 : 8);
+    const target = (targets[samples] ??= { target: gl.createFramebuffer(), width: 0, height: 0 });
+    if (width > target.width || height > target.height) {
+      target.width = Math.max(width, target.width);
+      target.height = Math.max(height, target.height);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, target.target);
+      for (const [name, format, attachment] of [['color', gl.R8, gl.COLOR_ATTACHMENT0], ['depth', gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]]) {
+        gl.deleteRenderbuffer(target[name]);
+        target[name] = gl.createRenderbuffer();
+        gl.bindRenderbuffer(gl.RENDERBUFFER, target[name]);
+        gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, format, target.width, target.height);
+        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, attachment, gl.RENDERBUFFER, target[name]);
+      }
+    }
+    return target.target;
   }
 
   function use(name, values) {
     const { program, uniforms } = programs[name];
     gl.useProgram(program);
     for (const [key, value] of Object.entries(values)) {
-      const at = uniforms[key];
-      if (!at) continue;
-      if (value.length === 16) gl.uniformMatrix4fv(at, false, value);
-      else if (value.length === 3) gl.uniform3fv(at, value);
-      else if (value.length === 2) gl.uniform2fv(at, value);
-      else gl.uniform1f(at, Number(value));
+      const { at, type } = uniforms[key] ?? {};
+      if (type === gl.FLOAT_MAT4) gl.uniformMatrix4fv(at, false, value);
+      else if (type === gl.FLOAT_VEC4) gl.uniform4fv(at, value);
+      else if (type === gl.FLOAT_VEC3) gl.uniform3fv(at, value);
+      else if (type === gl.FLOAT_VEC2) gl.uniform2fv(at, value);
+      else if (type) gl.uniform1f(at, Number(value));
     }
   }
 
   function draw(name, data, values) {
     if (!data.length) return;
-    const { array, target, stride, instances } = meshes[name];
+    const { array, target, stride, overlap } = meshes[name];
     use(name, values);
     gl.bindVertexArray(array);
     gl.bindBuffer(gl.ARRAY_BUFFER, target);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.DYNAMIC_DRAW);
-    if (instances) gl.drawArraysInstanced(instances[0], 0, instances[1], data.length / stride);
-    else gl.drawArrays(gl.TRIANGLES, 0, data.length / stride);
+    const count = data.length / stride - overlap;
+    if (name === 'box') gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, count);
+    else gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
   }
 
   function drawQuad(name, values) {
     use(name, values);
-    gl.bindVertexArray(quad.array);
+    gl.bindVertexArray(quad);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  // Far spheres go first, because the edge of a sphere blends with what is already drawn.
+  function sorted(balls, view) {
+    const order = Array.from({ length: balls.length / 5 }, (_, i) => {
+      const [x, y, z] = [balls[i * 5], balls[i * 5 + 1], balls[i * 5 + 2]];
+      return [view[2] * x + view[6] * y + view[10] * z, i * 5];
+    });
+    return order.sort((a, b) => a[0] - b[0]).flatMap(([, i]) => balls.slice(i, i + 5));
   }
 
   // `unit` is the size of a pixel in the scene, measured at the target of the camera.
   function render(context, frame, camera, { paper, ink, dark }) {
     if (gl.isContextLost()) return;
     const { width, height } = context.canvas;
-    const { target, distance = 40, reach, fog = CLEAR, ground, offset } = camera;
-    reserve(width, height);
+    const { target, distance = 40, reach = 0, fog = CLEAR, ground, offset, lattice, seam = 0 } = camera;
+    const multisampled = reserve(width, height);
 
     const half = [width, height].map((size) => (size / 2) * camera.unit);
     const view = look(target, axes(camera), distance);
     const projection = camera.perspective
       ? frustum(half[0] / distance, half[1] / distance, offset)
       : orthographic(half[0], half[1], offset);
-    const shadowView = look(target, orient(LIGHT), 60);
-    const shadowProjection = orthographic(reach, reach);
-    const values = { light: LIGHT, fog, dark, perspective: Boolean(camera.perspective), depthOnly: false, level: ground ?? 0 };
+    const values = {
+      light: LIGHT, fog, dark, seam, perspective: Boolean(camera.perspective), depthOnly: false, level: ground ?? 0,
+      pixel: camera.perspective ? [0, camera.unit / distance] : [camera.unit, 0], texel: (2 * reach) / SHADOW_SIZE,
+    };
 
     gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, null);
-    gl.enable(gl.DEPTH_TEST);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, shadow.target);
-    gl.viewport(0, 0, SHADOW_SIZE, SHADOW_SIZE);
-    gl.clear(gl.DEPTH_BUFFER_BIT);
-    const caster = { ...values, view: shadowView, projection: shadowProjection, depthOnly: true, perspective: false };
-    draw('box', frame.boxes, caster);
-    draw('ball', frame.balls, caster);
+    gl.disable(gl.BLEND);
+    if (reach) {
+      const shadowView = look(target, orient(LIGHT), 60);
+      const shadowProjection = orthographic(reach, reach);
+      const caster = { ...values, view: shadowView, projection: shadowProjection, depthOnly: true, perspective: false, pixel: [0, 0] };
+      values.shadowMatrix = multiply(shadowProjection, shadowView);
+      gl.bindTexture(gl.TEXTURE_2D, null);
+      gl.enable(gl.DEPTH_TEST);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, shadow.target);
+      gl.viewport(0, 0, SHADOW_SIZE, SHADOW_SIZE);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      draw('box', frame.boxes, caster);
+      draw('ball', frame.balls, caster);
+    }
 
-    Object.assign(values, { view, projection, shadowMatrix: multiply(shadowProjection, shadowView) });
+    Object.assign(values, { view, projection });
     gl.bindTexture(gl.TEXTURE_2D, shadow.texture);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, image.target);
-    gl.viewport(0, 0, width * SAMPLES, height * SAMPLES);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, multisampled);
+    gl.viewport(0, 0, width, height);
     gl.clearColor(0, 0, 0, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    const blend = (list, haze) => {
-      gl.enable(gl.BLEND);
-      gl.disable(gl.DEPTH_TEST);
-      draw('flat', list, { ...values, fog: haze });
-      gl.enable(gl.DEPTH_TEST);
-      gl.disable(gl.BLEND);
-    };
-    if (ground !== undefined) {
-      gl.disable(gl.DEPTH_TEST);
-      drawQuad('ground', values);
-    }
-    blend(frame.flats, fog);
-    draw('box', frame.boxes, values);
-    draw('ball', frame.balls, values);
-    blend(frame.overlays, CLEAR);
-
     gl.disable(gl.DEPTH_TEST);
+    if (lattice) drawQuad('floor', { ...values, loose: [0, 0, 0, 0], ...lattice });
+    else if (ground !== undefined) drawQuad('ground', values);
+    draw('flat', frame.flats, values);
+    gl.enable(gl.DEPTH_TEST);
+    draw('box', frame.boxes, values);
+    draw('ball', sorted(frame.balls, view), values);
+    gl.disable(gl.DEPTH_TEST);
+    draw('flat', frame.overlays, { ...values, fog: CLEAR });
+    gl.disable(gl.BLEND);
+
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, multisampled);
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, image.target);
+    gl.blitFramebuffer(0, 0, width, height, 0, 0, width, height, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0, gl.DEPTH_ATTACHMENT]);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    gl.viewport(0, 0, width, height);
     gl.bindTexture(gl.TEXTURE_2D, image.texture);
     drawQuad('screen', { paper, ink });
     context.drawImage(source, 0, source.height - height, width, height, 0, 0, width, height);
@@ -458,6 +569,18 @@
     return [width / 2 + px * zoom + (offset[0] * width) / 2, height / 2 - py * zoom - (offset[1] * height) / 2];
   }
 
+  // Line of sight through a pixel of the canvas: a point of the scene and a direction.
+  function sight(x, y, camera, width, height) {
+    const { target, distance = 40, offset = [0, 0] } = camera;
+    const [right, up, backward] = axes(camera);
+    const sx = (x - (width * (1 + offset[0])) / 2) * camera.unit;
+    const sy = ((height * (1 - offset[1])) / 2 - y) * camera.unit;
+    const eye = target.map((t, i) => t + backward[i] * distance);
+    const across = right.map((r, i) => r * sx + up[i] * sy);
+    if (camera.perspective) return [eye, unit(across.map((a, i) => a - backward[i] * distance))];
+    return [eye.map((e, i) => e + across[i]), backward.map((b) => -b)];
+  }
+
   setup();
   source.addEventListener('webglcontextlost', (event) => event.preventDefault());
   source.addEventListener('webglcontextrestored', () => {
@@ -465,5 +588,5 @@
     window.studio.restored?.();
   });
 
-  window.studio = { Frame, render, project, axes };
+  window.studio = { Frame, render, project, sight, axes };
 })();
