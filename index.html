@@ -64,7 +64,6 @@
     <nav aria-label="Main">
       <a href="#about">About</a>
       <a href="#work">Work</a>
-      <a href="#pqai">PQAI</a>
       <a href="#papers">Papers</a>
       <a href="#talks">Talks</a>
       <a href="doc/cv.pdf">CV</a>
@@ -106,7 +105,7 @@
         <div class="body">
           <p>Since 2023 I have been a <strong>Cryptography Research Engineer</strong> at <a href="https://www.nethermind.com/">Nethermind</a>. I work on <a href="#work">Stellar Private Payments</a>, a shielded pool where transfers stay confidential and compliance rules still apply. Before that I worked on folding schemes, first over lattices and then for neural network inference.</p>
           <p>I did my <strong>PhD</strong> at the <a href="https://www.upv.es/">Universitat Politècnica de València</a>, in the <a href="https://alfa.webs.upv.es/">ALFA</a> group, supervised by <a href="https://personales.upv.es/dlopezr/">Damián López</a> and <a href="https://jsempere.webs.upv.es/">José M. Sempere</a>. The question behind it was how people can vote, or get access to a service, when no single authority deserves all the trust.</p>
-          <p>Today I am most interested in <strong>PQAI</strong>: cryptography that holds against quantum computers and against AI-assisted cryptanalysis. <a href="#pqai">Below</a> I explain why these are two different problems.</p>
+          <p>Post-quantum security has been part of my work since the PhD, from voting to lattice-based folding. Today that means <a href="https://www.nethermind.io/blog/pqai-two-clocks-on-digital-asset-cryptography"><strong>PQAI</strong></a>: a scheme also has to hold against AI-assisted cryptanalysis.</p>
         </div>
       </div>
     </section>
@@ -186,57 +185,34 @@
             <h3>Electronic voting</h3>
             <p class="when">2020 to 2026</p>
             <p>Six years on one question: whom do we have to trust to count a vote? The <a href="https://doi.org/10.1016/j.cose.2020.101940">first scheme</a> needs two authorities that never share information. The <a href="https://doi.org/10.15388/20-INFOR440">second</a> makes the political parties partners in the election, on a public blockchain.</p>
-            <p><a href="https://doi.org/10.15388/22-INFOR503">SUVS</a> hides each vote by splitting it among those parties, without encryption. The most recent, <a href="https://doi.org/10.15388/25-INFOR616">DiReCT</a>, identifies who is at fault when a voter is blocked or a ballot is refused.</p>
+            <p><a href="https://doi.org/10.15388/22-INFOR503">SUVS</a> splits each vote among those parties instead of encrypting it. Unless they all collude, no computer can recover it. The most recent, <a href="https://doi.org/10.15388/25-INFOR616">DiReCT</a>, identifies who is at fault when a voter is blocked or a ballot is refused.</p>
           </div>
         </article>
       </div>
     </section>
 
     <section id="pqai">
-      <h2>Cryptography for two attackers</h2>
-      <div class="body">
-        <p>For years, preparing cryptography for the future meant preparing for a quantum computer. In 2026 a second attacker became real: ordinary computers, with AI looking for better algorithms. <a href="https://blog.ethereum.org/2026/11/23/pqai-0">PQAI</a> names the goal of holding against both, post-quantum and post-AI security.</p>
-      </div>
+      <h2>Two attackers</h2>
       <div class="pair">
-        <div>
-          <figure>
-            <div class="stage" data-scene="quantum">
-              <img src="imgs/quantum.svg" width="720" height="540" loading="lazy" alt="A field of square columns. It starts flat, forms waves, and ends as a few tall columns in a regular pattern.">
-            </div>
-            <figcaption>Shor's algorithm on a small discrete logarithm. The amplitudes add up until only a few outcomes are likely, and almost any of them reveals the key. <span class="hint">Pick a column to see how.</span><span class="count" data-status aria-hidden="true"></span></figcaption>
-          </figure>
-          <h3>The quantum attacker</h3>
-          <p>Needs a large, error-corrected machine that nobody has built yet. With one, elliptic curves, pairings and RSA fall. Hash functions and the NIST lattice standards are expected to hold.</p>
-        </div>
-        <div>
-          <figure>
-            <div class="stage" data-scene="search">
-              <img src="imgs/search.svg" width="720" height="540" loading="lazy" alt="Spheres roll down a hilly landscape of cubes. Most stop in shallow valleys.">
-            </div>
-            <figcaption>Many searches start at random and run downhill. Most of them stop in a shallow valley. One in the deepest is enough. <span class="hint">Drop a sphere somewhere else.</span><span class="count" data-status aria-hidden="true"></span></figcaption>
-          </figure>
-          <h3>The AI-assisted attacker</h3>
-          <p>Improves the attack itself, so it can reach any scheme with structure to exploit. In July 2026, researchers using an AI model <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">halved the effective key size</a> of HAWK, a candidate post-quantum signature. Its designers withdrew it the next day.</p>
-        </div>
+        <figure>
+          <div class="stage" data-scene="quantum">
+            <img src="imgs/quantum.svg" width="720" height="540" loading="lazy" alt="A field of square columns. It starts flat, forms waves, and ends as a few tall columns in a regular pattern.">
+          </div>
+          <figcaption>
+            <h3>The quantum attacker</h3>
+            <p>Shor's algorithm on a small discrete logarithm. The amplitudes add up until only a few outcomes are likely, and almost any of them reveals the key. <span class="hint">Pick a column to see how.</span><span class="count" data-status aria-hidden="true"></span></p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="stage" data-scene="search">
+            <img src="imgs/search.svg" width="720" height="540" loading="lazy" alt="Spheres roll down a hilly landscape of cubes. Most stop in shallow valleys.">
+          </div>
+          <figcaption>
+            <h3>The AI-assisted attacker</h3>
+            <p>Many searches start at random and run downhill. Most of them stop in a shallow valley. One in the deepest is enough. <span class="hint">Drop a sphere somewhere else.</span><span class="count" data-status aria-hidden="true"></span></p>
+          </figcaption>
+        </figure>
       </div>
-      <div class="body">
-        <p>A scheme can pass the first test and fail the second. The ground can also move without an explanation: in December 2026 the Ethereum Foundation <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">warned</a> that BN254, a curve behind many deployed SNARKs, should be treated as insecure even against classical attackers, and gave no cause. I take three design rules from this.</p>
-      </div>
-      <ol class="rules">
-        <li>
-          <h3>Assume less</h3>
-          <p>Hash functions come first, because they have the least structure to attack. Lattices come next: their structure gives us key exchange and folding, and it also gives an attacker something to study.</p>
-          <p>In November 2026 an AI model found <a href="https://github.com/anthropics/formal-math/tree/main/lattices">a quantum algorithm</a> that exploits this structure. At the sizes of <span class="whole">ML-KEM</span> and <span class="whole">ML-DSA</span> it is <a href="https://cirg.org/statements/1/">far slower</a> than the attacks known before, so the standards hold.</p>
-        </li>
-        <li>
-          <h3>Make every scheme replaceable</h3>
-          <p>The list of safe schemes can change faster than a deployed system. Keys, proofs and ciphertexts need versions, and a contract needs a way to retire its verifier.</p>
-        </li>
-        <li>
-          <h3>Protect first what cannot be replaced</h3>
-          <p>In a shielded pool, a new proof system stops future forgeries. The encrypted notes already on the ledger stay there, and anyone can store them now and open them years later. Their key exchange should move first.</p>
-        </li>
-      </ol>
 
       <figure id="decode" hidden>
         <figcaption>
@@ -257,58 +233,6 @@
           </div>
         </div>
       </figure>
-
-      <div class="body">
-        <p>Some problems need no assumption at all. In <a href="https://doi.org/10.15388/22-INFOR503">SUVS</a>, each vote is split into shares among the competing parties. Whoever misses one share learns nothing about the vote, with any computer and any algorithm, because its secrecy comes from information theory.</p>
-      </div>
-
-      <table>
-        <caption>What a large quantum computer would do to each building block, and today's best candidates to replace it. Status in December 2026.</caption>
-        <thead>
-          <tr>
-            <th scope="col">Building block</th>
-            <th scope="col">In use today</th>
-            <th scope="col">Under a quantum attacker</th>
-            <th scope="col">Where to move</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Signatures</th>
-            <td data-label="In use today">ECDSA, EdDSA, BLS</td>
-            <td data-label="Under a quantum attacker">Can be forged</td>
-            <td data-label="Where to move"><a href="https://csrc.nist.gov/pubs/fips/205/final">SLH-DSA</a> and XMSS (hashes), <a href="https://csrc.nist.gov/pubs/fips/204/final"><span class="whole">ML-DSA</span></a> (lattices)</td>
-          </tr>
-          <tr>
-            <th scope="row">Key exchange</th>
-            <td data-label="In use today">ECDH</td>
-            <td data-label="Under a quantum attacker">Opens, together with any traffic recorded before</td>
-            <td data-label="Where to move"><a href="https://csrc.nist.gov/pubs/fips/203/final"><span class="whole">ML-KEM</span></a> (lattices), combined with ECDH</td>
-          </tr>
-          <tr>
-            <th scope="row">Succinct proofs</th>
-            <td data-label="In use today">Groth16, PLONK with KZG</td>
-            <td data-label="Under a quantum attacker">Can be forged, but old Groth16 proofs still hide their witness</td>
-            <td data-label="Where to move">FRI and WHIR (hashes), LatticeFold (lattices)</td>
-          </tr>
-          <tr>
-            <th scope="row">Hash functions</th>
-            <td data-label="In use today">SHA-2, SHA-3</td>
-            <td data-label="Under a quantum attacker">Hold, with a smaller margin</td>
-            <td data-label="Where to move">Keep them, with outputs of 256 bits or more</td>
-          </tr>
-          <tr>
-            <th scope="row">Secret sharing</th>
-            <td data-label="In use today">Shamir</td>
-            <td data-label="Under a quantum attacker">Holds, because it needs no assumption</td>
-            <td data-label="Where to move">Keep it</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="body">
-        <p>For the wider picture, my colleagues at Nethermind keep the two threats on <a href="https://www.nethermind.io/blog/pqai-two-clocks-on-digital-asset-cryptography">separate clocks</a> and date what is known about each.</p>
-      </div>
     </section>
 
     <section id="experience">
