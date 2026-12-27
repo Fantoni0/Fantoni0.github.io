@@ -6,7 +6,7 @@
   const SHADOW_SIZE = 2048;
   const LIGHT = unit([-0.42, 0.8, 0.44]);
   // Radius of the shaft of an arrow, and radius and length of its head.
-  const [SHAFT, HEAD, POINT] = [0.045, 0.125, 0.38];
+  const [SHAFT, HEAD, POINT] = [0.03, 0.095, 0.32];
 
   const source = document.createElement('canvas');
   const gl = source.getContext('webgl2', { antialias: false, depth: false });

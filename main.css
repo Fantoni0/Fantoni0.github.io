@@ -32,9 +32,12 @@
   --mark: var(--grid);
   --icon: 16px;
   --dot: 0.875rem;
+  --thin: 1px;
   --quick: 0.2s;
+  --slow: 0.4s;
   --gutter: max(1.25rem, 50% - 38rem);
   color-scheme: light dark;
+  interpolate-size: allow-keywords;
 }
 
 :root[data-theme='light'] {
@@ -77,6 +80,7 @@
     --heading: calc(4 * var(--grid));
     --mark: calc(2 * var(--grid));
     --icon: 32px;
+    --thin: 2px;
   }
 }
 
@@ -185,8 +189,7 @@ button:hover {
 }
 
 .when,
-.small,
-figcaption {
+.small {
   color: var(--soft);
   font-size: 0.9375rem;
 }
@@ -258,12 +261,8 @@ nav a[aria-current] {
   shape-rendering: crispEdges;
 }
 
-.stage,
-figure {
-  position: relative;
-}
-
 .stage {
+  position: relative;
   overflow: hidden;
 }
 
@@ -338,11 +337,6 @@ canvas {
   }
 }
 
-.hero figcaption {
-  bottom: -2rem;
-  left: var(--gutter);
-}
-
 .hero .stage .play {
   right: var(--gutter);
   bottom: 0.25rem;
@@ -400,34 +394,6 @@ html:not(.figures) .hint,
 
 .hint {
   color: var(--ink);
-}
-
-/* The name of a figure stands in its corner. With a mouse, it is a tip next to the pointer. */
-figcaption {
-  position: absolute;
-  bottom: 0.625rem;
-  left: 0;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-@media (hover: hover) {
-  .figures:not(.stills) figcaption {
-    z-index: 1;
-    padding: 0.25em 0.75em;
-    background: var(--ink);
-    color: var(--paper);
-    transition: opacity var(--quick) 0.3s;
-  }
-
-  .figures:not(.stills) .hero figcaption {
-    bottom: -2.75rem;
-  }
-
-  .figures:not(.stills) figure:not(:has(:focus-visible)) figcaption:not(.shown) {
-    opacity: 0;
-    transition-delay: 0s;
-  }
 }
 
 .intro {
@@ -589,6 +555,11 @@ html:not(.figures) .backdrop,
   display: none;
 }
 
+/* The link of the menu goes to the title, and leaves most of the figure above. */
+.figures:not(.stills) #talks {
+  scroll-margin-top: -13.5rem;
+}
+
 .body {
   max-width: 42rem;
 }
@@ -629,6 +600,68 @@ p + p,
 
 .group {
   margin: 3.5rem 0 1.25rem;
+}
+
+/* The groups of publications open and close. The plus of a closed one turns into a minus. */
+details {
+  max-width: 58.5rem;
+  border-top: 1px solid var(--line);
+}
+
+details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+p + details {
+  margin-top: 2rem;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  background:
+    linear-gradient(currentcolor, currentcolor) center / 100% var(--thin) no-repeat,
+    linear-gradient(currentcolor, currentcolor) center / var(--thin) 100% no-repeat;
+  color: var(--soft);
+  content: '';
+  transition: background-size var(--slow), color var(--quick);
+}
+
+summary:hover::after {
+  color: var(--ink);
+}
+
+[open] > summary::after {
+  background-size: 100% var(--thin), var(--thin) 0;
+}
+
+details::details-content {
+  overflow-y: clip;
+  block-size: 0;
+  transition: block-size var(--slow), content-visibility var(--slow) allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
+}
+
+details .entries {
+  padding-top: 0.5rem;
 }
 
 .entries :is(h3, h4) {
@@ -710,9 +743,13 @@ footer h2 {
     margin: -4rem calc(-1 * var(--gutter)) -7rem 35%;
   }
 
-  footer .backdrop {
+  #talks .backdrop {
     height: 27rem;
     margin-bottom: -5rem;
+  }
+
+  .figures:not(.stills) #talks {
+    scroll-margin-top: -19rem;
   }
 }
 
@@ -728,22 +765,27 @@ footer h2 {
     mask: linear-gradient(to right, transparent, rgb(0 0 0 / 0.1) 12.5rem, #000 26rem);
   }
 
-  footer {
-    padding-top: 14rem;
+  .figures:not(.stills) #talks {
+    scroll-margin-top: -4rem;
   }
 
-  footer .backdrop {
-    top: auto;
-    bottom: 0;
-    left: calc(var(--gutter) + 34rem);
-    height: 34rem;
+  #talks .backdrop {
+    top: 3rem;
+    left: calc(var(--gutter) + 38rem);
+    width: 56rem;
+    height: 36rem;
     margin: 0;
+  }
+
+  #talks .body {
+    max-width: 34rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --quick: 0s;
+    --slow: 0s;
   }
 
   html {
@@ -764,9 +806,15 @@ footer h2 {
   body::before,
   .bar,
   .skip,
+  figure,
   .stage,
-  figure {
+  summary::after {
     display: none;
+  }
+
+  details::details-content {
+    content-visibility: visible;
+    block-size: auto;
   }
 
   h2,

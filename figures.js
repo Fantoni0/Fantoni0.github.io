@@ -93,7 +93,6 @@
       scene,
       context: canvas.getContext('2d'),
       labels: [...stage.querySelectorAll('.tag')],
-      name: stage.parentElement.querySelector('figcaption'),
       backdrop,
       time: reduced.matches ? scene.rest : scene.first,
       playing: !reduced.matches && !backdrop,
@@ -201,18 +200,6 @@
     if (!camera) lean.now[2] = lean.goal[2];
   }
 
-  // The name of a figure appears next to the mouse, and leaves when the visitor takes something.
-  function tell({ name, told }, event) {
-    if (!name) return;
-    name.classList.toggle('shown', Boolean(event) && !told);
-    if (!event || told) return;
-    const { left, top } = name.offsetParent.getBoundingClientRect();
-    const [x, y] = [event.clientX - left - name.offsetLeft, event.clientY - top - name.offsetTop];
-    const [width, height] = [name.offsetWidth, name.offsetHeight];
-    const fits = event.clientX + width + height < window.innerWidth;
-    name.style.translate = `${fits ? x + height / 2 : x - width - height / 2}px ${y + 0.7 * height}px`;
-  }
-
   function hover(figure, handle) {
     const { scene, canvas } = figure;
     if (handle?.id === scene.hover?.id) return;
@@ -287,7 +274,7 @@
   function addControl(figure) {
     const { stage, scene } = figure;
     const button = document.createElement('button');
-    Object.assign(button, { type: 'button', className: 'play', title: 'Pause or play', innerHTML: CONTROL });
+    Object.assign(button, { type: 'button', className: 'play', innerHTML: CONTROL });
     button.setAttribute('aria-label', `Pause the ${scene.name}`);
     button.addEventListener('click', () => setPlaying(figure, !figure.playing));
     if (scene.timeline) addTimeline(figure, button);
@@ -378,8 +365,7 @@
     const point = (event) => new Pointer(figure, event);
     canvas.addEventListener('pointerleave', () => {
       scene.leave();
-      figure.over = figure.told = undefined;
-      tell(figure);
+      figure.over = undefined;
       hover(figure);
       lean.goal[0] = lean.goal[1] = 0;
       touch(figure);
@@ -392,8 +378,6 @@
       turn.speed = tilt.speed = 0;
       lean.goal = [lean.now[0], lean.now[1], lean.goal[2]];
       canvas.setPointerCapture(id);
-      figure.told = true;
-      tell(figure, event);
       schedule();
     });
     canvas.addEventListener('pointermove', (event) => {
@@ -405,7 +389,6 @@
       if (!drag) {
         if (pointerType !== 'mouse') return;
         figure.over = event;
-        tell(figure, event);
         if (!reduced.matches) {
           const { left, top, width, height } = canvas.getBoundingClientRect();
           lean.goal[0] = 0.22 * scene.turn * ((x - left) / width - 0.5);

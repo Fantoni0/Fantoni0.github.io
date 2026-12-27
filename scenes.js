@@ -1368,7 +1368,7 @@
 
   // Many searches start at random and run downhill. Few of them reach the deepest valley.
   class Search extends Scene {
-    fit = [33, 17];
+    fit = [33, 21];
     first = 0.4;
     rest = 4.3;
     camera = { ...ISOMETRIC, target: [0, 2.2, 0], reach: 18, ground: 0, seam: 0.035 };
