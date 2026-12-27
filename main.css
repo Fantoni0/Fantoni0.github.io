@@ -546,7 +546,7 @@ footer {
 }
 
 /* The text leaves room for the pointer to reach the figure. */
-.backdrop ~ * {
+.backdrop ~ :not(details) {
   width: fit-content;
 }
 
@@ -555,9 +555,13 @@ html:not(.figures) .backdrop,
   display: none;
 }
 
+#papers .backdrop {
+  margin-bottom: 0;
+}
+
 /* The link of the menu goes to the title, and leaves most of the figure above. */
-.figures:not(.stills) #talks {
-  scroll-margin-top: -13.5rem;
+.figures:not(.stills) #papers {
+  scroll-margin-top: -15rem;
 }
 
 .body {
@@ -596,10 +600,6 @@ p + p,
 
 .work .when + p {
   margin-top: 0.75rem;
-}
-
-.group {
-  margin: 3.5rem 0 1.25rem;
 }
 
 /* The groups of publications open and close. The plus of a closed one turns into a minus. */
@@ -664,7 +664,7 @@ details .entries {
   padding-top: 0.5rem;
 }
 
-.entries :is(h3, h4) {
+.entries h4 {
   font-size: inherit;
   font-weight: 600;
   line-height: inherit;
@@ -743,12 +743,7 @@ footer h2 {
     margin: -4rem calc(-1 * var(--gutter)) -7rem 35%;
   }
 
-  #talks .backdrop {
-    height: 27rem;
-    margin-bottom: -5rem;
-  }
-
-  .figures:not(.stills) #talks {
+  .figures:not(.stills) #papers {
     scroll-margin-top: -19rem;
   }
 }
@@ -757,28 +752,16 @@ footer h2 {
 @media (min-width: 1200px) {
   .backdrop {
     position: absolute;
-    top: 2rem;
+    top: 4rem;
     left: calc(var(--gutter) + 46rem);
-    width: 62rem;
-    height: 48rem;
+    width: 56rem;
+    height: 39rem;
     margin: 0;
     mask: linear-gradient(to right, transparent, rgb(0 0 0 / 0.1) 12.5rem, #000 26rem);
   }
 
-  .figures:not(.stills) #talks {
+  .figures:not(.stills) #papers {
     scroll-margin-top: -4rem;
-  }
-
-  #talks .backdrop {
-    top: 3rem;
-    left: calc(var(--gutter) + 38rem);
-    width: 56rem;
-    height: 36rem;
-    margin: 0;
-  }
-
-  #talks .body {
-    max-width: 34rem;
   }
 }
 
@@ -815,6 +798,7 @@ footer h2 {
   details::details-content {
     content-visibility: visible;
     block-size: auto;
+    transition: none;
   }
 
   h2,

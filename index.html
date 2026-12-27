@@ -64,7 +64,6 @@
     <nav aria-label="Main">
       <a href="#work">Work</a>
       <a href="#papers">Papers</a>
-      <a href="#talks">Talks</a>
       <a href="doc/cv.pdf">CV</a>
     </nav>
     <button id="invert" type="button" aria-label="Invert colors" title="Invert colors" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2zm3 1v12h3v-1h1v-1h1v-2h1V6h-1V4h-1V3h-1V2z"/></svg></button>
@@ -106,7 +105,7 @@
             <h3>Stellar Private Payments</h3>
             <p class="when">Since 2025</p>
             <p>A shielded pool for the Stellar network, commissioned by the Stellar Development Foundation. Inside the pool, amounts and counterparties stay hidden. Each transaction still proves that its user is on the allow list and not on the block list.</p>
-            <p>I work across the stack: the Circom circuits, the Soroban contracts, the client that proves in the browser, selective disclosure and viewing keys. It is a developer preview on the Stellar testnet, open source and not audited.</p>
+            <p>I am the tech lead, and work across the stack: the Circom circuits, the Soroban contracts, the client that proves in the browser, selective disclosure and viewing keys. It is a developer preview on the Stellar testnet, open source and not audited.</p>
             <p class="links"><a href="https://www.nethermind.io/blog/stellar-private-payments-confidential-and-compliant-transfers-on-public-rails">Article</a> <a href="https://github.com/NethermindEth/stellar-private-payments">Code</a> <a href="https://nethermindeth.github.io/stellar-private-payments/">Demo</a> <a href="https://www.youtube.com/watch?v=aR8gxnue4V4&amp;t=1190s">Talk</a></p>
           </div>
         </article>
@@ -175,7 +174,7 @@
       <div class="entry">
         <p class="when">Since 2023</p>
         <div class="body">
-          <p>I am a <strong>Cryptography Research Engineer</strong> at <a href="https://www.nethermind.com/">Nethermind</a>. I design and implement zero-knowledge protocols, from the circuit to the contract that verifies it, and I write about how they work.</p>
+          <p>I am a <strong>Cryptography Research Engineer</strong> at <a href="https://www.nethermind.com/">Nethermind</a>. I design and implement zero-knowledge protocols, from the circuit to the contract that verifies it, and I write about how they work. I work in Rust with arkworks, Circom and Soroban, and with proof systems such as Groth16, folding schemes, sumcheck and GKR.</p>
         </div>
       </div>
       <div class="entry">
@@ -196,29 +195,11 @@
           <p>I was a <strong>predoctoral researcher</strong> at the <a href="https://www.upv.es/">Universitat Politècnica de València</a>. I started in the PRHLT group with neural machine translation, and moved to cryptography in 2019 with the <a href="https://alfa.webs.upv.es/">ALFA</a> group. There I worked on electronic voting and anonymous access, and supervised four bachelor's and master's theses.</p>
         </div>
       </div>
-      <h3 class="group">Toolbox</h3>
-      <div class="entry">
-        <p class="when">Cryptography</p>
-        <div class="body">
-          <p>Groth16, folding schemes, sumcheck and GKR. Hash functions for circuits, such as Poseidon2. Secret sharing, blind signatures, MPC and homomorphic cryptography.</p>
-        </div>
-      </div>
-      <div class="entry">
-        <p class="when">Engineering</p>
-        <div class="body">
-          <p>Rust, with arkworks and Soroban. Circom, Solidity and WebAssembly. Python and JavaScript for tools and prototypes.</p>
-        </div>
-      </div>
-      <div class="entry">
-        <p class="when">Research</p>
-        <div class="body">
-          <p>Protocol design and security analysis. Technical writing. Leading small teams, and scoping what they can deliver.</p>
-        </div>
-      </div>
     </section>
 
     <section id="papers">
-      <h2>Publications</h2>
+      <div class="stage backdrop" data-scene="search"></div>
+      <h2>Publications and talks</h2>
       <p>Seven papers on electronic voting and anonymous access, and two on language technology.</p>
       <details open>
         <summary><h3>Journal articles</h3></summary>
@@ -289,6 +270,46 @@
             <div class="body">
               <h4>Stance detection at IberEval 2017: A Biased Representation for a Biased Problem</h4>
               <p>Diego Aineto García, <strong>Antonio M. Larriba</strong>. <cite>IberEval</cite>. <span class="links"><a href="https://ceur-ws.org/Vol-1881/StanceCat2017_paper_5.pdf">Paper</a></span></p>
+            </div>
+          </li>
+        </ol>
+      </details>
+      <details>
+        <summary><h3>Talks and seminars</h3></summary>
+        <ol class="entries">
+          <li>
+            <span class="when">2026</span>
+            <div class="body">
+              <h4>Stellar Private Payments: Institutional-Grade Privacy on a Public Network</h4>
+              <p>Meridian 2026, Lisbon. Lightning talk. <span class="links"><a href="https://www.youtube.com/watch?v=aR8gxnue4V4&amp;t=1190s">Video (7 min)</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2021</span>
+            <div class="body">
+              <h4>Cryptography &amp; Blockchain</h4>
+              <p>Master's Degree in Cybersecurity and Cyberintelligence. Universitat Politècnica de València. <span class="links"><a href="doc/pres_criptography_blockchain.pdf">Slides (PDF, 3.9 MB)</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2021</span>
+            <div class="body">
+              <h4>DEFI LAB: Blockchain, DeFi &amp; Friends</h4>
+              <p>ABAG and Etsinf. Seminar. <span class="links"><a href="doc/pres_block_intro.pdf">Slides (PDF, 4.6 MB)</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2021</span>
+            <div class="body">
+              <h4>Secure E-voting Protocols</h4>
+              <p>VRAIN. Seminar. <span class="links"><a href="doc/pres_evoting.pdf">Slides (PDF, 0.5 MB)</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2018</span>
+            <div class="body">
+              <h4>Character-based Neural Machine Translation</h4>
+              <p>V Meeting of PhD Students UPV. Talk. <span class="links"><a href="doc/pres_char_based_nmt.pdf">Slides (PDF, 61 KB)</a></span></p>
             </div>
           </li>
         </ol>
@@ -373,47 +394,6 @@
       </details>
     </section>
 
-    <section id="talks">
-      <div class="stage backdrop" data-scene="search"></div>
-      <h2>Talks and seminars</h2>
-      <ol class="entries">
-        <li>
-          <span class="when">2026</span>
-          <div class="body">
-            <h3>Stellar Private Payments: Institutional-Grade Privacy on a Public Network</h3>
-            <p>Meridian 2026, Lisbon. Lightning talk. <span class="links"><a href="https://www.youtube.com/watch?v=aR8gxnue4V4&amp;t=1190s">Video (7 min)</a></span></p>
-          </div>
-        </li>
-        <li>
-          <span class="when">2021</span>
-          <div class="body">
-            <h3>Cryptography &amp; Blockchain</h3>
-            <p>Master's Degree in Cybersecurity and Cyberintelligence. Universitat Politècnica de València. <span class="links"><a href="doc/pres_criptography_blockchain.pdf">Slides (PDF, 3.9 MB)</a></span></p>
-          </div>
-        </li>
-        <li>
-          <span class="when">2021</span>
-          <div class="body">
-            <h3>DEFI LAB: Blockchain, DeFi &amp; Friends</h3>
-            <p>ABAG and Etsinf. Seminar. <span class="links"><a href="doc/pres_block_intro.pdf">Slides (PDF, 4.6 MB)</a></span></p>
-          </div>
-        </li>
-        <li>
-          <span class="when">2021</span>
-          <div class="body">
-            <h3>Secure E-voting Protocols</h3>
-            <p>VRAIN. Seminar. <span class="links"><a href="doc/pres_evoting.pdf">Slides (PDF, 0.5 MB)</a></span></p>
-          </div>
-        </li>
-        <li>
-          <span class="when">2018</span>
-          <div class="body">
-            <h3>Character-based Neural Machine Translation</h3>
-            <p>V Meeting of PhD Students UPV. Talk. <span class="links"><a href="doc/pres_char_based_nmt.pdf">Slides (PDF, 61 KB)</a></span></p>
-          </div>
-        </li>
-      </ol>
-    </section>
   </main>
 
   <footer id="contact">
