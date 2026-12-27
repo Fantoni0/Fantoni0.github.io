@@ -172,7 +172,6 @@
     first = 0;
     rest = 0;
     until = 0;
-    status = '';
 
     get parts() {
       return [];
@@ -430,16 +429,13 @@
         return choice ? mix(0.3, choice.options.has(key(p)) ? 0.85 : 0.04, chosen(p)) : 0.3;
       });
 
-      const [a, b] = tips.map(([x, , z]) => [x, 0, z]);
-      frame.tile([0, 0.004, 0], a, b, 0.16);
       this.drawRings(frame, t);
       this.marks.goal = [0, 1].map((i) => ((held ?? hover)?.i === i ? 1 : 0.4));
-      [a, b].forEach(([x, , z], i) => {
-        const lift = Math.max(tips[i][1] - RADIUS, 0);
+      tips.forEach(([x, y, z], i) => {
+        const lift = Math.max(y - RADIUS, 0);
         frame.ring([x, 0.004, z], 0.32 + 0.12 * this.marks.now[i] + 0.25 * lift, 0.03, this.marks.now[i] / (1 + 2 * lift));
+        frame.arrow(this.seat([0, 0]), tips[i], RADIUS);
       });
-      frame.above = true;
-      for (const tip of tips) frame.arrow(this.seat([0, 0]), tip, 0.055, camera);
 
       this.labels = this.place(tips, camera);
     }
@@ -1139,9 +1135,11 @@
     turn = 0.5;
     tilt = [-0.1, 0.5];
     rest = 3;
-    camera = { yaw: 0, pitch: 0, target: [0.1, 0, 0] };
+    camera = { yaw: 0, pitch: 0, target: [0.1, 0.35, 0] };
     START = -4.6;
     END = 4.8;
+    LOW = -2.7;
+    HIGH = 3.4;
     XS = [-3.5, -1.55, 0.35, 2, 3.75];
     PARTIES = [[1, 3], [2], [0, 4]];
     WHOLE = 4.6;
@@ -1185,7 +1183,7 @@
     }
 
     draw(frame, t) {
-      const { START, XS, PARTIES, WHOLE, TURN, SAMPLES, WEIGHTS, held, near, glow } = this;
+      const { START, LOW, HIGH, XS, PARTIES, WHOLE, TURN, SAMPLES, WEIGHTS, held, near, glow } = this;
       const FRONT = [0, 0, 1];
       // While the visitor is around, the whole curve stays in view.
       if (held || (near && !this.peek && t - this.start > 3)) this.start = t - 3;
@@ -1208,7 +1206,8 @@
       const spread = this.spread.now.map((x) => clamp(x, 0, 1.2));
       const all = clamp(1 - Math.max(...spread));
       const line = (ys) => ys.map((y, i) => [SAMPLES[i], y, 0]);
-      for (const side of [-1, 1]) frame.stroke([[START, vote + side * 0.5 * all, 0], [START, side * 3.4, 0]], 0.04, 0.35, FRONT);
+      [LOW, HIGH].forEach((end, i) => frame.stroke([[START, vote + (i - 0.5) * all, 0], [START, end, 0]], 0.04, 0.35, FRONT));
+      const thin = (ys, alpha) => frame.stroke(line(ys), 0.03, ([, y]) => 0.3 * alpha * clamp(2 * Math.min(y - LOW, HIGH - y)), FRONT);
 
       // Other curves leave the real one and pass through the points of one party.
       PARTIES.forEach((party, i) => {
@@ -1220,13 +1219,13 @@
           const [da, db] = [a, b].map((m) => this.points.now[m] - other(XS[m]));
           const slope = a === b ? 0 : (db - da) / (XS[b] - XS[a]);
           const ys = SAMPLES.map((x, s) => mix(at[s], other(x) + da + slope * (x - XS[a]), spread[i]));
-          frame.stroke(line(ys), 0.03, 0.3 * clamp(4 * spread[i]), FRONT);
+          thin(ys, clamp(4 * spread[i]));
         }
       });
       const [fan] = this.fan.now;
       if (fan > 0.01) {
         const rows = WEIGHTS.map((row) => dot(row, this.way(this.pulled)));
-        for (let k = -4; k <= 4; k++) if (k) frame.stroke(line(at.map((y, s) => y + 0.55 * k * fan * rows[s])), 0.03, 0.3 * clamp(2 * fan), FRONT);
+        for (let k = -4; k <= 4; k++) if (k) thin(at.map((y, s) => y + 0.55 * k * fan * rows[s]), clamp(2 * fan));
       }
       if (all > 0.01) {
         frame.stroke(line(at), 0.09, all, FRONT);
@@ -1257,12 +1256,12 @@
       this.held = { id, x, from: [...this.points.goal], y: pointer.along([x, 0, 0], [0, 1, 0]) };
     }
 
-    // How far the points can go in one way with the curve inside the figure.
+    // How far the points can go in one way with the curve inside the figure. The vote stops half a unit before.
     room(from, way) {
       let [low, high] = [-6, 6];
       this.WEIGHTS.forEach((row, s) => {
         const [height, rise] = [dot(row, from), dot(row, way)];
-        const ends = [-1, 1].map((side) => (side * (s ? 3.4 : 2.5) - height) / rise).sort((a, b) => a - b);
+        const ends = [this.LOW + (s ? 0 : 0.5), this.HIGH - (s ? 0 : 0.5)].map((end) => (end - height) / rise).sort((a, b) => a - b);
         if (Math.abs(rise) > 1e-3) [low, high] = [Math.max(low, Math.min(ends[0], 0)), Math.min(high, Math.max(ends[1], 0))];
       });
       return [low, high];
@@ -1297,49 +1296,22 @@
 
   // Shor's algorithm on a discrete logarithm of order 23. The height is the probability of each outcome.
   class Shor extends Scene {
-    name = 'amplitudes';
-    fit = [34, 24];
-    hull = corners([-11.5, 0, -11.5], [11.5, 6.6, 11.5]);
-    first = 4.4;
-    rest = 7.4;
+    fit = [33, 24];
     camera = { ...ISOMETRIC, target: [0, 2.2, 0], reach: 18, ground: 0, seam: 0.035 };
     ORDER = 23;
     KEY = 5;
-    round = 0;
-    back = -Infinity;
     wave = new Membrane(this.ORDER, { pace: 11, hold: 14, drag: 2.4 });
-    columns = new Springs(range(this.ORDER ** 2, () => 0.25), 17, 0.6);
-    glow = new Springs(range(this.ORDER, () => 0), 14, 0.95);
+    columns = new Springs(range(this.ORDER, () => 0), 14, 0.7);
 
     get parts() {
-      return [this.wave, this.columns, this.glow];
+      return [this.wave, this.columns];
     }
 
-    renew(t) {
-      this.round++;
-      const c = 1 + Math.floor(noise(this.round) * 22);
-      Object.assign(this, { start: t, seen: t + 9.4, end: t + 12.4, outcome: c });
-    }
-
-    progress(t) {
-      return (t - this.start) / (this.end + 1.3 - this.start);
-    }
-
-    spot(c) {
-      return [c - 11, ((this.KEY * c) % this.ORDER) - 11];
-    }
-
-    draw(frame, t) {
-      const { ORDER, KEY, columns, wave } = this;
-      if (this.start === undefined) this.renew(0);
-      while (t >= this.end + 1.3) this.renew(this.end + 1.3);
-      if (this.near && t > this.seen - 0.5 && t < this.seen) Object.assign(this, { seen: t + 0.5, end: t + 3.5 });
-      const closing = 1 - ramp(t, this.end, 1.2);
-      const terms = 1 + (ORDER - 1) * ramp(t, this.start + 0.6, 5.6) * closing;
-      const measured = t >= this.seen;
-      if (measured && !this.measured) wave.push(this.spot(this.outcome), 14, 1.2);
-      this.measured = measured;
-      const probability = range(ORDER, (k) => {
+    // The visitor makes the columns grow by moving the figure up the screen.
+    scroll(place, first) {
+      const { ORDER, columns } = this;
+      const terms = 1 + (ORDER - 1) * ease(clamp(1 - place / 0.55));
+      const goal = range(ORDER, (k) => {
         let [re, im] = [0, 0];
         for (let j = 0; j < terms; j++) {
           const weight = Math.min(1, terms - j);
@@ -1348,46 +1320,20 @@
         }
         return (re * re + im * im) / (terms * ORDER);
       });
-      this.height = 0.25 + probability[0] * 6.4;
-      const middle = this.spot(this.outcome);
-      this.glow.goal = range(ORDER, (c) => Number(this.hover?.c === c));
-      const still = !this.drawn;
-      this.drawn = true;
-      for (let c = 0; c < ORDER; c++) {
-        for (let d = 0; d < ORDER; d++) {
-          const k = c * ORDER + d;
-          const place = [c - 11, d - 11];
-          const peak = d === (KEY * c) % ORDER;
-          const seen = peak && c === this.outcome;
-          // The other columns fall as the news of the measurement reaches them, and they come back in the same way.
-          const lag = 0.045 * distance(place, middle);
-          const fallen = !seen && ((measured && t > this.seen + lag) || t < this.back + lag);
-          const p = probability[modulo(KEY * c - d, ORDER)] * (fallen ? 0 : 1);
-          const swell = 1 + 0.07 * Math.sin(1.9 * t - 0.42 * (place[0] + 0.6 * place[1]));
-          columns.goal[k] = 0.25 + p * 6.4 * swell;
-          if (still) columns.now[k] = columns.goal[k];
-          const height = Math.max(columns.now[k] + wave.lift(place), 0.05);
-          const share = clamp((columns.now[k] - 0.25) / 6.4);
-          const tone = 0.02 + share * (seen && measured ? 0.98 : 0.62) + (peak ? 0.3 * this.glow.now[c] : 0);
-          frame.box([place[0], height / 2, place[1]], [0.5, height / 2, 0.5], clamp(tone));
-        }
-      }
-      const { outcome } = this;
-      const other = (KEY * outcome) % ORDER;
-      if (!measured) this.status = '';
-      else if (outcome) this.status = `Outcome (${outcome}, ${other}). The key is ${other} / ${outcome} = ${KEY} mod ${ORDER}.`;
-      else this.status = 'Outcome (0, 0). It says nothing about the key.';
+      if (first) columns.set(goal);
+      else columns.goal = goal;
     }
 
-    find(pointer) {
-      if (this.measured) return { id: -1, only: 'press' };
-      if (this.height < 2) return undefined;
-      const hit = (c) => {
-        const [x, z] = this.spot(c);
-        return pointer.hits([x, this.height / 2, z], [0.6, this.height / 2, 0.6]);
-      };
-      const c = closest(range(this.ORDER), hit);
-      return hit(c) < Infinity ? { id: c, c, only: 'press' } : undefined;
+    draw(frame) {
+      const { ORDER, KEY, columns, wave } = this;
+      for (let c = 0; c < ORDER; c++) {
+        for (let d = 0; d < ORDER; d++) {
+          const place = [c - 11, d - 11];
+          const share = columns.now[modulo(KEY * c - d, ORDER)];
+          const height = Math.max(0.25 + 6.4 * share + wave.lift(place), 0.05);
+          frame.box([place[0], height / 2, place[1]], [0.5, height / 2, 0.5], clamp(0.02 + 0.62 * share));
+        }
+      }
     }
 
     brush(pointer) {
@@ -1400,14 +1346,9 @@
       this.last = undefined;
     }
 
-    // Measures a column. The next press brings the others back.
-    press(pointer, handle, t) {
-      if (!handle) return;
-      if (handle.id < 0) {
-        Object.assign(this, { back: t, seen: t + 6, end: t + 9 });
-        this.wave.push(this.spot(this.outcome), -8, 1.2);
-      } else Object.assign(this, { outcome: handle.c, seen: t, end: t + 6, back: -Infinity });
-      this.until = t + 1.6;
+    press(pointer) {
+      const [x, , z] = pointer.floor(0.25);
+      this.wave.push([x, z], 12, 1.3);
     }
   }
 
@@ -1427,25 +1368,21 @@
 
   // Many searches start at random and run downhill. Few of them reach the deepest valley.
   class Search extends Scene {
-    name = 'searches';
-    fit = [34, 24];
-    hull = corners([-11.5, 0, -11.5], [11.5, 4.6, 11.5]);
-    first = 0.6;
-    rest = 3.4;
+    fit = [33, 17];
+    first = 0.4;
+    rest = 4.3;
     camera = { ...ISOMETRIC, target: [0, 2.2, 0], reach: 18, ground: 0, seam: 0.035 };
     N = 23;
-    RATE = 44;
-    round = 0;
+    RATE = 52;
     ground = new Membrane(this.N, { pace: 9, hold: 20, drag: 3 });
     PLACES = range(this.N ** 2, (k) => [(k % this.N) - 11, Math.floor(k / this.N) - 11]);
     HEIGHTS = this.PLACES.map(([x, z]) => relief(x, z)[0]);
     hand = new Springs([0, 0], 20, 0.7);
+    searches = range(24, (i) => this.search(this.descend(noise(i * 3.3) * 19 - 9.5, noise(i * 7.7 + 2) * 19 - 9.5), 0.4 + noise(i)));
 
     get parts() {
       return [this.ground, this.hand, ...this.searches.flatMap(({ weight, size }) => [weight, size])];
     }
-
-    searches = [];
 
     descend(x, z, [vx, vz] = [0, 0]) {
       return range(260, (i) => {
@@ -1468,16 +1405,9 @@
       return search;
     }
 
-    renew(t) {
-      this.searches = range(24, (i) => {
-        const id = this.round * 24 + i;
-        return this.search(this.descend(noise(id * 3.3) * 19 - 9.5, noise(id * 7.7 + 2) * 19 - 9.5), t + 0.6 + noise(i) * 1.6);
-      });
-      Object.assign(this, { start: t, end: t + 9, round: this.round + 1 });
-    }
-
-    progress(t) {
-      return (t - this.start) / (this.end + 0.8 - this.start);
+    // The spheres roll once, when the middle of the figure comes into view.
+    scroll(place) {
+      if (place < 0.45) this.until = Math.max(this.until, this.rest);
     }
 
     // The tops of the columns, joined into a smooth surface for the spheres to roll on.
@@ -1496,8 +1426,6 @@
 
     draw(frame, t) {
       const { N, held, hover, hand, PLACES, HEIGHTS, ground } = this;
-      while (!held && (!this.searches.length || t >= this.end + 0.8)) this.renew(this.searches.length ? this.end + 0.8 : 0);
-      const show = ramp(t, this.start, 0.7) * (1 - ramp(t, held ? t : this.end, 0.7));
       const trail = new Float32Array(N * N);
       this.searches.forEach((search, i) => {
         const { path, start, size, weight } = search;
@@ -1505,12 +1433,12 @@
         const age = lifted ? -1 : clamp(Math.floor((t - start) * this.RATE), 0, path.length - 1);
         for (let k = 0; k <= age; k++) {
           const at = Math.round(path[k][1] + 11) * N + Math.round(path[k][0] + 11);
-          trail[at] = Math.max(trail[at], clamp(1 - (age - k) / 110) * 0.5 * show);
+          trail[at] = Math.max(trail[at], clamp(1 - (age - k) / 110) * 0.5);
         }
         size.goal = [lifted || hover?.i === i ? 0.56 : 0.42];
         const [x, z] = hand.now;
         const at = lifted ? [x, this.surface(x, z) + 0.42 + weight.height, z] : this.where(search, t);
-        if (show > 0.02) frame.ball(at, size.now[0] * show, 1);
+        frame.ball(at, size.now[0], 1);
       });
       PLACES.forEach(([x, z], k) => {
         const tone = clamp(0.36 - HEIGHTS[k] * 0.09);
@@ -1529,7 +1457,7 @@
 
     find(pointer, t) {
       const i = pointer.nearest(this.searches.map((search) => this.where(search, t)), 0.6);
-      return i < 0 ? undefined : { id: i, i, lock: true };
+      return i < 0 ? undefined : { id: i, i };
     }
 
     brush(pointer) {
@@ -1556,7 +1484,6 @@
     launch(place, height, throwing, t) {
       const search = this.search(this.descend(...place, throwing.map((v) => clamp((v * 0.6) / this.RATE, -0.5, 0.5))), t, height);
       search.weight.fall();
-      this.end = Math.max(this.end, t + 7);
       this.until = t + 6;
       return search;
     }

@@ -1,10 +1,12 @@
-// Small WebGL2 renderer for grey scenes made of boxes, spheres and flat strokes, with soft shadows.
+// Small WebGL2 renderer for grey scenes made of boxes, spheres, arrows and flat strokes, with soft shadows.
 // All the figures share one context, which draws off screen at full resolution and copies the result to each canvas.
 (function () {
   'use strict';
 
   const SHADOW_SIZE = 2048;
   const LIGHT = unit([-0.42, 0.8, 0.44]);
+  // Radius of the shaft of an arrow, and radius and length of its head.
+  const [SHAFT, HEAD, POINT] = [0.045, 0.125, 0.38];
 
   const source = document.createElement('canvas');
   const gl = source.getContext('webgl2', { antialias: false, depth: false });
@@ -25,7 +27,30 @@
     float footprint(float depth) { return pixel.x + pixel.y * depth; }
     float visible(float depth) { return smoothstep(fog.x, fog.y, depth) * (1. - smoothstep(fog.z, fog.w, depth)); }`;
 
-  const SHADE = `${COMMON}
+  // Shadow of two arrows, without a shadow map. The columns of the matrix hold the start, the scale and the end of each one.
+  const ARROWS = `
+    uniform mat4 arrows;
+    float covered(vec3 position) {
+      float most = 0.;
+      for (int i = 0; i < 4; i += 2) {
+        float scale = arrows[i].w;
+        if (scale == 0.) continue;
+        vec3 along = arrows[i + 1].xyz - arrows[i].xyz, from = position - arrows[i].xyz;
+        float size = length(along);
+        vec3 axis = along / size;
+        // Closest points of the axis and of the ray that goes to the light.
+        float b = dot(axis, light);
+        float s = clamp((dot(axis, from) - dot(light, from) * b) / (1. - b * b), 0., size);
+        float t = max(s * b - dot(light, from), 0.);
+        float left = (size - s) / (${POINT} * scale), blur = .22 * t + .01;
+        float radius = scale * mix(${HEAD} * left, ${SHAFT}, smoothstep(1. - blur, 1. + 4. * blur, left));
+        float gap = length(from + light * t - axis * s);
+        most = max(most, clamp((min(gap + radius, blur) - max(gap - radius, -blur)) / (2. * blur), 0., 1.));
+      }
+      return most;
+    }`;
+
+  const SHADE = `${COMMON}${ARROWS}
     out vec4 color;
 
     // Tent filter over 7x7 texels of the shadow map, where each read compares 2x2 of them.
@@ -46,19 +71,28 @@
       return sum / 2704.;
     }
 
-    float shade(float tone, vec3 position, vec3 normal) {
+    // Light on a surface that fades out gradually around the edge of the lit side.
+    float soft(vec3 normal) {
       float facing = dot(normal, light);
-      // Without cast shadows, the light fades out gradually around the edge of the lit side.
-      float direct = texel == 0. ? .5 * (facing + sqrt(facing * facing + .03)) : facing > 0. ? facing * lit(position, normal) : 0.;
+      return .5 * (facing + sqrt(facing * facing + .03));
+    }
+
+    float direct(vec3 position, vec3 normal) {
+      if (texel == 0.) return soft(normal) * (1. - covered(position));
+      float facing = dot(normal, light);
+      return facing > 0. ? facing * lit(position, normal) : 0.;
+    }
+
+    float shade(float tone, vec3 normal, float amount) {
       float albedo = mix(mix(1.05, .11, tone), mix(.5, 1.08, tone), dark);
-      return albedo * (.42 + .08 * normal.y + .56 * direct);
+      return albedo * (.42 + .08 * normal.y + .56 * amount);
     }
 
     // The first channel is an amount of ink and the second one of its opposite, white or black. The page shows through the rest.
-    void emit(float brightness, float depth, float coverage) {
+    void emit(float brightness, float strength, float coverage) {
       float gap = brightness - page;
       vec2 amount = vec2(-gap / page, gap / (1. - page));
-      color = vec4(clamp(mix(amount, amount.yx, dark), 0., 1.) * visible(depth), 0., coverage);
+      color = vec4(clamp(mix(amount, amount.yx, dark), 0., 1.) * strength, 0., coverage);
     }`;
 
   const GROUND = `${COMMON}
@@ -108,9 +142,10 @@
         vec3 w = sqrt(dx * dx + dy * dy) + 1e-6;
         vec3 gap = vExtent - abs(vLocal);
         vec3 line = max(min(vec3(seam), gap + .5 * w) - max(vec3(-seam), gap - .5 * w), 0.) / w * (1. - vFacing);
-        float brightness = shade(vTone, vPosition, normalize(vNormal));
+        vec3 normal = normalize(vNormal);
+        float brightness = shade(vTone, normal, direct(vPosition, normal));
         brightness *= (.97 + .03 * vLocal.y / vExtent.y) * (1. - .3 * max(line.x, max(line.y, line.z)));
-        emit(brightness, vDepth, 1.);
+        emit(brightness, visible(vDepth), 1.);
       }`],
 
     // A sphere is a disc parallel to the screen, so that perspective never stretches it, with the normals of a sphere.
@@ -144,9 +179,43 @@
         gl_FragDepth = clip.z / clip.w * .5 + .5;
         if (depthOnly > .5) return;
         mat3 toWorld = transpose(mat3(view));
+        float brightness = shade(vTone, toWorld * normal, direct(toWorld * (hit - view[3].xyz), toWorld * normal));
         float gloss = pow(max(dot(reflect(-toward, normal), mat3(view) * light), 0.), 24.);
-        float brightness = shade(vTone, toWorld * (hit - view[3].xyz), toWorld * normal);
-        emit(brightness + gloss * .35 * vTone * (1. - dark), -hit.z, coverage);
+        // The marked spheres stand out also where the others fade away.
+        float strength = max(visible(-hit.z), smoothstep(.6, 1., vTone));
+        emit(brightness + gloss * .35 * vTone * (1. - dark), strength, coverage);
+      }`],
+
+    // Each vertex of an arrow has a place on its outline, which turns around the axis.
+    arrow: [`${COMMON}
+      layout(location = 0) in vec4 turn;
+      layout(location = 1) in vec3 outline;
+      layout(location = 2) in vec4 start;
+      layout(location = 3) in vec4 end;
+      out vec3 vNormal, vToward;
+      flat out vec3 vAxis;
+      flat out float vTone;
+      void main() {
+        vec3 axis = normalize(end.xyz - start.xyz);
+        vec3 right = normalize(cross(axis, abs(axis.y) > .9 ? vec3(1., 0., 0.) : vec3(0., 1., 0.)));
+        vec3 side = right * turn.x + cross(axis, right) * turn.y;
+        vNormal = axis * turn.z + side * turn.w;
+        vec3 position = mix(start.xyz, end.xyz, outline.y) + (axis * outline.z + side * outline.x) * start.w;
+        vec4 p = view * vec4(position, 1.);
+        vToward = -p.xyz * mat3(view);
+        vAxis = axis;
+        vTone = end.w;
+        gl_Position = projection * p;
+      }`, `${SHADE}
+      in vec3 vNormal, vToward;
+      flat in vec3 vAxis;
+      flat in float vTone;
+      void main() {
+        vec3 normal = normalize(vNormal);
+        // The reflection is a line along the whole arrow, like that of a long lamp.
+        vec3 middle = normalize(vToward) + light;
+        float gloss = pow(max(dot(normal, normalize(middle - vAxis * dot(middle, vAxis))), 0.), 40.);
+        emit(shade(vTone, normal, soft(normal)) + gloss * .3 * vTone * (1. - dark), 1., 1.);
       }`],
 
     // Each piece of a band joins two consecutive points of the buffer.
@@ -190,7 +259,7 @@
 
     // Shadows of a lattice of spheres on the ground, without a shadow map. They get softer with the distance.
     // A texture holds how much each sphere is lifted.
-    floor: [GROUND, `${COMMON}
+    floor: [GROUND, `${COMMON}${ARROWS}
       uniform vec2 cellA, cellB;
       uniform vec4 loose;
       uniform float radius, count;
@@ -207,7 +276,7 @@
       void main() {
         mat2 cell = mat2(cellA, cellB);
         vec2 corner = floor(inverse(cell) * (vPosition.xz + light.xz / light.y * (radius + .1)));
-        float shadow = loose.w > 0. ? hidden(loose.xyz, loose.w) : 0.;
+        float shadow = max(covered(vPosition), loose.w > 0. ? hidden(loose.xyz, loose.w) : 0.);
         for (int i = 0; i < 4; i++) {
           vec2 point = corner + vec2(i & 1, i >> 1);
           vec2 at = cell * point;
@@ -273,8 +342,7 @@
     boxes = [];
     balls = [];
     flats = [];
-    overlays = [];
-    above = false;
+    arrows = [];
 
     box(center, half, tone) {
       this.boxes.push(...center, tone, half[0], 0, 0, 0, half[1], 0, 0, 0, half[2]);
@@ -305,19 +373,12 @@
     }
 
     // Band along a line. Each point comes with the direction across the band and with half of its width there.
-    // Bands go under the solids, or over everything when `above` is set. The last point is clear, to end the band.
+    // The opacity is a number or a function of the point. Bands go under the solids. The last point is clear, to end the band.
     band(points, alpha) {
-      const list = this.above ? this.overlays : this.flats;
-      points.forEach(([[x, y, z], [ax, ay, az], half], i) => {
-        list.push(x, y, z, i + 1 < points.length ? alpha : 0, ax, ay, az, half);
+      points.forEach(([point, [ax, ay, az], half], i) => {
+        const opacity = typeof alpha === 'function' ? alpha(point) : alpha;
+        this.flats.push(...point, i + 1 < points.length ? opacity : 0, ax, ay, az, half);
       });
-    }
-
-    // Parallelogram given by a corner and two sides.
-    tile(corner, u, v, alpha) {
-      const half = Math.sqrt(dot(v, v)) / 2;
-      const at = (s) => [corner.map((x, i) => x + u[i] * s + v[i] / 2), unit(v), half];
-      this.band([at(0), at(1)], alpha);
     }
 
     // Flat line of constant width that lies on the plane with the given normal.
@@ -335,22 +396,17 @@
       }), alpha);
     }
 
-    // Arrow between two spheres of radius `gap`, turned towards the camera.
-    arrow(from, to, width, camera, gap = 0.2) {
+    // Arrow from the center of a sphere to the surface of another one. Short arrows are also thinner.
+    arrow(from, to, radius, tone = 1) {
       const along = to.map((x, i) => x - from[i]);
       const length = Math.sqrt(dot(along, along));
-      const u = unit(along);
-      const across = unit(cross(u, axes(camera)[2]));
-      const size = Math.min(1, (length - 2 * gap) / (width * 8));
-      if (size <= 0) return;
-      const at = (s, half) => [from.map((x, i) => x + u[i] * s), across, half * width * size];
-      const neck = length - gap - width * 6 * size;
-      this.band([at(gap, 0.5), at(neck, 0.5)], 1);
-      this.band([at(neck, 2), at(length - gap, 0)], 1);
+      const reach = length - radius;
+      if (reach <= 0) return;
+      this.arrows.push(...from, Math.min(1, reach / (2.8 * POINT)), ...from.map((x, i) => x + (along[i] * reach) / length), tone);
     }
 
     equals(other) {
-      return ['boxes', 'balls', 'flats', 'overlays'].every((name) =>
+      return ['boxes', 'balls', 'flats', 'arrows'].every((name) =>
         this[name].length === other[name].length && this[name].every((x, i) => x === other[name][i]));
     }
   }
@@ -410,6 +466,28 @@
     return vertices;
   }
 
+  // The outline of an arrow in three parts: the shaft, the back of the head and the head. Each vertex holds the cosine and
+  // the sine of its angle, its normal along and across the axis, and its radius, its end of the arrow and the distance to it.
+  function lathe(sides = 48) {
+    const slope = Math.hypot(HEAD, POINT);
+    const neck = [HEAD, 1, -POINT];
+    const parts = [
+      [[SHAFT, 0, 0], [SHAFT, 1, -POINT], [0, 1]],
+      [[SHAFT, 1, -POINT], neck, [-1, 0]],
+      [neck, [0, 1, 0], [HEAD / slope, POINT / slope]],
+    ];
+    const vertices = [];
+    for (const [a, b, normal] of parts) {
+      for (let i = 0; i < sides; i++) {
+        for (const [k, point] of [[0, a], [1, a], [1, b], [0, a], [1, b], [0, b]]) {
+          const angle = ((i + k) * 2 * Math.PI) / sides;
+          vertices.push(Math.cos(angle), Math.sin(angle), ...normal, ...point);
+        }
+      }
+    }
+    return vertices;
+  }
+
   function texture(format, width, height) {
     const t = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, t);
@@ -421,21 +499,22 @@
   function setup() {
     programs = Object.fromEntries(Object.entries(SHADERS).map(([name, shaders]) => [name, compile(shaders)]));
 
-    // Every shape is an instance of a cube or of a square. The pieces of a band overlap: the end of each one starts the next.
-    const mesh = ([vertices, layout], instances, stride) => {
+    // Every shape is an instance of a cube, an arrow or a square. The pieces of a band overlap: the end of each one starts the next.
+    const mesh = (vertices, layout, instances, stride) => {
       const array = gl.createVertexArray();
       gl.bindVertexArray(array);
-      gl.bindBuffer(gl.ARRAY_BUFFER, vertices);
-      attributes(layout, 0);
+      buffer(vertices);
+      const corners = vertices.length / attributes(layout, 0).stride;
       const target = buffer();
-      return { array, target, ...attributes(instances, 1, stride) };
+      return { array, target, corners, ...attributes(instances, 1, stride) };
     };
-    const square = [buffer([-1, -1, 1, -1, -1, 1, 1, 1]), [[0, 2]]];
-    quad = mesh(square, []).array;
+    const square = [[-1, -1, 1, -1, -1, 1, 1, 1], [[0, 2]]];
+    quad = mesh(...square, []).array;
     meshes = {
-      box: mesh([buffer(cube()), [[0, 3], [1, 3]]], [[2, 4], [3, 3], [4, 3], [5, 3]]),
-      ball: mesh(square, [[2, 4], [3, 1]]),
-      flat: mesh(square, [[1, 4], [2, 4], [3, 4], [4, 4]], 8),
+      box: mesh(cube(), [[0, 3], [1, 3]], [[2, 4], [3, 3], [4, 3], [5, 3]]),
+      arrow: mesh(lathe(), [[0, 4], [1, 3]], [[2, 4], [3, 4]]),
+      ball: mesh(...square, [[2, 4], [3, 1]]),
+      flat: mesh(...square, [[1, 4], [2, 4], [3, 4], [4, 4]], 8),
     };
 
     shadow = { texture: texture(gl.DEPTH_COMPONENT24, SHADOW_SIZE, SHADOW_SIZE), target: gl.createFramebuffer() };
@@ -498,14 +577,12 @@
 
   function draw(name, data, values) {
     if (!data.length) return;
-    const { array, target, stride, overlap } = meshes[name];
+    const { array, target, corners, stride, overlap } = meshes[name];
     use(name, values);
     gl.bindVertexArray(array);
     gl.bindBuffer(gl.ARRAY_BUFFER, target);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.DYNAMIC_DRAW);
-    const count = data.length / stride - overlap;
-    if (name === 'box') gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, count);
-    else gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
+    gl.drawArraysInstanced(corners > 4 ? gl.TRIANGLES : gl.TRIANGLE_STRIP, 0, corners, data.length / stride - overlap);
   }
 
   function drawQuad(name, values) {
@@ -538,6 +615,7 @@
     const values = {
       light: LIGHT, fog, dark, page: dark ? 0.2 : 0.93, seam, perspective: Boolean(camera.perspective), depthOnly: false, level: ground ?? 0,
       pixel: camera.perspective ? [0, camera.unit / distance] : [camera.unit, 0], texel: (2 * reach) / SHADOW_SIZE,
+      arrows: Array.from({ length: 16 }, (_, i) => frame.arrows[i] ?? 0),
     };
 
     gl.activeTexture(gl.TEXTURE0);
@@ -576,9 +654,9 @@
     draw('flat', frame.flats, values);
     gl.enable(gl.DEPTH_TEST);
     draw('box', frame.boxes, values);
+    draw('arrow', frame.arrows, values);
     draw('ball', sorted(frame.balls, view), values);
     gl.disable(gl.DEPTH_TEST);
-    draw('flat', frame.overlays, { ...values, fog: CLEAR });
     gl.disable(gl.BLEND);
 
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, multisampled);

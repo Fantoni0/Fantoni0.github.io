@@ -18,6 +18,7 @@
   --lit: light-dark(#fafbfb, #424850);
   --shade: light-dark(#dfe2e6, #121519);
   --paper: color-mix(in srgb, var(--lit), var(--shade));
+  --line: color-mix(in srgb, var(--soft) 30%, transparent);
   /* The stops ease the gradient in and out, so that it shows no edges. */
   --ground: radial-gradient(farthest-corner at 82% 0,
     var(--lit),
@@ -183,9 +184,9 @@ button:hover {
   color: var(--ink);
 }
 
-figcaption,
 .when,
-.small {
+.small,
+figcaption {
   color: var(--soft);
   font-size: 0.9375rem;
 }
@@ -257,8 +258,12 @@ nav a[aria-current] {
   shape-rendering: crispEdges;
 }
 
-.stage {
+.stage,
+figure {
   position: relative;
+}
+
+.stage {
   overflow: hidden;
 }
 
@@ -333,6 +338,11 @@ canvas {
   }
 }
 
+.hero figcaption {
+  bottom: -2rem;
+  left: var(--gutter);
+}
+
 .hero .stage .play {
   right: var(--gutter);
   bottom: 0.25rem;
@@ -392,13 +402,32 @@ html:not(.figures) .hint,
   color: var(--ink);
 }
 
-.count {
-  display: block;
-  min-height: 1.6em;
+/* The name of a figure stands in its corner. With a mouse, it is a tip next to the pointer. */
+figcaption {
+  position: absolute;
+  bottom: 0.625rem;
+  left: 0;
+  pointer-events: none;
+  white-space: nowrap;
 }
 
-.whole {
-  white-space: nowrap;
+@media (hover: hover) {
+  .figures:not(.stills) figcaption {
+    z-index: 1;
+    padding: 0.25em 0.75em;
+    background: var(--ink);
+    color: var(--paper);
+    transition: opacity var(--quick) 0.3s;
+  }
+
+  .figures:not(.stills) .hero figcaption {
+    bottom: -2.75rem;
+  }
+
+  .figures:not(.stills) figure:not(:has(:focus-visible)) figcaption:not(.shown) {
+    opacity: 0;
+    transition-delay: 0s;
+  }
 }
 
 .intro {
@@ -418,6 +447,11 @@ html:not(.figures) .hint,
 .lede {
   margin-top: 0.125rem;
   color: var(--soft);
+  text-wrap: pretty;
+}
+
+.lede br {
+  display: none;
 }
 
 .intro .links {
@@ -430,14 +464,6 @@ html:not(.figures) .hint,
 
 .hero .stage {
   height: 15rem;
-}
-
-.hero figcaption {
-  padding: 1rem var(--gutter) 0;
-}
-
-.hero figcaption p {
-  max-width: 46rem;
 }
 
 /* The main figure stands on a line with a stop for each step. */
@@ -532,10 +558,35 @@ input[type='range']:hover::-moz-range-thumb {
   transform: scale(1.3);
 }
 
+main,
+footer {
+  overflow-x: clip;
+}
+
 section,
 footer {
+  position: relative;
+  isolation: isolate;
   scroll-margin-top: -4rem;
   padding: 5rem var(--gutter) 0;
+}
+
+/* A figure behind the title of a section. */
+.backdrop {
+  z-index: -1;
+  height: 17rem;
+  margin: 0 calc(-1 * var(--gutter)) -1.5rem;
+  opacity: 0.7;
+}
+
+/* The text leaves room for the pointer to reach the figure. */
+.backdrop ~ * {
+  width: fit-content;
+}
+
+html:not(.figures) .backdrop,
+.stills .backdrop {
+  display: none;
 }
 
 .body {
@@ -554,36 +605,22 @@ p + p,
   margin-bottom: 1.75rem;
 }
 
-.portrait {
-  display: block;
-  width: 13.5rem;
-  height: auto;
-  margin-bottom: 1rem;
-}
-
-.works,
-.pair {
+.works {
   display: grid;
   gap: 4rem;
 }
 
-.work .stage,
-.pair .stage {
+.work + .work {
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.work .stage {
   aspect-ratio: 4 / 3;
 }
 
-.work figcaption,
-.pair figcaption {
-  max-width: 34rem;
-  margin-top: 0.75rem;
-}
-
 .work h3 {
-  margin-top: 1.5rem;
-}
-
-.pair h3 {
-  color: var(--ink);
+  margin-top: 1rem;
 }
 
 .work .when + p {
@@ -630,8 +667,12 @@ footer h2 {
     padding-top: 4.5rem;
   }
 
+  .lede br {
+    display: inline;
+  }
+
   .hero .stage {
-    height: clamp(17.5rem, 100svh - 31rem, 44rem);
+    height: clamp(17.5rem, 100svh - 27rem, 48rem);
   }
 
   section,
@@ -648,13 +689,8 @@ footer h2 {
     grid-template-columns: 13.5rem minmax(0, 1fr);
   }
 
-  .works,
-  .pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .works {
-    row-gap: 5.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .work:first-child {
@@ -667,6 +703,41 @@ footer h2 {
 
   .work:first-child h3 {
     margin-top: 0;
+  }
+
+  .backdrop {
+    height: 22rem;
+    margin: -4rem calc(-1 * var(--gutter)) -7rem 35%;
+  }
+
+  footer .backdrop {
+    height: 27rem;
+    margin-bottom: -5rem;
+  }
+}
+
+/* The figure goes next to the text, which ends 12.5rem inside of it. */
+@media (min-width: 1200px) {
+  .backdrop {
+    position: absolute;
+    top: 2rem;
+    left: calc(var(--gutter) + 46rem);
+    width: 62rem;
+    height: 48rem;
+    margin: 0;
+    mask: linear-gradient(to right, transparent, rgb(0 0 0 / 0.1) 12.5rem, #000 26rem);
+  }
+
+  footer {
+    padding-top: 14rem;
+  }
+
+  footer .backdrop {
+    top: auto;
+    bottom: 0;
+    left: calc(var(--gutter) + 34rem);
+    height: 34rem;
+    margin: 0;
   }
 }
 
@@ -694,8 +765,7 @@ footer h2 {
   .bar,
   .skip,
   .stage,
-  figure,
-  #pqai {
+  figure {
     display: none;
   }
 

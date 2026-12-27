@@ -85,7 +85,7 @@
       canvas.setAttribute('aria-hidden', 'true');
     }
     stage.prepend(canvas);
-    const box = stage.closest('figure') ?? stage;
+    const backdrop = stage.classList.contains('backdrop');
     const scene = studio.scenes[stage.dataset.scene]();
     return {
       stage,
@@ -93,9 +93,10 @@
       scene,
       context: canvas.getContext('2d'),
       labels: [...stage.querySelectorAll('.tag')],
-      output: box.querySelector('[data-status]'),
+      name: stage.parentElement.querySelector('figcaption'),
+      backdrop,
       time: reduced.matches ? scene.rest : scene.first,
-      playing: !reduced.matches,
+      playing: !reduced.matches && !backdrop,
       pace: new Springs([Number(!reduced.matches)], 9, 0.95),
       turn: { value: 0, speed: 0, range: [-scene.turn, scene.turn] },
       tilt: { value: 0, speed: 0, range: scene.tilt },
@@ -122,7 +123,7 @@
   }
 
   function paint(figure) {
-    const { scene, canvas, context, labels, output, time, ring, line } = figure;
+    const { scene, canvas, context, labels, time, ring, line } = figure;
     figure.stale = false;
     if (!figure.size || !figure.visible) return false;
     const frame = new studio.Frame();
@@ -135,7 +136,6 @@
       label.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
       label.style.opacity = scene.labelled ?? 1;
     });
-    if (output && output.textContent !== scene.status) output.textContent = scene.status;
     if (ring && scene.progress) ring.style.strokeDashoffset = 1 - clamp(scene.progress(time));
     if (line) line.show(scene.timeline(time));
 
@@ -192,12 +192,25 @@
     Object.assign(axis, still ? { value: limit, speed: 0 } : { value: limit + gap, speed });
   }
 
-  // The figures turn a little while they cross the screen.
-  function followScroll(figure) {
-    const { top, height } = figure.stage.getBoundingClientRect();
-    const place = clamp((top + height / 2) / window.innerHeight - 0.5, -0.7, 0.7);
-    figure.lean.goal[2] = reduced.matches ? 0 : 0.35 * figure.scene.turn * place;
-    if (!figure.camera) figure.lean.now[2] = figure.lean.goal[2];
+  // The figures turn a little while they cross the screen. The place goes from 0.5, at the bottom of the screen, to -0.5.
+  function followScroll({ stage, scene, lean, camera }) {
+    const { top, height } = stage.getBoundingClientRect();
+    const place = reduced.matches ? 0 : clamp((top + height / 2) / window.innerHeight - 0.5, -0.7, 0.7);
+    lean.goal[2] = 0.35 * scene.turn * place;
+    scene.scroll?.(place, !camera);
+    if (!camera) lean.now[2] = lean.goal[2];
+  }
+
+  // The name of a figure appears next to the mouse, and leaves when the visitor takes something.
+  function tell({ name, told }, event) {
+    if (!name) return;
+    name.classList.toggle('shown', Boolean(event) && !told);
+    if (!event || told) return;
+    const { left, top } = name.offsetParent.getBoundingClientRect();
+    const [x, y] = [event.clientX - left - name.offsetLeft, event.clientY - top - name.offsetTop];
+    const [width, height] = [name.offsetWidth, name.offsetHeight];
+    const fits = event.clientX + width + height < window.innerWidth;
+    name.style.translate = `${fits ? x + height / 2 : x - width - height / 2}px ${y + 0.7 * height}px`;
   }
 
   function hover(figure, handle) {
@@ -226,10 +239,10 @@
       const { scene, drag, over, pace } = figure;
       figure.calm += seconds;
       scene.near = Boolean(drag || (over && figure.calm < 2));
-      // The story waits while the pointer moves over something that the visitor can take.
-      pace.goal = [Number(figure.playing && !(scene.near && scene.hover))];
-      pace.step(seconds);
       figure.time += seconds * (wanted(figure) ? 1 : clamp(pace.now[0]));
+      // The story waits while the pointer moves over something that the visitor can take.
+      pace.goal = [Number(wanted(figure) || (figure.playing && !(scene.near && scene.hover)))];
+      pace.step(seconds);
       if (drag?.held) scene.move(new Pointer(figure, drag.at), figure.time);
       else if (over && !drag && figure.camera) hover(figure, scene.find(new Pointer(figure, over), figure.time));
       if (!drag) [figure.turn, figure.tilt].forEach((axis) => swing(axis, seconds));
@@ -353,7 +366,7 @@
 
   for (const figure of figures) {
     const { canvas, stage, scene, turn, tilt, lean } = figure;
-    addControl(figure);
+    if (!figure.backdrop) addControl(figure);
     watcher.observe(stage);
     try {
       sizes.observe(canvas, { box: 'device-pixel-content-box' });
@@ -365,7 +378,8 @@
     const point = (event) => new Pointer(figure, event);
     canvas.addEventListener('pointerleave', () => {
       scene.leave();
-      figure.over = undefined;
+      figure.over = figure.told = undefined;
+      tell(figure);
       hover(figure);
       lean.goal[0] = lean.goal[1] = 0;
       touch(figure);
@@ -378,6 +392,8 @@
       turn.speed = tilt.speed = 0;
       lean.goal = [lean.now[0], lean.now[1], lean.goal[2]];
       canvas.setPointerCapture(id);
+      figure.told = true;
+      tell(figure, event);
       schedule();
     });
     canvas.addEventListener('pointermove', (event) => {
@@ -389,6 +405,7 @@
       if (!drag) {
         if (pointerType !== 'mouse') return;
         figure.over = event;
+        tell(figure, event);
         if (!reduced.matches) {
           const { left, top, width, height } = canvas.getBoundingClientRect();
           lean.goal[0] = 0.22 * scene.turn * ((x - left) / width - 0.5);
@@ -454,7 +471,7 @@
     schedule();
   }, { passive: true });
 
-  reduced.addEventListener('change', () => figures.forEach((figure) => setPlaying(figure, !reduced.matches)));
+  reduced.addEventListener('change', () => figures.forEach((figure) => figure.button && setPlaying(figure, !reduced.matches)));
 
   document.addEventListener('themechange', () => figures.forEach(repaint));
   studio.restored = () => figures.forEach(repaint);
