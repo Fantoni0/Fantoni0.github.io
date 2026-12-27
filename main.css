@@ -686,7 +686,7 @@ footer .stage {
   }
 
   .hero .stage {
-    height: clamp(20rem, 100svh - 36.5rem, 40rem);
+    height: clamp(20rem, 100svh - 33rem, 40rem);
   }
 
   footer .stage {
