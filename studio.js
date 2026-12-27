@@ -7,10 +7,10 @@
   const LIGHT = unit([-0.42, 0.8, 0.44]);
 
   const source = document.createElement('canvas');
-  const gl = source.getContext('webgl2', { alpha: false, antialias: false, depth: false });
+  const gl = source.getContext('webgl2', { antialias: false, depth: false });
   if (!gl) return;
 
-  // Tone 0 is close to the paper and tone 1 is the ink, in both themes.
+  // Tone 0 is close to the page and tone 1 is the ink, in both themes. `page` is the brightness of the page.
   // `pixel` holds the size of a pixel in the scene: a constant part, and a part that grows with the depth.
   const COMMON = `#version 300 es
     precision highp float;
@@ -20,7 +20,7 @@
     uniform vec3 light;
     uniform vec2 pixel;
     uniform vec4 fog;
-    uniform float dark, depthOnly, perspective, level, seam, texel;
+    uniform float dark, page, depthOnly, perspective, level, seam, texel;
     uniform sampler2DShadow shadowMap;
     float footprint(float depth) { return pixel.x + pixel.y * depth; }
     float visible(float depth) { return smoothstep(fog.x, fog.y, depth) * (1. - smoothstep(fog.z, fog.w, depth)); }`;
@@ -50,13 +50,15 @@
       float facing = dot(normal, light);
       // Without cast shadows, the light fades out gradually around the edge of the lit side.
       float direct = texel == 0. ? .5 * (facing + sqrt(facing * facing + .03)) : facing > 0. ? facing * lit(position, normal) : 0.;
-      float albedo = mix(mix(.97, .1, tone), mix(.36, 1., tone), dark);
+      float albedo = mix(mix(1.05, .11, tone), mix(.5, 1.08, tone), dark);
       return albedo * (.42 + .08 * normal.y + .56 * direct);
     }
 
+    // The first channel is an amount of ink and the second one of its opposite, white or black. The page shows through the rest.
     void emit(float brightness, float depth, float coverage) {
-      float ink = mix(1. - brightness, brightness, dark);
-      color = vec4(vec3(ink * visible(depth)), coverage);
+      float gap = brightness - page;
+      vec2 amount = vec2(-gap / page, gap / (1. - page));
+      color = vec4(clamp(mix(amount, amount.yx, dark), 0., 1.) * visible(depth), 0., coverage);
     }`;
 
   const GROUND = `${COMMON}
@@ -173,7 +175,7 @@
       void main() {
         float w = length(vec2(dFdx(vAcross), dFdy(vAcross)));
         float coverage = max(min(vHalf, vAcross + .5 * w) - max(-vHalf, vAcross - .5 * w), 0.) / w;
-        color = vec4(vec3(1.), vAlpha * coverage * visible(vDepth));
+        color = vec4(1., 0., 0., vAlpha * coverage * visible(vDepth));
       }`],
 
     ground: [GROUND, `${SHADE}
@@ -183,7 +185,7 @@
       void main() {
         float shadow = 1. - lit(vPosition, vec3(0., 1., 0.));
         float inside = 1. - smoothstep(.6, 1., max(abs(vEdge.x), abs(vEdge.y)));
-        color = vec4(vec3(1.), shadow * .2 * (1. - dark) * inside * visible(vDepth));
+        color = vec4(1. - dark, dark, 0., shadow * mix(.2, .4, dark) * inside * visible(vDepth));
       }`],
 
     // Shadows of a lattice of spheres on the ground, without a shadow map. They get softer with the distance.
@@ -212,18 +214,21 @@
           float lift = texelFetch(lifts, ivec2(clamp(point + (count - 1.) * .5, 0., count - 1.)), 0).r;
           shadow = max(shadow, hidden(vec3(at.x, radius + max(lift, 0.), at.y), radius));
         }
-        color = vec4(vec3(1.), shadow * .22 * (1. - dark) * visible(vDepth));
+        color = vec4(1. - dark, dark, 0., shadow * mix(.22, .4, dark) * visible(vDepth));
       }`],
 
-    // Maps the image from the paper to the ink.
+    // Turns the amounts into opacity.
     screen: [`#version 300 es
       layout(location = 0) in vec2 corner;
       void main() { gl_Position = vec4(corner, 0., 1.); }`, `#version 300 es
       precision highp float;
       uniform sampler2D image;
-      uniform vec3 paper, ink;
+      uniform vec3 ink, opposite;
       out vec4 color;
-      void main() { color = vec4(mix(paper, ink, texelFetch(image, ivec2(gl_FragCoord.xy), 0).r), 1.); }`],
+      void main() {
+        vec2 amount = texelFetch(image, ivec2(gl_FragCoord.xy), 0).rg;
+        color = vec4(ink, 1.) * amount.r + vec4(opposite, 1.) * amount.g;
+      }`],
   };
 
   function dot(a, b) {
@@ -444,7 +449,7 @@
     gl.bindTexture(gl.TEXTURE_2D, lifts);
     for (const filter of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, filter, gl.NEAREST);
 
-    const supported = [gl.R8, gl.DEPTH_COMPONENT24].map((format) =>
+    const supported = [gl.RG8, gl.DEPTH_COMPONENT24].map((format) =>
       gl.getInternalformatParameter(gl.RENDERBUFFER, format, gl.SAMPLES)?.[0] ?? 4);
     image = { target: gl.createFramebuffer(), width: 0, height: 0 };
     targets = { most: Math.min(8, ...supported) };
@@ -456,7 +461,7 @@
       image.width = source.width = Math.max(width, image.width);
       image.height = source.height = Math.max(height, image.height);
       gl.deleteTexture(image.texture);
-      image.texture = texture(gl.R8, image.width, image.height);
+      image.texture = texture(gl.RG8, image.width, image.height);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
       gl.bindFramebuffer(gl.FRAMEBUFFER, image.target);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, image.texture, 0);
@@ -467,7 +472,7 @@
       target.width = Math.max(width, target.width);
       target.height = Math.max(height, target.height);
       gl.bindFramebuffer(gl.FRAMEBUFFER, target.target);
-      for (const [name, format, attachment] of [['color', gl.R8, gl.COLOR_ATTACHMENT0], ['depth', gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]]) {
+      for (const [name, format, attachment] of [['color', gl.RG8, gl.COLOR_ATTACHMENT0], ['depth', gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]]) {
         gl.deleteRenderbuffer(target[name]);
         target[name] = gl.createRenderbuffer();
         gl.bindRenderbuffer(gl.RENDERBUFFER, target[name]);
@@ -519,7 +524,7 @@
   }
 
   // `unit` is the size of a pixel in the scene, measured at the target of the camera.
-  function render(context, frame, camera, { paper, ink, dark }) {
+  function render(context, frame, camera, { ink, dark }) {
     if (gl.isContextLost()) return;
     const { width, height } = context.canvas;
     const { target, distance = 40, reach = 0, fog = CLEAR, ground, offset, lattice, seam = 0 } = camera;
@@ -531,7 +536,7 @@
       ? frustum(half[0] / distance, half[1] / distance, offset)
       : orthographic(half[0], half[1], offset);
     const values = {
-      light: LIGHT, fog, dark, seam, perspective: Boolean(camera.perspective), depthOnly: false, level: ground ?? 0,
+      light: LIGHT, fog, dark, page: dark ? 0.2 : 0.93, seam, perspective: Boolean(camera.perspective), depthOnly: false, level: ground ?? 0,
       pixel: camera.perspective ? [0, camera.unit / distance] : [camera.unit, 0], texel: (2 * reach) / SHADOW_SIZE,
     };
 
@@ -582,7 +587,8 @@
     gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0, gl.DEPTH_ATTACHMENT]);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.bindTexture(gl.TEXTURE_2D, image.texture);
-    drawQuad('screen', { paper, ink });
+    drawQuad('screen', { ink, opposite: Array(3).fill(dark ? 0 : 1) });
+    context.globalCompositeOperation = 'copy';
     context.drawImage(source, 0, source.height - height, width, height, 0, 0, width, height);
   }
 

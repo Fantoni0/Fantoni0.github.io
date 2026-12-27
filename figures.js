@@ -91,7 +91,7 @@
       stage,
       canvas,
       scene,
-      context: canvas.getContext('2d', { alpha: false }),
+      context: canvas.getContext('2d'),
       labels: [...stage.querySelectorAll('.tag')],
       output: box.querySelector('[data-status]'),
       time: reduced.matches ? scene.rest : scene.first,
@@ -105,8 +105,6 @@
       calm: 0,
     };
   });
-
-  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 
   function view({ scene, canvas, turn, tilt, lean, time }) {
     const camera = { ...scene.camera };
@@ -137,7 +135,7 @@
       label.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
       label.style.opacity = scene.labelled ?? 1;
     });
-    if (output && scene.status && output.textContent !== scene.status) output.textContent = scene.status;
+    if (output && output.textContent !== scene.status) output.textContent = scene.status;
     if (ring && scene.progress) ring.style.strokeDashoffset = 1 - clamp(scene.progress(time));
     if (line) line.show(scene.timeline(time));
 
@@ -149,9 +147,8 @@
   }
 
   function repaint(figure) {
-    const style = getComputedStyle(figure.stage);
-    const [paper, ink] = ['--paper', '--ink'].map((name) => rgb(style.getPropertyValue(name).trim()));
-    figure.colors = { paper, ink, dark: paper[0] < 0.5 };
+    const ink = getComputedStyle(figure.stage).color.match(/\d+/g).map((c) => c / 255);
+    figure.colors = { ink, dark: ink[0] > 0.5 };
     figure.state = undefined;
     paint(figure);
   }
@@ -458,17 +455,6 @@
   }, { passive: true });
 
   reduced.addEventListener('change', () => figures.forEach((figure) => setPlaying(figure, !reduced.matches)));
-
-  const field = figures.find(({ stage }) => stage.dataset.scene === 'field');
-  const again = document.querySelector('[data-again]');
-  if (field && again) {
-    again.hidden = false;
-    again.addEventListener('click', () => {
-      field.scene.deal(field.time);
-      field.scene.until = field.scene.end + 1;
-      touch(field);
-    });
-  }
 
   document.addEventListener('themechange', () => figures.forEach(repaint));
   studio.restored = () => figures.forEach(repaint);

@@ -1,73 +1,46 @@
 @font-face {
+  font-family: 'Geist';
+  src: url('fonts/geist.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Geist Pixel';
   src: url('fonts/geist-pixel.woff2') format('woff2');
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'STIX Two Text';
-  src: url('fonts/stix-two-text.woff2') format('woff2');
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'STIX Two Text';
-  src: url('fonts/stix-two-text-italic.woff2') format('woff2');
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'STIX Two Text';
-  src: url('fonts/stix-two-text-bold.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
-}
-
 /* The grid of Geist Pixel measures 0.038em, so at 26.316px each of its pixels takes 1px. */
 :root {
-  --paper: #ffffff;
-  --ink: #0a0a0a;
-  --soft: #666666;
-  --line: #e2e2e2;
-  --footer-paper: var(--ink);
-  --footer-ink: var(--paper);
-  --footer-soft: #9a9a9a;
-  --footer-still: invert(1);
-  --pixel: 'Geist Pixel', ui-monospace, monospace;
-  --text: 'STIX Two Text', 'Times New Roman', serif;
+  --ink: light-dark(#171b20, #eef1f4);
+  --soft: light-dark(#59626c, #b4bcc6);
+  --lit: light-dark(#fafbfb, #424850);
+  --shade: light-dark(#dfe2e6, #121519);
+  --paper: color-mix(in srgb, var(--lit), var(--shade));
+  /* The stops ease the gradient in and out, so that it shows no edges. */
+  --ground: radial-gradient(farthest-corner at 82% 0,
+    var(--lit),
+    color-mix(in srgb, var(--lit), var(--shade) 10%) 20%,
+    var(--paper) 50%,
+    color-mix(in srgb, var(--lit) 10%, var(--shade)) 80%,
+    var(--shade));
   --grid: 26.316px;
   --title: calc(2 * var(--grid));
   --heading: calc(1.5 * var(--grid));
-  --name: var(--grid);
+  --mark: var(--grid);
   --icon: 16px;
   --dot: 0.875rem;
   --quick: 0.2s;
   --gutter: max(1.25rem, 50% - 38rem);
+  color-scheme: light dark;
+}
+
+:root[data-theme='light'] {
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --paper: #0a0a0a;
-    --ink: #f5f5f5;
-    --soft: #9a9a9a;
-    --line: #2a2a2a;
-    --footer-soft: #666666;
-    --footer-still: none;
-    --still: invert(1);
-    color-scheme: dark;
-  }
-}
-
 :root[data-theme='dark'] {
-  --paper: #0a0a0a;
-  --ink: #f5f5f5;
-  --soft: #9a9a9a;
-  --line: #2a2a2a;
-  --footer-soft: #666666;
-  --footer-still: none;
-  --still: invert(1);
   color-scheme: dark;
 }
 
@@ -91,7 +64,7 @@
     font-size: 150%;
     --title: calc(5 * var(--grid));
     --heading: calc(3 * var(--grid));
-    --name: calc(1.5 * var(--grid));
+    --mark: calc(1.5 * var(--grid));
     --icon: 24px;
   }
 }
@@ -101,7 +74,7 @@
     font-size: 187.5%;
     --title: calc(6 * var(--grid));
     --heading: calc(4 * var(--grid));
-    --name: calc(2 * var(--grid));
+    --mark: calc(2 * var(--grid));
     --icon: 32px;
   }
 }
@@ -117,6 +90,7 @@
 }
 
 html {
+  background: var(--paper);
   scroll-behavior: smooth;
   scroll-padding-top: 4rem;
   -webkit-text-size-adjust: 100%;
@@ -125,9 +99,18 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
   color: var(--ink);
-  font: 1.125rem/1.6 var(--text);
+  font: 1.0625rem/1.6 'Geist', system-ui, sans-serif;
+}
+
+/* One gradient for the whole page. It stays in place while the page scrolls. */
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 100lvh;
+  background: var(--ground);
+  content: '';
 }
 
 h1, h2, h3, h4, p, ol, figure {
@@ -139,8 +122,8 @@ ol {
   list-style: none;
 }
 
-h1, h2, h3, .mark, .mail {
-  font-family: var(--pixel);
+h1, h2, .mark {
+  font-family: 'Geist Pixel', ui-monospace, monospace;
   font-weight: 400;
   line-height: 1.15;
 }
@@ -156,14 +139,20 @@ h2 {
 }
 
 h3 {
-  font-size: var(--name);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+strong {
+  font-weight: 600;
 }
 
 a {
   color: inherit;
   text-decoration-color: var(--soft);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.25em;
 }
 
 a:hover {
@@ -182,25 +171,23 @@ a:hover {
 }
 
 button {
-  padding: 0.25rem 0.75rem;
-  border: 1px solid var(--soft);
-  border-radius: 0;
+  padding: 0;
+  border: 0;
   background: none;
-  color: inherit;
-  font: 1rem/1.5 var(--text);
+  color: var(--soft);
   cursor: pointer;
+  transition: color var(--quick), opacity var(--quick);
 }
 
 button:hover {
-  border-color: var(--ink);
+  color: var(--ink);
 }
 
 figcaption,
 .when,
 .small {
   color: var(--soft);
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: 0.9375rem;
 }
 
 .skip {
@@ -217,22 +204,23 @@ figcaption,
   transform: none;
 }
 
-/* On small screens only the row with the links stays in view. */
+/* The bar repeats the top of the gradient, so the page fades out under it. On small screens only the row with the links stays in view. */
 .bar {
   position: sticky;
   z-index: 2;
   top: -3.25rem;
   display: grid;
-  grid-template: 3.25rem 2.75rem / 1fr auto;
+  grid-template: 3.25rem 3rem / 1fr auto;
   align-items: center;
   padding: 0 var(--gutter);
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
+  background: var(--ground);
+  background-size: 100% 100lvh;
+  mask: linear-gradient(#000 calc(100% - 0.5rem), transparent);
 }
 
 .mark {
   justify-self: start;
-  font-size: var(--name);
+  font-size: var(--mark);
   text-decoration: none;
 }
 
@@ -247,6 +235,7 @@ nav a {
   padding: 0.25rem 0;
   color: var(--soft);
   text-decoration: none;
+  transition: color var(--quick);
 }
 
 nav a:hover,
@@ -254,21 +243,11 @@ nav a[aria-current] {
   color: var(--ink);
 }
 
-nav a[aria-current] {
-  box-shadow: 0 1px var(--ink);
-}
-
 #invert {
   grid-column: -2;
   margin: 0 -0.875rem 0 -0.375rem;
   padding: 0.875rem;
-  border: 0;
-  color: var(--soft);
   line-height: 0;
-}
-
-#invert:hover {
-  color: var(--ink);
 }
 
 #invert svg {
@@ -313,16 +292,7 @@ canvas {
   bottom: 0;
   width: 2.75rem;
   height: 2.75rem;
-  padding: 0;
-  border: 0;
   border-radius: 50%;
-  background: var(--paper);
-  color: var(--soft);
-  transition: color var(--quick);
-}
-
-.play:hover {
-  color: var(--ink);
 }
 
 .play svg {
@@ -356,8 +326,14 @@ canvas {
   opacity: 0;
 }
 
-.hero .stage .play,
-footer .play {
+/* With a mouse, the control of a figure that moves only shows up when it can be used. */
+@media (hover: hover) {
+  .stage:not(:hover) .play[aria-pressed='false']:not(:focus-visible) {
+    opacity: 0;
+  }
+}
+
+.hero .stage .play {
   right: var(--gutter);
   bottom: 0.25rem;
 }
@@ -368,16 +344,21 @@ footer .play {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: var(--still, none);
 }
 
-.hero .stage img,
-footer .stage img {
+.hero .stage img {
   object-fit: cover;
+  object-position: 45%;
 }
 
-.stage img[src$='field.svg'] {
-  object-position: 45%;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .stage img {
+    filter: invert(1);
+  }
+}
+
+:root[data-theme='dark'] .stage img {
+  filter: invert(1);
 }
 
 .figures:not(.stills) .stage img {
@@ -393,10 +374,6 @@ footer .stage img {
   line-height: 1;
   pointer-events: none;
   text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 3px var(--paper);
-}
-
-.whole {
-  white-space: nowrap;
 }
 
 sub {
@@ -417,155 +394,50 @@ html:not(.figures) .hint,
 
 .count {
   display: block;
-  min-height: 1.5em;
-  font-variant-numeric: tabular-nums;
+  min-height: 1.6em;
 }
 
-.hero .stage,
-footer .stage {
-  height: 15rem;
+.whole {
+  white-space: nowrap;
 }
 
 .intro {
   padding: 3rem var(--gutter) 0;
 }
 
+.role,
+.lede {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
 .role {
   margin-top: 1.25rem;
-  font-size: 1.375rem;
-  line-height: 1.4;
 }
 
 .lede {
-  max-width: 34rem;
-  margin: 1rem 0 1.25rem;
+  margin-top: 0.125rem;
+  color: var(--soft);
+}
+
+.intro .links {
+  margin-top: 1.25rem;
 }
 
 .links a {
   margin-right: 0.75em;
 }
 
+.hero .stage {
+  height: 15rem;
+}
+
 .hero figcaption {
-  display: grid;
-  gap: 1rem 4rem;
-  padding: 1.25rem var(--gutter);
+  padding: 1rem var(--gutter) 0;
 }
 
-.hero figcaption p:first-child {
-  max-width: 42rem;
-}
-
-.status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.25rem;
-  font-variant-numeric: tabular-nums;
-}
-
-section {
-  padding: 4.5rem var(--gutter) 2rem;
-}
-
-.body {
-  max-width: 42rem;
-}
-
-p + p,
-.body > p + .links {
-  margin-top: 0.9em;
-}
-
-.entry,
-.entries li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.25rem 3rem;
-  margin-bottom: 2.5rem;
-}
-
-.portrait {
-  display: block;
-  width: 13.5rem;
-  height: auto;
-  margin-bottom: 1rem;
-}
-
-.works {
-  display: grid;
-  gap: 4.5rem 4rem;
-}
-
-.work .stage,
-.pair .stage {
-  aspect-ratio: 4 / 3;
-}
-
-.work figcaption,
-.pair figcaption {
-  max-width: 34rem;
-  margin-top: 0.75rem;
-}
-
-.work h3 {
-  margin-top: 1.75rem;
-}
-
-.when {
-  margin: 0.25rem 0;
-}
-
-.work .when + p {
-  margin-top: 0.75rem;
-}
-
-.pair {
-  display: grid;
-  gap: 3.5rem 4rem;
-}
-
-.pair h3 {
-  margin-bottom: 0.5rem;
-  color: var(--ink);
-}
-
-/* The slider only shows its dot, on top of a drawn line. */
-input[type='range'] {
-  appearance: none;
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 2.75rem;
-  margin: 0;
-  background: none;
-  cursor: pointer;
-}
-
-input[type='range']::-webkit-slider-thumb {
-  appearance: none;
-  width: var(--dot);
-  height: var(--dot);
-  border: 0;
-  border-radius: 50%;
-  background: var(--ink);
-  transition: transform var(--quick);
-}
-
-input[type='range']::-moz-range-thumb {
-  width: var(--dot);
-  height: var(--dot);
-  border: 0;
-  border-radius: 50%;
-  background: var(--ink);
-  transition: transform var(--quick);
-}
-
-input[type='range']:hover::-webkit-slider-thumb {
-  transform: scale(1.3);
-}
-
-input[type='range']:hover::-moz-range-thumb {
-  transform: scale(1.3);
+.hero figcaption p {
+  max-width: 46rem;
 }
 
 /* The main figure stands on a line with a stop for each step. */
@@ -579,7 +451,6 @@ input[type='range']:hover::-moz-range-thumb {
   position: static;
   flex: none;
   margin-left: -1rem;
-  background: none;
   color: var(--ink);
 }
 
@@ -622,51 +493,125 @@ input[type='range']:hover::-moz-range-thumb {
   stroke-width: 1.5;
 }
 
-.group {
-  margin: 4rem 0 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
+/* The slider only shows its dot, on top of the drawn line. */
+input[type='range'] {
+  appearance: none;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background: none;
+  cursor: pointer;
 }
 
-.entries li {
-  margin-bottom: 1.5rem;
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--dot);
+  height: var(--dot);
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform var(--quick);
 }
 
-.entries :is(h3, h4) {
-  font: inherit;
-  font-weight: 700;
+input[type='range']::-moz-range-thumb {
+  width: var(--dot);
+  height: var(--dot);
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform var(--quick);
 }
 
+input[type='range']:hover::-webkit-slider-thumb {
+  transform: scale(1.3);
+}
+
+input[type='range']:hover::-moz-range-thumb {
+  transform: scale(1.3);
+}
+
+section,
 footer {
-  --paper: var(--footer-paper);
-  --ink: var(--footer-ink);
-  --soft: var(--footer-soft);
-  --still: var(--footer-still);
-  margin-top: 4rem;
-  padding-top: 5rem;
-  background: var(--paper);
+  scroll-margin-top: -4rem;
+  padding: 5rem var(--gutter) 0;
+}
+
+.body {
+  max-width: 42rem;
+}
+
+p + p,
+.body > p + .links {
+  margin-top: 0.9em;
+}
+
+.entry,
+.entries li {
+  display: grid;
+  gap: 0.25rem 3rem;
+  margin-bottom: 1.75rem;
+}
+
+.portrait {
+  display: block;
+  width: 13.5rem;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.works,
+.pair {
+  display: grid;
+  gap: 4rem;
+}
+
+.work .stage,
+.pair .stage {
+  aspect-ratio: 4 / 3;
+}
+
+.work figcaption,
+.pair figcaption {
+  max-width: 34rem;
+  margin-top: 0.75rem;
+}
+
+.work h3 {
+  margin-top: 1.5rem;
+}
+
+.pair h3 {
   color: var(--ink);
 }
 
-footer > :not(.stage) {
-  padding-inline: var(--gutter);
+.work .when + p {
+  margin-top: 0.75rem;
+}
+
+.group {
+  margin: 3.5rem 0 1.25rem;
+}
+
+.entries :is(h3, h4) {
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
 }
 
 footer h2 {
   margin-bottom: 1rem;
 }
 
-footer .stage {
-  margin-top: 1rem;
-}
-
 .mail {
-  margin-top: 1.5rem;
-  font-size: var(--name);
+  margin-top: 1rem;
+  font-size: 1.25rem;
 }
 
 .small {
-  padding-block: 1.25rem;
+  margin-top: 5rem;
+  padding-bottom: 1.5rem;
 }
 
 @media (min-width: 800px) {
@@ -686,24 +631,16 @@ footer .stage {
   }
 
   .hero .stage {
-    height: clamp(20rem, 100svh - 33rem, 40rem);
+    height: clamp(17.5rem, 100svh - 31rem, 44rem);
   }
 
-  footer .stage {
-    height: 20rem;
-  }
-
-  .hero figcaption {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-  }
-
-  section {
-    padding-block: 7rem 3rem;
+  section,
+  footer {
+    padding-top: 9rem;
   }
 
   h2 {
-    margin-bottom: 3.5rem;
+    margin-bottom: 3rem;
   }
 
   .entry,
@@ -717,7 +654,7 @@ footer .stage {
   }
 
   .works {
-    row-gap: 6rem;
+    row-gap: 5.5rem;
   }
 
   .work:first-child {
@@ -745,15 +682,20 @@ footer .stage {
 
 @media print {
   :root:root {
-    --paper: #ffffff;
-    --ink: #000000;
     font-size: 75%;
+    color-scheme: light;
   }
 
+  html {
+    background: none;
+  }
+
+  body::before,
   .bar,
   .skip,
   .stage,
-  figure {
+  figure,
+  #pqai {
     display: none;
   }
 
@@ -767,10 +709,5 @@ footer .stage {
   .entry,
   li {
     break-inside: avoid;
-  }
-
-  footer {
-    background: none;
-    color: inherit;
   }
 }

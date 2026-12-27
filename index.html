@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="favicon-192.png">
 
   <link rel="preload" href="fonts/geist-pixel.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="main.css">
   <script src="theme.js"></script>
   <script src="main.js" defer></script>
@@ -72,7 +72,7 @@
   </header>
 
   <main id="main">
-    <div class="hero" id="top">
+    <div class="hero">
       <div class="intro">
         <h1>Antonio M. Larriba</h1>
         <p class="role">Cryptography Research Engineer at Nethermind. PhD in cryptography.</p>
@@ -92,8 +92,7 @@
           <span class="tag" aria-hidden="true">b<sub>2</sub></span>
         </div>
         <figcaption>
-          <p>LLL reduces the basis of a lattice: the points stay in place and the vectors get shorter. In two dimensions this is easy. In a thousand, basis reduction is the best known way to attack <span class="whole">ML-KEM</span>, and it is <a href="https://cirg.org/statements/1/">far beyond practical reach</a>. <span class="hint">Drag an arrow to choose another basis, or the dot to go through the steps. The figures on this page also turn.</span></p>
-          <p class="status"><span data-status aria-hidden="true"></span> <button type="button" data-again hidden>New basis</button></p>
+          <p>LLL reduces the basis of a lattice: the points stay in place and the vectors get shorter. In a thousand dimensions, basis reduction is the best known way to attack <span class="whole">ML-KEM</span>, and it is <a href="https://cirg.org/statements/1/">far beyond practical reach</a>. <span class="hint">Drag an arrow to choose another basis.</span></p>
         </figcaption>
       </figure>
     </div>
@@ -117,7 +116,7 @@
             <div class="stage" data-scene="tree">
               <img src="imgs/tree.svg" width="720" height="540" loading="lazy" alt="A tree of cubes on a grid. The cubes from one leaf up to the root are highlighted.">
             </div>
-            <figcaption>The notes in the pool are the leaves of a Merkle tree, and each new one changes the path up to the root. To spend a note, its owner proves that the path exists without showing which one it is. <span class="hint">Move a note to another leaf, and the path goes with it.</span></figcaption>
+            <figcaption>The notes in the pool are the leaves of a Merkle tree. To spend a note, its owner proves that it has a path to the root, without showing which one. <span class="hint">Move a note to another leaf.</span></figcaption>
           </figure>
           <div class="body">
             <h3>Stellar Private Payments</h3>
@@ -178,7 +177,7 @@
               <img src="imgs/vote.svg" width="720" height="540" loading="lazy" alt="Many curves pass through two points, and a single curve passes through all five. It meets the vertical axis at the vote.">
               <span class="tag" aria-hidden="true">vote</span>
             </div>
-            <figcaption>In SUVS the vote is the height where a curve meets the axis, and each party receives some points of the curve. Many curves fit the points of one party. Only one fits them all. <span class="hint">Drag the vote: the points of two parties stay in place, because without the third any vote is possible.</span></figcaption>
+            <figcaption>In SUVS the vote is the height where a curve meets the axis, and each party receives some of its points. If one party is missing, any vote is possible. <span class="hint">Drag the vote to see it.</span></figcaption>
           </figure>
           <div class="body">
             <h3>Electronic voting</h3>
@@ -208,7 +207,7 @@
           </div>
           <figcaption>
             <h3>The AI-assisted attacker</h3>
-            <p>Many searches start at random and run downhill. Most of them stop in a shallow valley. One in the deepest is enough. <span class="hint">Drop a sphere somewhere else.</span><span class="count" data-status aria-hidden="true"></span></p>
+            <p>Many searches start at random and run downhill. Most of them stop in a shallow valley. One in the deepest is enough. <span class="hint">Drop a sphere somewhere else.</span></p>
           </figcaption>
         </figure>
       </div>
@@ -446,9 +445,6 @@
     <h2>Contact</h2>
     <p>Write to me about privacy protocols, electronic voting or a move to post-quantum cryptography.</p>
     <p class="mail"><a href="mailto:antoniomlf@protonmail.com">antoniomlf@<wbr>protonmail.com</a></p>
-    <div class="stage" data-scene="night">
-      <img src="imgs/field.svg" width="1920" height="300" loading="lazy" alt="">
-    </div>
     <p class="small">&copy; <span id="year">2026</span> Antonio M. Larriba Flor. No cookies, no trackers, no third-party requests.</p>
   </footer>
 </body>

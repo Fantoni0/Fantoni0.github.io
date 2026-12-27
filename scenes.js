@@ -172,6 +172,7 @@
     first = 0;
     rest = 0;
     until = 0;
+    status = '';
 
     get parts() {
       return [];
@@ -388,7 +389,7 @@
         tips[1] = onPlane(blend(before[1], basis[1], (hops + smooth(part)) / times), RADIUS + 4 * part * (1 - part) * height);
       }
       const swaps = steps.filter((step, k) => k && !step.times && k <= position + 0.5).length;
-      return { index: Math.floor(position), tips, basis: nearest, moving: done < 1, step: index, hops, swaps };
+      return { tips, basis: nearest, moving: done < 1, step: index, hops, swaps };
     }
 
     // Each landing sends a wave, and a swap exchanges the names of the vectors.
@@ -440,10 +441,6 @@
       frame.above = true;
       for (const tip of tips) frame.arrow(this.seat([0, 0]), tip, 0.055, camera);
 
-      const longest = `Longest vector ${Math.max(...tips.map(([x, , z]) => Math.hypot(x, z))).toFixed(1)}.`;
-      const all = held ? held.steps : steps.length - 1;
-      const count = held ? `${all} step${all > 1 ? 's' : ''} to reduce it.` : `Step ${now.index} of ${all}.`;
-      this.status = `${all ? count : 'Already reduced.'} ${longest}`;
       this.labels = this.place(tips, camera);
     }
 
@@ -510,24 +507,6 @@
       this.play(reduce(i ? [other, near] : [near, other]), t);
       this.splash(near, t + 0.1);
       this.until = this.end + 1;
-    }
-  }
-
-  class Night extends Field {
-    name = 'waves';
-    fit = [9, 4];
-    drift = 0.012;
-    next = 0.6;
-
-    draw(frame, t) {
-      while (t >= this.next) {
-        const [right, front] = [mix(-7, 9, Math.random()), mix(-3, 3, Math.random())];
-        const { yaw } = this.camera;
-        this.points.push(inLattice([right * Math.cos(yaw) + front * Math.sin(yaw), 0, front * Math.cos(yaw) - right * Math.sin(yaw)]), 3.4);
-        this.next += 1.6;
-      }
-      this.pearls(frame, () => 0.75);
-      this.drawRings(frame, t);
     }
   }
 
@@ -1395,7 +1374,7 @@
       }
       const { outcome } = this;
       const other = (KEY * outcome) % ORDER;
-      if (!measured) this.status = `${Math.round(terms)} of ${ORDER} amplitudes added.`;
+      if (!measured) this.status = '';
       else if (outcome) this.status = `Outcome (${outcome}, ${other}). The key is ${other} / ${outcome} = ${KEY} mod ${ORDER}.`;
       else this.status = 'Outcome (0, 0). It says nothing about the key.';
     }
@@ -1460,7 +1439,6 @@
     ground = new Membrane(this.N, { pace: 9, hold: 20, drag: 3 });
     PLACES = range(this.N ** 2, (k) => [(k % this.N) - 11, Math.floor(k / this.N) - 11]);
     HEIGHTS = this.PLACES.map(([x, z]) => relief(x, z)[0]);
-    deepest = this.descend(4.6, 6.8).pop();
     hand = new Springs([0, 0], 20, 0.7);
 
     get parts() {
@@ -1521,7 +1499,6 @@
       while (!held && (!this.searches.length || t >= this.end + 0.8)) this.renew(this.searches.length ? this.end + 0.8 : 0);
       const show = ramp(t, this.start, 0.7) * (1 - ramp(t, held ? t : this.end, 0.7));
       const trail = new Float32Array(N * N);
-      let found = 0;
       this.searches.forEach((search, i) => {
         const { path, start, size, weight } = search;
         const lifted = held?.i === i;
@@ -1534,7 +1511,6 @@
         const [x, z] = hand.now;
         const at = lifted ? [x, this.surface(x, z) + 0.42 + weight.height, z] : this.where(search, t);
         if (show > 0.02) frame.ball(at, size.now[0] * show, 1);
-        if (!lifted && distance([at[0], at[2]], this.deepest) < 1.6) found++;
       });
       PLACES.forEach(([x, z], k) => {
         const tone = clamp(0.36 - HEIGHTS[k] * 0.09);
@@ -1542,7 +1518,6 @@
         frame.box([x, y / 2, z], [0.5, y / 2, 0.5], tone);
         if (trail[k] > 0.01) frame.box([x, y, z], [0.5, 0.02, 0.5], tone + trail[k]);
       });
-      this.status = `${found} of ${this.searches.length} in the deepest valley.`;
     }
 
     // Place of the terrain under the pointer. It is searched in half steps, which also settle on steep slopes.
@@ -1602,7 +1577,6 @@
 
   studio.scenes = {
     field: () => new Reduction(),
-    night: () => new Night(),
     lost: () => new Lost(),
     tree: () => new Tree(),
     matrices: () => new Folding(),
