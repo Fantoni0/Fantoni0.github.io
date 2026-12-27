@@ -84,7 +84,6 @@
         <nav class="hidden md:flex items-center gap-6" aria-label="Main navigation">
           <a href="#about" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">About</a>
           <a href="#work" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Work</a>
-          <a href="#pqai" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">PQAI</a>
           <a href="#experience" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Experience</a>
           <a href="#publications" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Publications</a>
           <a href="#patents" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Patents</a>
@@ -130,7 +129,6 @@
         <div class="flex flex-col gap-2">
           <a href="#about" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">About</a>
           <a href="#work" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Work</a>
-          <a href="#pqai" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">PQAI</a>
           <a href="#experience" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Experience</a>
           <a href="#publications" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Publications</a>
           <a href="#patents" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Patents</a>
@@ -194,7 +192,7 @@
               <p>I design <strong class="font-semibold text-ink-primary dark:text-chalk-primary">privacy protocols</strong> and I build them. My work sits between the paper and the codebase: I start from the cryptography and turn it into circuits, smart contracts and Rust that other people can run.</p>
               <p>Since 2023 I have been a <strong class="font-semibold text-ink-primary dark:text-chalk-primary">Cryptography Research Engineer</strong> at <a href="https://www.nethermind.com/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Nethermind</a>. I work on <a href="#work" class="text-accent-600 dark:text-accent-400 hover:underline">Stellar Private Payments</a>, a shielded pool where transfers stay confidential and compliance rules still apply. Before that I worked on folding schemes, first over lattices and then for neural network inference.</p>
               <p>I did my <strong class="font-semibold text-ink-primary dark:text-chalk-primary">PhD</strong> at the <a href="https://www.upv.es/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Universitat Politècnica de València</a>, in the <a href="https://alfa.webs.upv.es/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">ALFA</a> group, supervised by <a href="https://personales.upv.es/dlopezr/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Damián López</a> and <a href="https://jsempere.webs.upv.es/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">José M. Sempere</a>. The question behind it was how people can vote, or get access to a service, when no single authority deserves all the trust.</p>
-              <p>Today I am most interested in <strong class="font-semibold text-ink-primary dark:text-chalk-primary">PQAI</strong>: cryptography that holds against quantum computers and against AI-assisted cryptanalysis. <a href="#pqai" class="text-accent-600 dark:text-accent-400 hover:underline">Below</a> I explain why these are two different problems.</p>
+              <p>Post-quantum security has been part of my work since the PhD, from voting to lattice-based folding. Today that means <a href="https://www.nethermind.io/blog/pqai-two-clocks-on-digital-asset-cryptography" target="_blank" rel="noopener" class="font-semibold text-accent-600 dark:text-accent-400 hover:underline">PQAI</a>: a scheme also has to hold against AI-assisted cryptanalysis.</p>
             </div>
           </div>
         </div>
@@ -269,76 +267,9 @@
           </div>
           <div class="space-y-4 text-ink-secondary dark:text-chalk-secondary leading-relaxed">
             <p>Six years on one question: whom do we have to trust to count a vote? The <a href="https://doi.org/10.1016/j.cose.2020.101940" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">first scheme</a> needs two authorities that never share information. The <a href="https://doi.org/10.15388/20-INFOR440" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">second</a> makes the political parties partners in the election, on a public blockchain.</p>
-            <p><a href="https://doi.org/10.15388/22-INFOR503" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">SUVS</a> hides each vote by splitting it among those parties, without encryption. The most recent, <a href="https://doi.org/10.15388/25-INFOR616" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">DiReCT</a>, identifies who is at fault when a voter is blocked or a ballot is refused.</p>
+            <p><a href="https://doi.org/10.15388/22-INFOR503" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">SUVS</a> splits each vote among those parties instead of encrypting it. Unless they all collude, no computer can recover it. The most recent, <a href="https://doi.org/10.15388/25-INFOR616" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">DiReCT</a>, identifies who is at fault when a voter is blocked or a ballot is refused.</p>
           </div>
         </article>
-      </div>
-    </section>
-
-    <!-- PQAI Section -->
-    <section id="pqai" class="mb-16">
-      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Cryptography for two attackers</h2>
-      <div class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
-        <div class="space-y-4 text-ink-secondary dark:text-chalk-secondary leading-relaxed">
-          <p>For years, preparing cryptography for the future meant preparing for a quantum computer. In 2026 a second attacker became real: ordinary computers, with AI looking for better algorithms. <a href="https://blog.ethereum.org/2026/11/23/pqai-0" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">PQAI</a> names the goal of holding against both, post-quantum and post-AI security.</p>
-          <ul class="list-disc pl-5 space-y-3">
-            <li><strong class="font-semibold text-ink-primary dark:text-chalk-primary">The quantum attacker</strong> needs a large, error-corrected machine that nobody has built yet. With one, elliptic curves, pairings and RSA fall. Hash functions and the NIST lattice standards are expected to hold.</li>
-            <li><strong class="font-semibold text-ink-primary dark:text-chalk-primary">The AI-assisted attacker</strong> improves the attack itself, so it can reach any scheme with structure to exploit. In July 2026, researchers using an AI model <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">halved the effective key size</a> of HAWK, a candidate post-quantum signature. Its designers withdrew it the next day.</li>
-          </ul>
-          <p>A scheme can pass the first test and fail the second. The ground can also move without an explanation: in December 2026 the Ethereum Foundation <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">warned</a> that BN254, a curve behind many deployed SNARKs, should be treated as insecure even against classical attackers, and gave no cause. I take three design rules from this.</p>
-          <ol class="list-decimal pl-5 space-y-3">
-            <li><strong class="font-semibold text-ink-primary dark:text-chalk-primary">Assume less.</strong> Hash functions come first, because they have the least structure to attack. Lattices come next: their structure gives us key exchange and folding, and it also gives an attacker something to study. In November 2026 an AI model found <a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">a quantum algorithm</a> that exploits this structure. At the sizes of ML-KEM and ML-DSA it is <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">far slower</a> than the attacks known before, so the standards hold.</li>
-            <li><strong class="font-semibold text-ink-primary dark:text-chalk-primary">Make every scheme replaceable.</strong> The list of safe schemes can change faster than a deployed system. Keys, proofs and ciphertexts need versions, and a contract needs a way to retire its verifier.</li>
-            <li><strong class="font-semibold text-ink-primary dark:text-chalk-primary">Protect first what cannot be replaced.</strong> In a shielded pool, a new proof system stops future forgeries. The encrypted notes already on the ledger stay there, and anyone can store them now and open them years later. Their key exchange should move first.</li>
-          </ol>
-          <p>Some problems need no assumption at all. In <a href="https://doi.org/10.15388/22-INFOR503" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">SUVS</a>, each vote is split into shares among the competing parties. Whoever misses one share learns nothing about the vote, with any computer and any algorithm, because its secrecy comes from information theory.</p>
-          <div class="overflow-x-auto" role="region" aria-labelledby="pqai-table" tabindex="0">
-            <table class="w-full min-w-[40rem] text-sm text-left">
-              <caption id="pqai-table" class="text-left pb-3 text-ink-tertiary dark:text-chalk-tertiary">What a large quantum computer would do to each building block, and today's best candidates to replace it. Status in December 2026.</caption>
-              <thead class="font-semibold text-ink-primary dark:text-chalk-primary">
-                <tr class="border-b border-light-border dark:border-dark-border">
-                  <th scope="col" class="py-3 pr-4 align-top">Building block</th>
-                  <th scope="col" class="py-3 pr-4 align-top">In use today</th>
-                  <th scope="col" class="py-3 pr-4 align-top">Under a quantum attacker</th>
-                  <th scope="col" class="py-3 pr-4 align-top">Where to move</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="border-b border-light-border dark:border-dark-border">
-                  <th scope="row" class="py-3 pr-4 align-top font-semibold text-ink-primary dark:text-chalk-primary">Signatures</th>
-                  <td class="py-3 pr-4 align-top">ECDSA, EdDSA, BLS</td>
-                  <td class="py-3 pr-4 align-top">Can be forged</td>
-                  <td class="py-3 pr-4 align-top"><a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">SLH-DSA</a> and XMSS (hashes), <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">ML-DSA</a> (lattices)</td>
-                </tr>
-                <tr class="border-b border-light-border dark:border-dark-border">
-                  <th scope="row" class="py-3 pr-4 align-top font-semibold text-ink-primary dark:text-chalk-primary">Key exchange</th>
-                  <td class="py-3 pr-4 align-top">ECDH</td>
-                  <td class="py-3 pr-4 align-top">Opens, together with any traffic recorded before</td>
-                  <td class="py-3 pr-4 align-top"><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">ML-KEM</a> (lattices), combined with ECDH</td>
-                </tr>
-                <tr class="border-b border-light-border dark:border-dark-border">
-                  <th scope="row" class="py-3 pr-4 align-top font-semibold text-ink-primary dark:text-chalk-primary">Succinct proofs</th>
-                  <td class="py-3 pr-4 align-top">Groth16, PLONK with KZG</td>
-                  <td class="py-3 pr-4 align-top">Can be forged, but old Groth16 proofs still hide their witness</td>
-                  <td class="py-3 pr-4 align-top">FRI and WHIR (hashes), LatticeFold (lattices)</td>
-                </tr>
-                <tr class="border-b border-light-border dark:border-dark-border">
-                  <th scope="row" class="py-3 pr-4 align-top font-semibold text-ink-primary dark:text-chalk-primary">Hash functions</th>
-                  <td class="py-3 pr-4 align-top">SHA-2, SHA-3</td>
-                  <td class="py-3 pr-4 align-top">Hold, with a smaller margin</td>
-                  <td class="py-3 pr-4 align-top">Keep them, with outputs of 256 bits or more</td>
-                </tr>
-                <tr class="border-b border-light-border dark:border-dark-border">
-                  <th scope="row" class="py-3 pr-4 align-top font-semibold text-ink-primary dark:text-chalk-primary">Secret sharing</th>
-                  <td class="py-3 pr-4 align-top">Shamir</td>
-                  <td class="py-3 pr-4 align-top">Holds, because it needs no assumption</td>
-                  <td class="py-3 pr-4 align-top">Keep it</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>For the wider picture, my colleagues at Nethermind keep the two threats on <a href="https://www.nethermind.io/blog/pqai-two-clocks-on-digital-asset-cryptography" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">separate clocks</a> and date what is known about each.</p>
-        </div>
       </div>
     </section>
 
