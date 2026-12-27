@@ -1545,10 +1545,10 @@
       this.status = `${found} of ${this.searches.length} in the deepest valley.`;
     }
 
-    // Place of the terrain under the pointer.
+    // Place of the terrain under the pointer. It is searched in half steps, which also settle on steep slopes.
     under(pointer) {
       let p = pointer.floor(2);
-      for (let i = 0; i < 8; i++) p = pointer.floor(relief(p[0], p[2])[0]);
+      for (let i = 0; i < 8; i++) p = blend(p, pointer.floor(relief(p[0], p[2])[0]), 0.5);
       return [p[0], p[2]];
     }
 
