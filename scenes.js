@@ -1600,103 +1600,6 @@
     }
   }
 
-  const slider = document.getElementById('noise');
-  // The noise that hides the message. Both panels show the same one.
-  const message = {
-    LIMIT: 0.42,
-    at: new Springs([0, 0], 22, 0.55),
-    set(x, z) {
-      const length = Math.hypot(x, z);
-      const scale = Math.min(1, this.LIMIT / length);
-      this.at.goal = [x * scale, z * scale];
-      if (length > 0.05) slider.value = modulo((Math.atan2(z, x) * 180) / Math.PI, 360);
-    },
-    turn() {
-      const angle = (slider.valueAsNumber * Math.PI) / 180;
-      this.at.goal = [this.LIMIT * Math.cos(angle), this.LIMIT * Math.sin(angle)];
-    },
-  };
-  if (slider) {
-    message.turn();
-    message.at.set(message.at.goal);
-    slider.addEventListener('input', () => message.turn());
-  }
-
-  // One noisy point rounded to the lattice with a given basis. The grey tile holds the points that round to its center.
-  class Decoder extends Scene {
-    fit = [4.7, 4.1];
-    turn = 0;
-    tilt = [0, 0];
-    still = true;
-    shared = true;
-    camera = { yaw: 0, pitch: 1.05, target: [0, 0, 0], lattice: { ...LATTICE, radius: 0.12 } };
-    size = new Springs([0.075], 18, 0.6);
-
-    constructor(basis) {
-      super();
-      this.basis = basis.map((v) => onPlane(v));
-      this.tile = new Springs(this.round(), 17, 0.72);
-    }
-
-    get parts() {
-      return [message.at, this.tile, this.size];
-    }
-
-    round() {
-      const [a, b] = this.basis;
-      const [x, z] = message.at.now;
-      const det = a[0] * b[2] - a[2] * b[0];
-      return [(x * b[2] - z * b[0]) / det, (z * a[0] - x * a[2]) / det].map((c) => Math.round(c) || 0);
-    }
-
-    draw(frame) {
-      const [a, b] = this.basis;
-      const [x, z] = message.at.now;
-      const at = (s, r, y = 0.002) => [a[0] * s + b[0] * r, y, a[2] * s + b[2] * r];
-      const goal = this.round();
-      this.tile.goal = goal;
-      const [u, v] = this.tile.now;
-      frame.tile(at(u - 0.5, v - 0.5), a, b, 0.22);
-      for (let i = -12; i <= 12; i++) {
-        frame.stroke([at(i - 0.5, -14), at(i - 0.5, 14)], 0.012, 0.35);
-        frame.stroke([at(-14, i - 0.5), at(14, i - 0.5)], 0.012, 0.35);
-      }
-      for (let m = -7; m <= 7; m++) {
-        for (let n = -7; n <= 7; n++) frame.ball(onPlane([m, n], 0.12), 0.12, m || n ? 0.12 : 1);
-      }
-      frame.ring(at(u, v, 0.003), 0.25, 0.04, 1);
-      this.size.goal = [this.held || this.hover?.lock ? 0.1 : 0.075];
-      const [radius] = this.size.now;
-      frame.stroke([[0, 0.003, 0], [x, 0.003, z]], 0.03, 1);
-      frame.ball([x, radius, z], radius, 1);
-      this.camera.lattice.loose = [x, radius, z, radius];
-      this.result = goal.some(Boolean) ? 'Wrong point' : 'Right point';
-    }
-
-    find(pointer) {
-      const [x, z] = message.at.now;
-      const lock = pointer.nearest([[x, 0.07, z]], 0.3) === 0;
-      return { id: Number(lock), lock };
-    }
-
-    hold() {
-      this.held = true;
-    }
-
-    move(pointer) {
-      const [x, , z] = pointer.floor(0.07);
-      message.set(x, z);
-    }
-
-    drop() {
-      this.held = false;
-    }
-
-    press(pointer) {
-      this.move(pointer);
-    }
-  }
-
   studio.scenes = {
     field: () => new Reduction(),
     night: () => new Night(),
@@ -1708,8 +1611,6 @@
     vote: () => new Vote(),
     quantum: () => new Shor(),
     search: () => new Search(),
-    short: () => new Decoder([[1, 0], [0, 1]]),
-    long: () => new Decoder([[2, 1], [1, 1]]),
   };
   Object.assign(studio, { Springs, math: { clamp, mix, add, dot, distance, bend, pull } });
 })();

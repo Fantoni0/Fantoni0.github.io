@@ -77,7 +77,7 @@
 
   const figures = [...document.querySelectorAll('[data-scene]')].map((stage) => {
     const canvas = document.createElement('canvas');
-    const label = stage.querySelector('img')?.alt ?? stage.dataset.label;
+    const label = stage.querySelector('img')?.alt;
     if (label) {
       canvas.setAttribute('role', 'img');
       canvas.setAttribute('aria-label', label);
@@ -93,7 +93,7 @@
       scene,
       context: canvas.getContext('2d', { alpha: false }),
       labels: [...stage.querySelectorAll('.tag')],
-      output: box.querySelector('[data-status]') ?? stage.parentElement.querySelector('output'),
+      output: box.querySelector('[data-status]'),
       time: reduced.matches ? scene.rest : scene.first,
       playing: !reduced.matches,
       pace: new Springs([Number(!reduced.matches)], 9, 0.95),
@@ -137,8 +137,7 @@
       label.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
       label.style.opacity = scene.labelled ?? 1;
     });
-    const text = scene.status ?? scene.result;
-    if (output && text && output.textContent !== text) output.textContent = text;
+    if (output && scene.status && output.textContent !== scene.status) output.textContent = scene.status;
     if (ring && scene.progress) ring.style.strokeDashoffset = 1 - clamp(scene.progress(time));
     if (line) line.show(scene.timeline(time));
 
@@ -177,7 +176,7 @@
 
   // What a visitor starts goes on until its end, also in a paused figure.
   const wanted = ({ scene, time, drag }) => drag?.held || time < scene.until;
-  const runs = (figure) => !figure.scene.still && (figure.playing || figure.pace.moving || wanted(figure));
+  const runs = (figure) => figure.playing || figure.pace.moving || wanted(figure);
   const turns = ({ turn, tilt, lean }) => lean.moving || [turn, tilt].some(({ value, speed, range }) => speed || value !== clamp(value, ...range));
   const moves = (figure) => figure.visible
     && (figure.stale || figure.drag || runs(figure) || turns(figure) || figure.scene.parts.some((part) => part.moving));
@@ -269,7 +268,7 @@
     figure.button?.setAttribute('aria-pressed', String(!value));
     if (!value) {
       figure.scene.until = 0;
-      if (detail < 1 && !figures.some((other) => other.visible && other.playing && !other.scene.still)) refine(1);
+      if (detail < 1 && !figures.some((other) => other.visible && other.playing)) refine(1);
     }
     touch(figure);
   }
@@ -357,7 +356,7 @@
 
   for (const figure of figures) {
     const { canvas, stage, scene, turn, tilt, lean } = figure;
-    if (!scene.still) addControl(figure);
+    addControl(figure);
     watcher.observe(stage);
     try {
       sizes.observe(canvas, { box: 'device-pixel-content-box' });
@@ -471,8 +470,6 @@
     });
   }
 
-  document.getElementById('decode')?.removeAttribute('hidden');
-  document.getElementById('noise')?.addEventListener('input', () => figures.filter(({ scene }) => scene.shared).forEach(touch));
   document.addEventListener('themechange', () => figures.forEach(repaint));
   studio.restored = () => figures.forEach(repaint);
   document.addEventListener('visibilitychange', schedule);

@@ -213,26 +213,6 @@
           </figcaption>
         </figure>
       </div>
-
-      <figure id="decode" hidden>
-        <figcaption>
-          <h3>How noise hides a message</h3>
-          <p>Both panels show the same message: one point of the lattice, moved by a little noise. Decoding rounds it to the center of its tile, marked with a ring.</p>
-          <p>With a short basis, the secret key, that is the original point. With a long basis, the public key, it is usually another one. <span class="whole">ML-KEM</span> is more refined, but the idea is the same: only the secret key removes the noise.</p>
-          <label for="noise">Drag the noise in a panel, or turn it here</label>
-          <input id="noise" type="range" min="0" max="355" step="5" value="110">
-        </figcaption>
-        <div class="panels">
-          <div>
-            <div class="stage" data-scene="short" data-label="A noisy point next to a lattice point, decoded with the short basis. It always returns to the original point."></div>
-            <p>Secret key, short basis<br><output for="noise"></output></p>
-          </div>
-          <div>
-            <div class="stage" data-scene="long" data-label="The same noisy point decoded with the long basis. It usually lands on another point."></div>
-            <p>Public key, long basis<br><output for="noise"></output></p>
-          </div>
-        </div>
-      </figure>
     </section>
 
     <section id="experience">

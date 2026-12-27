@@ -197,8 +197,7 @@ button:hover {
 
 figcaption,
 .when,
-.small,
-label {
+.small {
   color: var(--soft);
   font-size: 1rem;
   line-height: 1.5;
@@ -530,61 +529,15 @@ p + p,
   color: var(--ink);
 }
 
-#decode {
-  display: grid;
-  gap: 2rem 4rem;
-  margin: 5rem 0;
-}
-
-#decode figcaption {
-  max-width: 34rem;
-}
-
-#decode h3 {
-  margin-bottom: 0.75rem;
-  color: var(--ink);
-}
-
-#decode figcaption p {
-  color: var(--ink);
-  font-size: 1.125rem;
-  line-height: 1.6;
-}
-
-.panels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-
-.panels .stage {
-  aspect-ratio: 1;
-  outline: 1px solid var(--line);
-}
-
-.panels p {
-  margin-top: 0.75rem;
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-output {
-  color: var(--soft);
-}
-
-label {
-  display: block;
-  margin-block: 1.5rem -0.625rem;
-}
-
-/* A dot on a thin line. */
+/* The slider only shows its dot, on top of a drawn line. */
 input[type='range'] {
   appearance: none;
+  position: relative;
   display: block;
   width: 100%;
   height: 2.75rem;
   margin: 0;
-  background: linear-gradient(var(--soft), var(--soft)) center / 100% 1px no-repeat;
+  background: none;
   cursor: pointer;
 }
 
@@ -637,11 +590,6 @@ input[type='range']:hover::-moz-range-thumb {
 .timeline div {
   position: relative;
   flex: 1;
-}
-
-.timeline input {
-  position: relative;
-  background: none;
 }
 
 .timeline div svg {
@@ -783,11 +731,6 @@ footer .stage {
   .work:first-child h3 {
     margin-top: 0;
   }
-
-  #decode {
-    grid-template-columns: 5fr 7fr;
-    align-items: center;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -810,8 +753,7 @@ footer .stage {
   .bar,
   .skip,
   .stage,
-  figure,
-  #decode {
+  figure {
     display: none;
   }
 
