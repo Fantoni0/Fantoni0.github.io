@@ -3,572 +3,401 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  <!-- SEO Meta Tags -->
   <title>Antonio M. Larriba | Cryptography Research Engineer</title>
-  <meta name="description" content="Antonio M. Larriba - Cryptography Research Engineer specializing in zero-knowledge proofs, e-voting systems, and privacy-preserving protocols. PhD in Cryptography from Universidad Politécnica de Valencia.">
-  <meta name="keywords" content="cryptography, zero-knowledge proofs, blockchain, e-voting, privacy, research, PhD">
+  <meta name="description" content="Antonio M. Larriba, cryptography research engineer at Nethermind. Zero-knowledge proofs, privacy protocols, electronic voting and post-quantum security, from the paper to the code.">
   <meta name="author" content="Antonio M. Larriba">
   <link rel="canonical" href="https://fantoni0.github.io/">
 
-  <!-- Open Graph -->
   <meta property="og:title" content="Antonio M. Larriba | Cryptography Research Engineer">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fantoni0.github.io/">
-  <meta property="og:description" content="Cryptography Research Engineer specializing in zero-knowledge proofs, e-voting systems, and privacy-preserving protocols.">
-  <meta property="og:image" content="https://fantoni0.github.io/imgs/me.jpeg">
+  <meta property="og:description" content="Zero-knowledge proofs, privacy protocols, electronic voting and post-quantum security, from the paper to the code.">
+  <meta property="og:image" content="https://fantoni0.github.io/imgs/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Antonio M. Larriba, cryptography research engineer, above a field of lattice points drawn in greys">
   <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Antonio M. Larriba | Cryptography Research Engineer">
-  <meta name="twitter:description" content="Cryptography Research Engineer specializing in zero-knowledge proofs, e-voting systems, and privacy-preserving protocols.">
-  <meta name="twitter:image" content="https://fantoni0.github.io/imgs/me.jpeg">
-
-  <!-- Favicons -->
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
-  <link rel="apple-touch-icon" sizes="192x192" href="favicon-192.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="favicon-192.png">
 
-  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-pixel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="main.css">
   <script src="theme.js"></script>
+  <script src="main.js" defer></script>
+  <script src="studio.js" defer></script>
+  <script src="scenes.js" defer></script>
+  <script src="figures.js" defer></script>
 
-  <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Antonio M. Larriba",
     "jobTitle": "Cryptography Research Engineer",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Nethermind"
-    },
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "Universidad Politécnica de Valencia"
-    },
+    "worksFor": { "@type": "Organization", "name": "Nethermind" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universitat Politècnica de València" },
     "url": "https://fantoni0.github.io/",
+    "image": "https://fantoni0.github.io/imgs/me.jpeg",
     "sameAs": [
       "https://www.linkedin.com/in/antoniomlarribaflor/",
       "https://github.com/Fantoni0",
       "https://scholar.google.es/citations?user=bKQXy50AAAAJ",
       "https://www.researchgate.net/profile/Antonio-Larriba"
     ],
-    "knowsAbout": ["Cryptography", "Zero-Knowledge Proofs", "E-Voting", "Blockchain", "Privacy"]
+    "knowsAbout": ["Applied Cryptography", "Zero-Knowledge Proofs", "Folding Schemes", "Privacy Protocols", "Electronic Voting", "Post-Quantum Cryptography"]
   }
   </script>
 </head>
 
-<body class="bg-light-base dark:bg-dark-base text-ink-secondary dark:text-chalk-secondary font-sans antialiased transition-colors duration-300">
-  <!-- Skip Link for Accessibility -->
-  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent-600 focus:text-white focus:rounded-lg focus:outline-none">
-    Skip to main content
-  </a>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
 
-  <!-- Header -->
-  <header class="sticky top-0 z-40 bg-light-base/80 dark:bg-dark-base/80 backdrop-blur-md border-b border-light-border dark:border-dark-border">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <!-- Logo/Name -->
-        <a href="#" class="text-lg font-semibold text-ink-primary dark:text-chalk-primary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
-          AML
-        </a>
-
-        <!-- Navigation -->
-        <nav class="hidden md:flex items-center gap-6" aria-label="Main navigation">
-          <a href="#about" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">About</a>
-          <a href="#experience" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Experience</a>
-          <a href="#publications" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Publications</a>
-          <a href="#patents" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Patents</a>
-          <a href="#talks" class="text-sm text-ink-secondary dark:text-chalk-tertiary hover:text-accent-600 dark:hover:text-accent-400 transition-colors">Talks</a>
-          <a href="doc/cv.pdf" download class="text-sm font-medium text-coral-500 dark:text-coral-400 hover:text-coral-600 dark:hover:text-coral-300 transition-colors">CV</a>
-        </nav>
-
-        <!-- Header Actions -->
-        <div class="flex items-center gap-1 sm:gap-2">
-          <!-- Theme Toggle -->
-          <button
-            id="theme-toggle"
-            type="button"
-            class="p-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 dark:focus:ring-offset-dark-base"
-            aria-label="Toggle dark mode"
-          >
-            <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
-            <svg class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-            </svg>
-          </button>
-
-          <!-- Mobile Menu Button -->
-          <button
-            id="mobile-menu-toggle"
-            type="button"
-            class="md:hidden p-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors focus:outline-none focus:ring-2 focus:ring-accent-500"
-            aria-label="Toggle mobile menu"
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-          >
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Mobile Navigation -->
-      <nav id="mobile-menu" class="md:hidden hidden pb-4" aria-label="Mobile navigation">
-        <div class="flex flex-col gap-2">
-          <a href="#about" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">About</a>
-          <a href="#experience" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Experience</a>
-          <a href="#publications" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Publications</a>
-          <a href="#patents" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Patents</a>
-          <a href="#talks" class="px-3 py-2 rounded-lg text-ink-secondary dark:text-chalk-tertiary hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">Talks</a>
-          <a href="doc/cv.pdf" download class="px-3 py-2 rounded-lg font-medium text-coral-500 dark:text-coral-400 hover:bg-coral-50 dark:hover:bg-coral-900/20 transition-colors">Download CV</a>
-        </div>
-      </nav>
-    </div>
+  <header class="bar">
+    <a class="mark" href="#top">AML</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#papers">Papers</a>
+      <a href="doc/cv.pdf">CV</a>
+    </nav>
+    <button id="invert" type="button" aria-label="Invert colors" title="Invert colors" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2zm3 1v12h3v-1h1v-1h1v-2h1V6h-1V4h-1V3h-1V2z"/></svg></button>
   </header>
 
-  <!-- Main Content -->
-  <main id="main" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-
-    <!-- Hero / About Section -->
-    <section id="about" class="mb-16">
-      <div class="grid md:grid-cols-3 gap-8 items-start">
-        <!-- Profile Card -->
-        <div class="md:col-span-1">
-          <div class="bg-light-surface dark:bg-dark-surface rounded-2xl p-6 shadow-sm border border-light-border dark:border-dark-border text-center">
-            <img
-              src="imgs/me-384.webp"
-              alt="Antonio M. Larriba - Profile photo"
-              class="w-32 h-32 rounded-full mx-auto mb-4 object-cover ring-4 ring-accent-100 dark:ring-dark-border"
-              width="128"
-              height="128"
-              loading="eager"
-              decoding="async"
-            >
-            <h1 class="text-xl font-bold text-ink-primary dark:text-chalk-primary mb-1">Antonio M. Larriba</h1>
-            <p class="text-sm text-ink-secondary dark:text-chalk-tertiary mb-4">Cryptography Research Engineer</p>
-
-            <!-- Social Links -->
-            <div class="flex justify-center gap-3">
-              <a href="https://www.linkedin.com/in/antoniomlarribaflor/" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg text-ink-tertiary hover:text-accent-600 dark:hover:text-accent-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors" aria-label="LinkedIn Profile">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                </svg>
-              </a>
-              <a href="https://www.researchgate.net/profile/Antonio-Larriba" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg text-ink-tertiary hover:text-accent-600 dark:hover:text-accent-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors" aria-label="ResearchGate Profile">
-                <span class="font-bold text-sm" aria-hidden="true">RG</span>
-              </a>
-              <a href="https://scholar.google.es/citations?user=bKQXy50AAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg text-ink-tertiary hover:text-accent-600 dark:hover:text-accent-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors" aria-label="Google Scholar Profile">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/>
-                </svg>
-              </a>
-              <a href="https://github.com/Fantoni0" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg text-ink-tertiary hover:text-accent-600 dark:hover:text-accent-400 hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors" aria-label="GitHub Profile">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                </svg>
-              </a>
-            </div>
-          </div>
+  <main id="main">
+    <div class="hero">
+      <div class="intro">
+        <h1>Antonio M. Larriba</h1>
+        <p class="role">PhD in cryptography. Research Engineer at Nethermind.</p>
+        <p class="lede">I sit between research and engineering. I love turning privacy protocols into code. <br>Now I also guide AI agents, opinionatedly, through the new post-quantum and AI era.</p>
+        <p class="quip"><span>Hashes and lattices may break my brain,</span> <span>but Shor will never hurt them.</span></p>
+        <p class="links">
+          <a href="https://github.com/Fantoni0" rel="me">GitHub</a>
+          <a href="https://scholar.google.es/citations?user=bKQXy50AAAAJ" rel="me">Scholar</a>
+          <a href="https://www.linkedin.com/in/antoniomlarribaflor/" rel="me">LinkedIn</a>
+          <a href="https://www.researchgate.net/profile/Antonio-Larriba" rel="me">ResearchGate</a>
+          <a href="#contact">Email</a>
+        </p>
+      </div>
+      <figure>
+        <div class="stage" data-scene="field">
+          <img src="imgs/field.svg" width="1920" height="300" loading="lazy" alt="A field of lattice points that fades into the distance, with two basis vectors that get shorter while the points stay in place">
+          <span class="tag" aria-hidden="true">b<sub>1</sub></span>
+          <span class="tag" aria-hidden="true">b<sub>2</sub></span>
         </div>
+      </figure>
+    </div>
 
-        <!-- Bio Card -->
-        <div class="md:col-span-2">
-          <div class="bg-light-surface dark:bg-dark-surface rounded-2xl p-6 sm:p-8 shadow-sm border border-light-border dark:border-dark-border">
-            <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-4">About Me</h2>
-            <div class="space-y-4 text-ink-secondary dark:text-chalk-secondary leading-relaxed">
-              <p>
-                I am a Computer Scientist specializing in cryptography and blockchain technology.
-                I received my PhD in cryptography from the
-                <a href="https://www.upv.es/index-en.html" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Universidad Politécnica de Valencia</a>,
-                where I researched electronic voting systems and anonymous identification protocols under the supervision of
-                <a href="https://personales.upv.es/dlopezr/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Damián López Rodríguez</a>
-                and <a href="https://jsempere.webs.upv.es/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">José M. Sempere</a>
-                in the <a href="https://alfa.webs.upv.es/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">ALFA</a> research group.
-              </p>
-              <p>
-                Currently, I work as a Cryptography Research Engineer at
-                <a href="https://www.nethermind.com/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Nethermind</a>,
-                focusing on zero-knowledge technology and privacy-preserving solutions.
-              </p>
-              <p>
-                My research interests include cryptography, e-voting, privacy, and blockchain.
-              </p>
+    <section id="work">
+      <h2>Selected work</h2>
+      <div class="works">
+        <article class="work">
+          <figure>
+            <div class="stage" data-scene="tree">
+              <img src="imgs/tree.svg" width="720" height="540" loading="lazy" alt="A binary tree over a grid of round notes. The path from one note up to the root is highlighted.">
             </div>
+          </figure>
+          <div class="body">
+            <h3>Stellar Private Payments</h3>
+            <p>A shielded pool for the Stellar network. Inside the pool, amounts and counterparties stay hidden. Each transaction still proves that its user is on the allow list and not on the block list.</p>
+            <p>As the tech lead, I worked across the stack: the Circom circuits, the Soroban contracts, the WASM client that proves in the browser, selective disclosure and viewing keys. It is a developer preview on the Stellar testnet and open source.</p>
+            <p class="links"><a href="https://www.nethermind.io/blog/stellar-private-payments-confidential-and-compliant-transfers-on-public-rails">Article</a> <a href="https://github.com/NethermindEth/stellar-private-payments">Code</a> <a href="https://nethermindeth.github.io/stellar-private-payments/">Demo</a> <a href="https://www.youtube.com/watch?v=aR8gxnue4V4&amp;t=1190s">Talk</a></p>
           </div>
-        </div>
+        </article>
+        <article class="work">
+          <figure>
+            <div class="stage" data-scene="matrices">
+              <img src="imgs/matrices.svg" width="720" height="540" loading="lazy" alt="A grid of columns floats above another one and lands on it, and the two become one.">
+            </div>
+          </figure>
+          <div class="body">
+            <h3>Verifiable AI</h3>
+            <p>I worked on two ways to prove that an output comes from a given model. The strong one proves the inference itself, starting with a folding scheme for its matrix products. The fast one proves that a text carries the model's watermark, without revealing the watermark. The proof of concept takes under half a second per text.</p>
+            <p>I co-designed the zero-knowledge watermarking scheme, and wrote the proof of concept and the article. I also implemented the first version of the folding scheme, in a fork of <a href="https://github.com/privacy-scaling-explorations/sonobe">Sonobe</a>, and compared Hyrax and Pedersen as commitments for the matrices.</p>
+            <p class="links"><a href="https://www.nethermind.io/blog/proving-ai-authorship-without-revealing-the-watermark">Watermarking article</a> <a href="https://github.com/NethermindEth/sonobe">Folding code</a></p>
+          </div>
+        </article>
+        <article class="work">
+          <figure>
+            <div class="stage" data-scene="sheet">
+              <img src="imgs/sheet.svg" width="720" height="540" loading="lazy" alt="A sheet of sixteen panels, each with a point in the middle, folds in half four times into a small block.">
+            </div>
+          </figure>
+          <div class="body">
+            <h3>LatticeFold</h3>
+            <p>A proof of concept in Rust of LatticeFold, the folding scheme by Dan Boneh and Binyi Chen. It rests on lattice assumptions where earlier schemes need discrete logarithms, so it is a candidate for recursive proofs that resist quantum computers.</p>
+            <p>I added the BabyBear ring, worked on the folding prover for small fields such as Goldilocks, and wrote folding tests and the benchmarks of every step.</p>
+            <p class="links"><a href="https://eprint.iacr.org/2024/257">Paper</a> <a href="https://github.com/NethermindEth/latticefold">Code</a></p>
+          </div>
+        </article>
+        <article class="work">
+          <figure>
+            <div class="stage" data-scene="token">
+              <img src="imgs/token.svg" width="720" height="540" loading="lazy" alt="Three bars lock together and hold a sphere between them. When one bar leaves, the sphere is gone.">
+            </div>
+          </figure>
+          <div class="body">
+            <h3>Anonymous access</h3>
+            <p>Three protocols that share the power to grant anonymous access among competing authorities. No subset of them can forge or alter an access token, and two of the protocols resist quantum computers.</p>
+            <p>I designed them with Damián López, and wrote the proof of concept.</p>
+            <p class="links"><a href="https://doi.org/10.1109/TIFS.2022.3226561">Paper</a> <a href="https://github.com/Fantoni0/ara2">Code</a></p>
+          </div>
+        </article>
+        <article class="work">
+          <figure>
+            <div class="stage" data-scene="vote">
+              <img src="imgs/vote.svg" width="720" height="540" loading="lazy" alt="Many curves pass through two points, and a single curve passes through all five. It meets the vertical axis at the vote.">
+              <span class="tag" aria-hidden="true">vote</span>
+            </div>
+          </figure>
+          <div class="body">
+            <h3>Electronic voting</h3>
+            <p>I started researching e-voting during my PhD, trying to answer one question: whom do we have to trust to count a vote? The <a href="https://doi.org/10.1016/j.cose.2020.101940">first scheme</a> needs two authorities that never share information. The <a href="https://doi.org/10.15388/20-INFOR440">second</a> makes the political parties partners in the election, on a public blockchain.</p>
+            <p><a href="https://doi.org/10.15388/22-INFOR503">SUVS</a> splits each vote among those parties instead of encrypting it. Unless they all collude, no computer can recover it. The most recent, <a href="https://doi.org/10.15388/25-INFOR616">DiReCT</a>, identifies who is at fault when a voter is blocked or a ballot is refused.</p>
+            <p>I also implemented the two-authority scheme in <a href="https://github.com/Fantoni0/svs">Solidity</a>.</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="mb-16">
-      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Skills</h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Cryptographic Research - Emerald accent -->
-        <div class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border">
-          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mb-3">Cryptographic Research</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 text-sm bg-accent-50 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 rounded-full">Zero-Knowledge</span>
-            <span class="px-3 py-1 text-sm bg-accent-50 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 rounded-full">Folding Schemes</span>
-            <span class="px-3 py-1 text-sm bg-accent-50 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 rounded-full">ZKML</span>
-            <span class="px-3 py-1 text-sm bg-accent-50 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 rounded-full">Homomorphic Crypto</span>
-          </div>
-        </div>
-
-        <!-- Research & Development - Coral accent -->
-        <div class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border">
-          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mb-3">Research & Development</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 text-sm bg-coral-50 dark:bg-coral-700/20 text-coral-600 dark:text-coral-300 rounded-full">Rust</span>
-            <span class="px-3 py-1 text-sm bg-coral-50 dark:bg-coral-700/20 text-coral-600 dark:text-coral-300 rounded-full">Protocol Research</span>
-            <span class="px-3 py-1 text-sm bg-coral-50 dark:bg-coral-700/20 text-coral-600 dark:text-coral-300 rounded-full">E-voting Systems</span>
-            <span class="px-3 py-1 text-sm bg-coral-50 dark:bg-coral-700/20 text-coral-600 dark:text-coral-300 rounded-full">Privacy Solutions</span>
-          </div>
-        </div>
-
-        <!-- Leadership - Golden accent -->
-        <div class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border">
-          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mb-3">Leadership</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 text-sm bg-golden-50 dark:bg-golden-600/20 text-golden-600 dark:text-golden-300 rounded-full">Team Leadership</span>
-            <span class="px-3 py-1 text-sm bg-golden-50 dark:bg-golden-600/20 text-golden-600 dark:text-golden-300 rounded-full">Technical Writing</span>
-            <span class="px-3 py-1 text-sm bg-golden-50 dark:bg-golden-600/20 text-golden-600 dark:text-golden-300 rounded-full">Project Scoping</span>
-          </div>
+    <section id="experience">
+      <div class="stage backdrop" data-scene="hypertree"></div>
+      <h2>Experience</h2>
+      <div class="entry">
+        <p class="when">Since 2023</p>
+        <div class="body">
+          <p>I am a <strong>Cryptography Research Engineer</strong> at <a href="https://www.nethermind.com/">Nethermind</a>. I design and implement zero-knowledge protocols, from the circuit to the contract that verifies it, and I <a href="https://www.nethermind.io/authors/antonio-larriba">write about how they work</a>.</p>
         </div>
       </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="mb-16">
-      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Experience</h2>
-      <div class="space-y-4">
-        <!-- Nethermind -->
-        <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
-          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
-            <div>
-              <h3 class="font-semibold text-ink-primary dark:text-chalk-primary">Cryptography Research Engineer</h3>
-              <p class="text-accent-600 dark:text-accent-400">Nethermind</p>
-            </div>
-            <span class="text-sm text-ink-tertiary dark:text-chalk-tertiary whitespace-nowrap">2023 - Present</span>
-          </div>
-          <ul class="list-disc list-inside space-y-1 text-ink-secondary dark:text-chalk-secondary text-sm">
-            <li>Research and development of zero-knowledge technology</li>
-            <li>Design and implementation of privacy-preserving protocols</li>
-            <li>Contributed to the development of folding schemes and ZKML solutions</li>
-          </ul>
-        </article>
-
-        <!-- Advanced Blockchain -->
-        <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
-          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
-            <div>
-              <h3 class="font-semibold text-ink-primary dark:text-chalk-primary">Head of Research</h3>
-              <p class="text-accent-600 dark:text-accent-400">Advanced Blockchain & Composable Finance</p>
-            </div>
-            <span class="text-sm text-ink-tertiary dark:text-chalk-tertiary whitespace-nowrap">2021 - 2023</span>
-          </div>
-          <ul class="list-disc list-inside space-y-1 text-ink-secondary dark:text-chalk-secondary text-sm">
-            <li>Lead research and development of different bridging solutions</li>
-            <li>Managed a small team of researchers and developers</li>
-            <li>Performed protocol research on different blockchains</li>
-          </ul>
-        </article>
-
-        <!-- UPV -->
-        <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-6 shadow-sm border border-light-border dark:border-dark-border">
-          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
-            <div>
-              <h3 class="font-semibold text-ink-primary dark:text-chalk-primary">PhD Researcher</h3>
-              <p class="text-accent-600 dark:text-accent-400">Universidad Politécnica de Valencia</p>
-            </div>
-            <span class="text-sm text-ink-tertiary dark:text-chalk-tertiary whitespace-nowrap">2017 - 2023</span>
-          </div>
-          <ul class="list-disc list-inside space-y-1 text-ink-secondary dark:text-chalk-secondary text-sm">
-            <li>Developed novel cryptographic protocols for e-voting and anonymous authentication</li>
-            <li>Published multiple research papers in top-tier cryptography journals</li>
-            <li>Supervised undergraduate and master's theses</li>
-          </ul>
-        </article>
+      <div class="entry">
+        <p class="when">2021 to 2023</p>
+        <div class="body">
+          <p>I was <strong>Head of Research</strong> at Advanced Blockchain and Composable Finance. I managed a small team of researchers and developers, and we designed bridges between blockchains.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <p class="when">2019 to 2021</p>
+        <div class="body">
+          <p>I was a <strong>blockchain developer</strong> at Geminis Tools, in Valencia, alongside the PhD.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <p class="when">2017 to 2023</p>
+        <div class="body">
+          <p>I was a <strong>predoctoral researcher</strong> at the <a href="https://www.upv.es/">Universitat Politècnica de València</a>. I started in the PRHLT group with neural machine translation, and moved to cryptography in 2019 with the <a href="https://alfa.webs.upv.es/">ALFA</a> group. There I worked on electronic voting and anonymous access, and supervised four bachelor's and master's theses.</p>
+        </div>
       </div>
     </section>
 
-    <!-- Publications Section -->
-    <section id="publications" class="mb-16">
-      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Publications</h2>
-      <div class="space-y-4">
-        <!-- Journal Articles -->
-        <details class="group bg-light-surface dark:bg-dark-surface rounded-xl shadow-sm border border-light-border dark:border-dark-border overflow-hidden">
-          <summary class="flex items-center justify-between p-5 cursor-pointer hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">
-            <span class="font-semibold text-ink-primary dark:text-chalk-primary">Journal Articles</span>
-            <svg class="w-5 h-5 text-ink-muted transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
-          </summary>
-          <div class="px-5 pb-5">
-            <ul class="space-y-3 text-sm text-ink-secondary dark:text-chalk-secondary">
-              <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-ink-muted">2026</span> - DiReCT Voting: Dispute Resolution with Cast Timeliness - Jose Luis Martin-Navarro, Antonio M. Larriba, Damián López - Informatica -
-                <a href="https://doi.org/10.15388/25-INFOR616" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
-              </li>
-              <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-ink-muted">2023</span> - A Solidity implementation of TAVS - Antonio M. Larriba, Damián López - Frontiers in Blockchain -
-                <a href="https://doi.org/10.3389/fbloc.2023.1105119" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
-                <a href="https://github.com/Fantoni0/svs" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Code</a>
-              </li>
-              <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-ink-muted">2022</span> - How to Grant Anonymous Access - Antonio M. Larriba, Damián López - IEEE Transactions on Information Forensics and Security -
-                <a href="https://www.researchgate.net/publication/366144662_How_to_Grant_Anonymous_Access" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Preprint</a>
-                <a href="https://github.com/Fantoni0/ara2" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Code</a>
-              </li>
-              <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-ink-muted">2022</span> - SUVS: Secure Unencrypted Voting Scheme - Antonio M. Larriba, Damián López - Informatica -
-                <a href="https://www.researchgate.net/publication/366072785_SUVS_Secure_Unencrypted_Voting_Scheme" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
-              </li>
-              <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-ink-muted">2021</span> - Distributed Trust, a Blockchain Election Scheme - Antonio M. Larriba, Aleix Cerdà i Cucó, José M. Sempere & Damián López - Informatica -
-                <a href="https://www.researchgate.net/publication/349132615_Distributed_Trust_a_Blockchain_Election_Scheme" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Preprint</a>
-                <a href="https://github.com/Fantoni0/RingCTPerformance" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Code</a>
-              </li>
-              <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-ink-muted">2020</span> - A two authorities electronic vote scheme - Antonio M. Larriba, José M. Sempere & Damián López - Computers & Security -
-                <a href="https://www.researchgate.net/publication/342431273_A_two_authorities_electronic_vote_scheme" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Preprint</a>
-              </li>
-            </ul>
-          </div>
-        </details>
-
-        <!-- Conference and Workshop Papers -->
-        <details class="group bg-light-surface dark:bg-dark-surface rounded-xl shadow-sm border border-light-border dark:border-dark-border overflow-hidden">
-          <summary class="flex items-center justify-between p-5 cursor-pointer hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">
-            <span class="font-semibold text-ink-primary dark:text-chalk-primary">Conference and Workshop Papers</span>
-            <svg class="w-5 h-5 text-ink-muted transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
-          </summary>
-          <div class="px-5 pb-5">
-            <ul class="space-y-3 text-sm text-ink-secondary dark:text-chalk-secondary">
-              <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-ink-muted">2024</span> - <span lang="es">Cómo votar electrónicamente sin una autoridad central: papeletas distribuidas y seguridad por suspicacia</span> - José Luis Martín Navarro, Antonio M. Larriba, Damián López - RECSI -
-                <a href="https://dialnet.unirioja.es/servlet/articulo?codigo=10094411" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
-              </li>
-              <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-ink-muted">2023</span> - Study and Automatic Translation of Toki Pona - Pablo Baggetto, Damián López, Antonio M. Larriba - IbPRIA -
-                <a href="https://link.springer.com/chapter/10.1007/978-3-031-36616-1_52" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
-              </li>
-              <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-ink-muted">2017</span> - Stance detection at IberEval 2017: A Biased Representation for a Biased Problem - Diego Aineto García & Antonio M. Larriba - IberEval -
-                <a href="https://ceur-ws.org/Vol-1881/StanceCat2017_paper_5.pdf" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Preprint</a>
-              </li>
-            </ul>
-          </div>
-        </details>
-
-        <!-- Theses -->
-        <details class="group bg-light-surface dark:bg-dark-surface rounded-xl shadow-sm border border-light-border dark:border-dark-border overflow-hidden">
-          <summary class="flex items-center justify-between p-5 cursor-pointer hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">
-            <span class="font-semibold text-ink-primary dark:text-chalk-primary">Theses</span>
-            <svg class="w-5 h-5 text-ink-muted transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
-          </summary>
-          <div class="px-5 pb-5">
-            <ul class="space-y-3 text-sm text-ink-secondary dark:text-chalk-secondary">
-              <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-ink-muted">2023</span> - <strong>Doctoral Thesis</strong> - Distributed Cryptographic Protocols - Directors: Damián López Rodríguez & José María Sempere Luna -
-                <a href="https://riunet.upv.es/bitstream/handle/10251/198106/Larriba%20-%20Distributed%20Cryptographic%20Protocols.pdf?sequence=4" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
-              </li>
-              <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-ink-muted">2017</span> - <strong>Master's Thesis</strong> - Character-based Neural Machine Translation - Directors: Francisco Casacuberta Nolla &
-                <a href="https://lvapeab.github.io/" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Álvaro Peris Abril</a> -
-                <a href="https://riunet.upv.es/handle/10251/89965" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
-              </li>
-              <li class="pl-4 border-l-2 border-accent-200 dark:border-accent-800">
-                <span class="text-ink-muted">2016</span> - <strong>Bachelor's Thesis</strong> - Design, implementation and evaluation of update mechanism for distributed system based on passive replication - Director:
-                <a href="https://dialnet.unirioja.es/servlet/autor?codigo=571740" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Francisco Daniel Muñoz Escoí</a> -
-                <a href="https://riunet.upv.es/handle/10251/68601" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
-                <a href="https://github.com/Fantoni0/Proyecto" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Code</a>
-              </li>
-            </ul>
-          </div>
-        </details>
-
-        <!-- Directed Research Works -->
-        <details class="group bg-light-surface dark:bg-dark-surface rounded-xl shadow-sm border border-light-border dark:border-dark-border overflow-hidden">
-          <summary class="flex items-center justify-between p-5 cursor-pointer hover:bg-light-muted dark:hover:bg-dark-elevated transition-colors">
-            <span class="font-semibold text-ink-primary dark:text-chalk-primary">Directed Research Works</span>
-            <svg class="w-5 h-5 text-ink-muted transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
-          </summary>
-          <div class="px-5 pb-5 space-y-4">
-            <!-- Bachelor's Theses -->
-            <div>
-              <h4 class="text-sm font-medium text-ink-tertiary dark:text-chalk-tertiary mb-2 uppercase tracking-wide">Bachelor's Theses (TFGs)</h4>
-              <ul class="space-y-2 text-sm text-ink-secondary dark:text-chalk-secondary">
-                <li class="pl-4 border-l-2 border-light-border dark:border-dark-border">
-                  <span class="text-ink-muted">2023</span> - Implementación distribuida de un protocolo de voto electrónico - Óscar Roselló Ibáñez -
-                  <a href="https://riunet.upv.es/bitstream/handle/10251/197197/Rosello%20-%20Implementacion%20distribuida%20de%20un%20protocolo%20de%20voto%20electronico.pdf?sequence=1&isAllowed=y" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
-                </li>
-                <li class="pl-4 border-l-2 border-light-border dark:border-dark-border">
-                  <span class="text-ink-muted">2022</span> - Study and automatic translation of a language with limited resources - José Pablo Baggetto Chamero -
-                  <a href="https://riunet.upv.es/bitstream/handle/10251/185062/Baggetto%20-%20Study%20and%20automatic%20translation%20of%20a%20language%20with%20limited%20resources.pdf?sequence=1&isAllowed=y" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
-                </li>
-                <li class="pl-4 border-l-2 border-light-border dark:border-dark-border">
-                  <span class="text-ink-muted">2020</span> - An e-voting scheme based on Blockchain - Aleix Cerdà i Cucó -
-                  <a href="https://riunet.upv.es/bitstream/handle/10251/150385/Cerd%c3%a0%20-%20Un%20sistema%20de%20voto%20electr%c3%b3nico%20basado%20en%20la%20tecnolog%c3%ada%20blockchain.pdf?sequence=1&isAllowed=y" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
-                </li>
-              </ul>
+    <section id="papers">
+      <div class="stage backdrop" data-scene="search"></div>
+      <h2>Publications and talks</h2>
+      <p>Seven papers on electronic voting and anonymous access, and two on language technology.</p>
+      <details open>
+        <summary><h3>Journal articles</h3></summary>
+        <ol class="entries">
+          <li>
+            <span class="when">2026</span>
+            <div class="body">
+              <h4>DiReCT Voting: Dispute Resolution with Cast Timeliness</h4>
+              <p>Jose Luis Martin-Navarro, <strong>Antonio M. Larriba</strong>, Damián López. <cite>Informatica</cite> 37(2), 349–382. <span class="links"><a href="https://doi.org/10.15388/25-INFOR616">Paper</a></span></p>
             </div>
-
-            <!-- Master's Theses -->
-            <div>
-              <h4 class="text-sm font-medium text-ink-tertiary dark:text-chalk-tertiary mb-2 uppercase tracking-wide">Master's Theses</h4>
-              <ul class="space-y-2 text-sm text-ink-secondary dark:text-chalk-secondary">
-                <li class="pl-4 border-l-2 border-light-border dark:border-dark-border">
-                  <span class="text-ink-muted">2023</span> - Interfaz web 3.0 para un protocolo de voto electrónico desplegado en blockchain - Héctor González Campos -
-                  <a href="https://riunet.upv.es/bitstream/handle/10251/198269/Gonzalez%20-%20Interfaz%20web%2030%20para%20un%20protocolo%20de%20voto%20electronico%20desplegado%20en%20blockchain.pdf?sequence=1&isAllowed=y" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">Print</a>
-                </li>
-              </ul>
+          </li>
+          <li>
+            <span class="when">2023</span>
+            <div class="body">
+              <h4>A Solidity implementation of TAVS</h4>
+              <p><strong>Antonio M. Larriba</strong>, Damián López. <cite>Frontiers in Blockchain</cite> 6, 1105119. <span class="links"><a href="https://doi.org/10.3389/fbloc.2023.1105119">Paper</a> <a href="https://github.com/Fantoni0/svs">Code</a></span></p>
             </div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- Patents Section -->
-    <section id="patents" class="mb-16">
-      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Patents</h2>
-      <div class="grid sm:grid-cols-2 gap-4">
-        <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border">
-          <span class="text-sm text-ink-muted">2021</span>
-          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mt-1 mb-2">Distributed Registration Method for Anonymous Access</h3>
-          <p class="text-sm text-ink-secondary dark:text-chalk-secondary mb-2">Antonio M. Larriba & Damián López</p>
-          <div class="flex items-center gap-2 text-xs">
-            <span class="px-2 py-1 bg-golden-50 dark:bg-golden-600/20 text-golden-600 dark:text-golden-300 rounded">Published</span>
-            <span class="text-ink-muted">Application: 202130890</span>
-          </div>
-        </article>
-
-        <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border">
-          <span class="text-sm text-ink-muted">2021</span>
-          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mt-1 mb-2">Electronic Voting Control Method</h3>
-          <p class="text-sm text-ink-secondary dark:text-chalk-secondary mb-2">Antonio M. Larriba & Damián López</p>
-          <div class="flex items-center gap-2 text-xs">
-            <span class="px-2 py-1 bg-golden-50 dark:bg-golden-600/20 text-golden-600 dark:text-golden-300 rounded">Published</span>
-            <span class="text-ink-muted">Application: 202131209</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Talks Section -->
-    <section id="talks" class="mb-16">
-      <h2 class="text-2xl font-bold text-ink-primary dark:text-chalk-primary mb-6">Talks & Seminars</h2>
-      <div class="grid sm:grid-cols-2 gap-4">
-        <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border group hover:border-accent-300 dark:hover:border-accent-600 transition-colors">
-          <span class="text-sm text-ink-muted">2021</span>
-          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mt-1 mb-1">Cryptography & Blockchain</h3>
-          <p class="text-sm text-ink-tertiary dark:text-chalk-tertiary mb-3">Master's Degree in Cybersecurity and Cyberintelligence</p>
-          <a href="doc/pres_criptography_blockchain.pdf" download class="inline-flex items-center gap-1 text-sm text-coral-500 dark:text-coral-400 hover:underline">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            Download Slides
-          </a>
-        </article>
-
-        <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border group hover:border-accent-300 dark:hover:border-accent-600 transition-colors">
-          <span class="text-sm text-ink-muted">2021</span>
-          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mt-1 mb-1">DEFI LAB: Blockchain, DeFi & Friends</h3>
-          <p class="text-sm text-ink-tertiary dark:text-chalk-tertiary mb-3">ABAG & Etsinf Seminar</p>
-          <a href="doc/pres_block_intro.pdf" download class="inline-flex items-center gap-1 text-sm text-coral-500 dark:text-coral-400 hover:underline">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            Download Slides
-          </a>
-        </article>
-
-        <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border group hover:border-accent-300 dark:hover:border-accent-600 transition-colors">
-          <span class="text-sm text-ink-muted">2021</span>
-          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mt-1 mb-1">Secure E-voting Protocols</h3>
-          <p class="text-sm text-ink-tertiary dark:text-chalk-tertiary mb-3">VRAIN Seminars</p>
-          <a href="doc/pres_evoting.pdf" download class="inline-flex items-center gap-1 text-sm text-coral-500 dark:text-coral-400 hover:underline">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            Download Slides
-          </a>
-        </article>
-
-        <article class="bg-light-surface dark:bg-dark-surface rounded-xl p-5 shadow-sm border border-light-border dark:border-dark-border group hover:border-accent-300 dark:hover:border-accent-600 transition-colors">
-          <span class="text-sm text-ink-muted">2018</span>
-          <h3 class="font-semibold text-ink-primary dark:text-chalk-primary mt-1 mb-1">Character-based Neural Machine Translation</h3>
-          <p class="text-sm text-ink-tertiary dark:text-chalk-tertiary mb-3">V Meeting of PhD Students UPV</p>
-          <a href="doc/pres_char_based_nmt.pdf" download class="inline-flex items-center gap-1 text-sm text-coral-500 dark:text-coral-400 hover:underline">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            Download Slides
-          </a>
-        </article>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="mb-16">
-      <div class="bg-gradient-to-br from-accent-500 to-accent-700 dark:from-accent-600 dark:to-accent-800 rounded-2xl p-8 text-center text-white">
-        <h2 class="text-2xl font-bold mb-2">Get in Touch</h2>
-        <p class="text-accent-100 mb-4">Feel free to reach out for collaborations or questions</p>
-        <a href="mailto:antoniomlf@protonmail.com" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-accent-700 font-medium rounded-lg hover:bg-accent-50 transition-colors">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-          antoniomlf@protonmail.com
-        </a>
-      </div>
+          </li>
+          <li>
+            <span class="when">2022</span>
+            <div class="body">
+              <h4>How to Grant Anonymous Access</h4>
+              <p><strong>Antonio M. Larriba</strong>, Damián López. <cite>IEEE Transactions on Information Forensics and Security</cite> 18, 613–625. <span class="links"><a href="https://doi.org/10.1109/TIFS.2022.3226561">Paper</a> <a href="https://www.researchgate.net/publication/366144662_How_to_Grant_Anonymous_Access">Preprint</a> <a href="https://github.com/Fantoni0/ara2">Code</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2022</span>
+            <div class="body">
+              <h4>SUVS: Secure Unencrypted Voting Scheme</h4>
+              <p><strong>Antonio M. Larriba</strong>, Damián López. <cite>Informatica</cite> 33(4), 749–769. <span class="links"><a href="https://doi.org/10.15388/22-INFOR503">Paper</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2021</span>
+            <div class="body">
+              <h4>Distributed Trust, a Blockchain Election Scheme</h4>
+              <p><strong>Antonio M. Larriba</strong>, Aleix Cerdà i Cucó, José M. Sempere, Damián López. <cite>Informatica</cite> 32(2), 321–355. <span class="links"><a href="https://doi.org/10.15388/20-INFOR440">Paper</a> <a href="https://github.com/Fantoni0/RingCTPerformance">Code</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2020</span>
+            <div class="body">
+              <h4>A two authorities electronic vote scheme</h4>
+              <p><strong>Antonio M. Larriba</strong>, José M. Sempere, Damián López. <cite>Computers &amp; Security</cite> 97, 101940. <span class="links"><a href="https://doi.org/10.1016/j.cose.2020.101940">Paper</a> <a href="https://www.researchgate.net/publication/342431273_A_two_authorities_electronic_vote_scheme">Preprint</a></span></p>
+            </div>
+          </li>
+        </ol>
+      </details>
+      <details>
+        <summary><h3>Conference and workshop papers</h3></summary>
+        <ol class="entries">
+          <li>
+            <span class="when">2024</span>
+            <div class="body">
+              <h4><span lang="es">Cómo votar electrónicamente sin una autoridad central: papeletas distribuidas y seguridad por suspicacia</span></h4>
+              <p>José Luis Martín Navarro, <strong>Antonio M. Larriba</strong>, Damián López. <cite>RECSI</cite>, 231–235. <span class="links"><a href="https://dialnet.unirioja.es/servlet/articulo?codigo=10094411">Paper</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2023</span>
+            <div class="body">
+              <h4>Study and Automatic Translation of Toki Pona</h4>
+              <p>Pablo Baggetto, Damián López, <strong>Antonio M. Larriba</strong>. <cite>IbPRIA</cite>, 654–664. <span class="links"><a href="https://link.springer.com/chapter/10.1007/978-3-031-36616-1_52">Paper</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2017</span>
+            <div class="body">
+              <h4>Stance detection at IberEval 2017: A Biased Representation for a Biased Problem</h4>
+              <p>Diego Aineto García, <strong>Antonio M. Larriba</strong>. <cite>IberEval</cite>. <span class="links"><a href="https://ceur-ws.org/Vol-1881/StanceCat2017_paper_5.pdf">Paper</a></span></p>
+            </div>
+          </li>
+        </ol>
+      </details>
+      <details>
+        <summary><h3>Talks and seminars</h3></summary>
+        <ol class="entries">
+          <li>
+            <span class="when">2026</span>
+            <div class="body">
+              <h4>Stellar Private Payments: Institutional-Grade Privacy on a Public Network</h4>
+              <p>Meridian 2026, Lisbon. Lightning talk. <span class="links"><a href="https://www.youtube.com/watch?v=aR8gxnue4V4&amp;t=1190s">Video (7 min)</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2021</span>
+            <div class="body">
+              <h4>Cryptography &amp; Blockchain</h4>
+              <p>Master's Degree in Cybersecurity and Cyberintelligence. Universitat Politècnica de València. <span class="links"><a href="doc/pres_criptography_blockchain.pdf">Slides (PDF, 3.9 MB)</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2021</span>
+            <div class="body">
+              <h4>DEFI LAB: Blockchain, DeFi &amp; Friends</h4>
+              <p>ABAG and Etsinf. Seminar. <span class="links"><a href="doc/pres_block_intro.pdf">Slides (PDF, 4.6 MB)</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2021</span>
+            <div class="body">
+              <h4>Secure E-voting Protocols</h4>
+              <p>VRAIN. Seminar. <span class="links"><a href="doc/pres_evoting.pdf">Slides (PDF, 0.5 MB)</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2018</span>
+            <div class="body">
+              <h4>Character-based Neural Machine Translation</h4>
+              <p>V Meeting of PhD Students UPV. Talk. <span class="links"><a href="doc/pres_char_based_nmt.pdf">Slides (PDF, 61 KB)</a></span></p>
+            </div>
+          </li>
+        </ol>
+      </details>
+      <details>
+        <summary><h3>Patent applications</h3></summary>
+        <ol class="entries">
+          <li>
+            <span class="when">2021</span>
+            <div class="body">
+              <h4>Distributed Registration Method for Anonymous Access</h4>
+              <p><strong>Antonio M. Larriba</strong>, Damián López. Application 202130890, published.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2021</span>
+            <div class="body">
+              <h4>Electronic Voting Control Method</h4>
+              <p><strong>Antonio M. Larriba</strong>, Damián López. Application 202131209, published.</p>
+            </div>
+          </li>
+        </ol>
+      </details>
+      <details>
+        <summary><h3>Theses</h3></summary>
+        <ol class="entries">
+          <li>
+            <span class="when">2023</span>
+            <div class="body">
+              <h4>Distributed Cryptographic Protocols</h4>
+              <p>Doctoral thesis, supervised by Damián López Rodríguez and José María Sempere Luna. Universitat Politècnica de València. <span class="links"><a href="https://riunet.upv.es/bitstream/handle/10251/198106/Larriba%20-%20Distributed%20Cryptographic%20Protocols.pdf?sequence=4">Text</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2017</span>
+            <div class="body">
+              <h4>Character-based Neural Machine Translation</h4>
+              <p>Master's thesis, supervised by Francisco Casacuberta Nolla and <a href="https://lvapeab.github.io/">Álvaro Peris Abril</a>. Universitat Politècnica de València. <span class="links"><a href="https://riunet.upv.es/handle/10251/89965">Text</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2016</span>
+            <div class="body">
+              <h4>Design, implementation and evaluation of update mechanism for distributed system based on passive replication</h4>
+              <p>Bachelor's thesis, supervised by <a href="https://dialnet.unirioja.es/servlet/autor?codigo=571740">Francisco Daniel Muñoz Escoí</a>. Universitat Politècnica de València. <span class="links"><a href="https://riunet.upv.es/handle/10251/68601">Text</a> <a href="https://github.com/Fantoni0/Proyecto">Code</a></span></p>
+            </div>
+          </li>
+        </ol>
+      </details>
+      <details>
+        <summary><h3>Supervised theses</h3></summary>
+        <ol class="entries">
+          <li>
+            <span class="when">2023</span>
+            <div class="body">
+              <h4><span lang="es">Interfaz web 3.0 para un protocolo de voto electrónico desplegado en blockchain</span></h4>
+              <p>Héctor González Campos. Master's thesis. <span class="links"><a href="https://riunet.upv.es/bitstream/handle/10251/198269/Gonzalez%20-%20Interfaz%20web%2030%20para%20un%20protocolo%20de%20voto%20electronico%20desplegado%20en%20blockchain.pdf?sequence=1&amp;isAllowed=y">Text</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2023</span>
+            <div class="body">
+              <h4><span lang="es">Implementación distribuida de un protocolo de voto electrónico</span></h4>
+              <p>Óscar Roselló Ibáñez. Bachelor's thesis. <span class="links"><a href="https://riunet.upv.es/bitstream/handle/10251/197197/Rosello%20-%20Implementacion%20distribuida%20de%20un%20protocolo%20de%20voto%20electronico.pdf?sequence=1&amp;isAllowed=y">Text</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2022</span>
+            <div class="body">
+              <h4>Study and automatic translation of a language with limited resources</h4>
+              <p>José Pablo Baggetto Chamero. Bachelor's thesis. <span class="links"><a href="https://riunet.upv.es/bitstream/handle/10251/185062/Baggetto%20-%20Study%20and%20automatic%20translation%20of%20a%20language%20with%20limited%20resources.pdf?sequence=1&amp;isAllowed=y">Text</a></span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2020</span>
+            <div class="body">
+              <h4>An e-voting scheme based on Blockchain</h4>
+              <p>Aleix Cerdà i Cucó. Bachelor's thesis. <span class="links"><a href="https://riunet.upv.es/bitstream/handle/10251/150385/Cerd%c3%a0%20-%20Un%20sistema%20de%20voto%20electr%c3%b3nico%20basado%20en%20la%20tecnolog%c3%ada%20blockchain.pdf?sequence=1&amp;isAllowed=y">Text</a></span></p>
+            </div>
+          </li>
+        </ol>
+      </details>
     </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-light-border dark:border-dark-border py-8">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p class="text-sm text-ink-tertiary dark:text-chalk-tertiary">
-          &copy; <span id="current-year">2025</span> Antonio M. Larriba Flor
-        </p>
-        <div class="flex items-center gap-4">
-          <a href="https://www.linkedin.com/in/antoniomlarribaflor/" target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-accent-600 dark:hover:text-accent-400 transition-colors" aria-label="LinkedIn">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-            </svg>
-          </a>
-          <a href="https://github.com/Fantoni0" target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-accent-600 dark:hover:text-accent-400 transition-colors" aria-label="GitHub">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-            </svg>
-          </a>
-          <a href="https://scholar.google.es/citations?user=bKQXy50AAAAJ" target="_blank" rel="noopener noreferrer" class="text-ink-muted hover:text-accent-600 dark:hover:text-accent-400 transition-colors" aria-label="Google Scholar">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
+  <footer id="contact">
+    <h2>Contact</h2>
+    <p>Write to me about privacy protocols, electronic voting or a move to post-quantum cryptography.</p>
+    <p class="mail"><a href="mailto:antoniomlf@protonmail.com">antoniomlf@<wbr>protonmail.com</a></p>
+    <p class="small">&copy; <span id="year">2026</span> Antonio M. Larriba Flor. No cookies, no trackers, no third-party requests.</p>
   </footer>
-
-  <script src="main.js" defer></script>
 </body>
 </html>

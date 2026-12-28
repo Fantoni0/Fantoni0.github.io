@@ -1,11 +1,31 @@
-// Runs before first paint so the stored theme does not flash.
+// Runs before first paint, so that neither the wrong theme nor the still pictures flash.
 (function () {
-  let stored = null;
+  const root = document.documentElement;
+  if (window.WebGL2RenderingContext) root.classList.add('figures');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const notify = () => document.dispatchEvent(new Event('themechange'));
+
   try {
-    stored = localStorage.getItem('theme');
+    const stored = localStorage.getItem('theme');
+    if (stored === 'dark' || stored === 'light') root.dataset.theme = stored;
   } catch {
-    // Storage can be blocked; fall back to the system preference.
+    // Storage can be blocked; the stylesheet follows the system preference.
   }
-  const dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  document.documentElement.classList.toggle('dark', dark);
+
+  window.theme = {
+    get dark() {
+      return root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+    },
+    toggle() {
+      root.dataset.theme = this.dark ? 'light' : 'dark';
+      try {
+        localStorage.setItem('theme', root.dataset.theme);
+      } catch {
+        // The choice still applies to this page view.
+      }
+      notify();
+    },
+  };
+
+  system.addEventListener('change', notify);
 })();

@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#4f46e5"/>
-  <text x="16" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">AL</text>
+  <style>
+    .top { fill: #cfcfcf }
+    .left { fill: #7d7d7d }
+    .right { fill: #0a0a0a }
+    @media (prefers-color-scheme: dark) {
+      .top { fill: #f5f5f5 }
+      .left { fill: #9a9a9a }
+      .right { fill: #4d4d4d }
+    }
+  </style>
+  <path class="top" d="M16 1 30 8 16 15 2 8Z"/>
+  <path class="left" d="M2 8 16 15V31L2 24Z"/>
+  <path class="right" d="M30 8 16 15V31L30 24Z"/>
 </svg>

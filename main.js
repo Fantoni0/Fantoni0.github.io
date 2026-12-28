@@ -1,84 +1,29 @@
 (function () {
   'use strict';
 
-  const root = document.documentElement;
-
-  function initTheme() {
-    const button = document.getElementById('theme-toggle');
-    const stored = () => {
-      try {
-        return localStorage.getItem('theme');
-      } catch {
-        return null;
-      }
-    };
-
-    button?.addEventListener('click', () => {
-      const dark = root.classList.toggle('dark');
-      try {
-        localStorage.setItem('theme', dark ? 'dark' : 'light');
-      } catch {
-        // The choice still applies to this page view.
-      }
-    });
-
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-      if (!stored()) root.classList.toggle('dark', e.matches);
-    });
+  const invert = document.getElementById('invert');
+  if (invert) {
+    invert.hidden = false;
+    invert.addEventListener('click', () => window.theme.toggle());
   }
 
-  function initMobileMenu() {
-    const toggle = document.getElementById('mobile-menu-toggle');
-    const menu = document.getElementById('mobile-menu');
-    if (!toggle || !menu) return;
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
 
-    const isOpen = () => !menu.classList.contains('hidden');
-    const setOpen = (open) => {
-      menu.classList.toggle('hidden', !open);
-      toggle.setAttribute('aria-expanded', String(open));
-    };
-
-    toggle.addEventListener('click', () => setOpen(!isOpen()));
-    document.addEventListener('click', (e) => {
-      const onLink = e.target.closest('#mobile-menu a');
-      const outside = !menu.contains(e.target) && !toggle.contains(e.target);
-      if (isOpen() && (onLink || outside)) setOpen(false);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isOpen()) {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-  }
-
-  function initScrollSpy() {
-    const active = ['text-accent-600', 'dark:text-accent-400', 'font-medium'];
-    const inactive = ['text-ink-secondary', 'dark:text-chalk-tertiary'];
-    const links = document.querySelectorAll('nav a[href^="#"]');
-
-    const highlight = (id) => links.forEach((link) => {
-      const current = link.getAttribute('href') === `#${id}`;
-      link.classList.remove(...(current ? inactive : active));
-      link.classList.add(...(current ? active : inactive));
-    });
-
-    // The observed band is a thin strip just below the sticky header.
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.find((entry) => entry.isIntersecting);
-      if (visible) highlight(visible.target.id);
-    }, { rootMargin: '-100px 0px -85% 0px' });
-
-    document.querySelectorAll('section[id]').forEach((section) => observer.observe(section));
-  }
-
-  function initYear() {
-    const year = document.getElementById('current-year');
-    if (year) year.textContent = String(new Date().getFullYear());
-  }
-
-  initTheme();
-  initMobileMenu();
-  initScrollSpy();
-  initYear();
+  // The current section is the last one that crosses a band just below the sticky header.
+  const links = [...document.querySelectorAll('nav a[href^="#"]')];
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const seen = new Set();
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) seen.add(`#${target.id}`);
+      else seen.delete(`#${target.id}`);
+    }
+    const current = links.filter((link) => seen.has(link.hash)).pop();
+    for (const link of links) {
+      if (link === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  }, { rootMargin: `${-5 * rem}px 0px -75% 0px` });
+  document.querySelectorAll('section[id]').forEach((section) => observer.observe(section));
 })();
