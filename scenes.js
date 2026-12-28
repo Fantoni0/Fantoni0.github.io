@@ -17,7 +17,6 @@
   const dot = (a, b) => a.reduce((sum, x, i) => sum + x * b[i], 0);
   const distance = (a, b) => Math.hypot(...add(a, b, -1));
   const closest = (list, cost) => list.reduce((best, x) => (cost(x) < cost(best) ? x : best));
-  const modulo = (a, n) => ((a % n) + n) % n;
   const range = (n, f = (i) => i) => Array.from({ length: n }, (_, i) => f(i));
   const noise = (n) => {
     const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
@@ -1354,61 +1353,134 @@
     }
   }
 
-  // Shor's algorithm on a discrete logarithm of order 23. The height is the probability of each outcome.
-  class Shor extends Scene {
-    fit = [33, 24];
-    camera = { ...ISOMETRIC, target: [0, 2.2, 0], reach: 18, ground: 0, seam: 0.035 };
-    ORDER = 23;
-    KEY = 5;
-    wave = new Membrane(this.ORDER, { pace: 11, hold: 14, drag: 2.4 });
-    columns = new Springs(range(this.ORDER, () => 0), 14, 0.7);
+  // A tree of Merkle trees, on three floors. Each leaf of the two upper floors signs the root of a tree of the floor below.
+  const FLOORS = [19, 11, 1];
+  const HYPERTREE = [];
+  let trees = 0;
+  const plant = (x, z, floor, parent) => {
+    const tree = trees++;
+    const put = (kind, up, at) => HYPERTREE.push({ kind, parent: up, at, tree }) - 1;
+    const root = put('root', parent, [x, FLOORS[floor] + 2.7, z]);
+    for (const i of [-1, 1]) {
+      const node = put('node', root, [x + 0.86 * i, FLOORS[floor] + 1.65, z]);
+      for (const j of [-1, 1]) {
+        const leaf = put('leaf', node, [x + 0.86 * i, FLOORS[floor], z + 0.86 * j]);
+        const step = 5.4 / 2 ** floor;
+        if (floor + 1 < FLOORS.length) plant(x + i * step, z + j * step, floor + 1, leaf);
+      }
+    }
+  };
+  plant(0, 0, 0);
+
+  // SPHINCS signs each message with a random leaf of the lowest floor. The light goes up from it to the last root, the public key.
+  class Hypertree extends Scene {
+    fit = [31, 30.5];
+    rest = 3.4;
+    camera = { ...ISOMETRIC, yaw: 0.36, target: [0, 6.3, 0], reach: 21, ground: 0, seam: 0.03 };
+    PACE = 0.26;
+    HALF = { leaf: [0.83, 0.13, 0.83], node: [0.27, 0.27, 0.27], root: [0.36, 0.36, 0.36] };
+    PATHS = HYPERTREE.flatMap(({ kind, at }, id) => (kind === 'leaf' && at[1] === FLOORS[2] ? [this.climb(id)] : []));
+    // The paths near the middle of the figure.
+    SEEN = this.PATHS.filter(([leaf]) => {
+      const [x, , z] = HYPERTREE[leaf].at;
+      return Math.abs(x) < 4 && x < z + 1;
+    });
+    warm = new Springs(HYPERTREE.map(() => 0), 20, 0.95);
+    pops = new Springs(HYPERTREE.map(() => 0), 20, 0.4);
+    floats = new Springs(range(trees, () => 0), 5.5, 0.36);
+    count = 0;
+
+    constructor() {
+      super();
+      this.sign(0);
+    }
 
     get parts() {
-      return [this.wave, this.columns];
+      return [this.warm, this.pops, this.floats];
     }
 
-    // The visitor makes the columns grow by moving the figure up the screen.
-    scroll(place, first) {
-      const { ORDER, columns } = this;
-      const terms = 1 + (ORDER - 1) * ease(clamp(1 - place / 0.55));
-      const goal = range(ORDER, (k) => {
-        let [re, im] = [0, 0];
-        for (let j = 0; j < terms; j++) {
-          const weight = Math.min(1, terms - j);
-          re += weight * Math.cos((2 * Math.PI * j * k) / ORDER);
-          im += weight * Math.sin((2 * Math.PI * j * k) / ORDER);
-        }
-        return (re * re + im * im) / (terms * ORDER);
+    climb(id) {
+      return id === undefined ? [] : [id, ...this.climb(HYPERTREE[id].parent)];
+    }
+
+    sign(t, paths = this.SEEN) {
+      this.path = paths[Math.floor(noise(this.count++) * paths.length)];
+      this.start = t;
+      this.until = t + this.rest;
+    }
+
+    // Signs another message each time that the figure moves by a quarter of the screen.
+    scroll(place) {
+      const step = Math.round(4 * place);
+      if (step !== (this.step ?? step) && this.clock >= this.until) this.sign(this.clock);
+      this.step = step;
+    }
+
+    draw(frame, t) {
+      const { path, start, warm, pops, floats, PACE, HALF, hover } = this;
+      const way = (t - start) / PACE;
+      const goal = HYPERTREE.map((_, id) => (path.indexOf(id) >= 0 && way >= path.indexOf(id) ? 1 : hover?.id === id ? 0.35 : 0));
+      if (this.clock === undefined) warm.set(goal);
+      this.clock = t;
+      goal.forEach((x, id) => {
+        if (x < 1 || warm.goal[id] === 1) return;
+        pops.velocity[id] += 5;
+        if (HYPERTREE[id].kind === 'root') floats.velocity[HYPERTREE[id].tree] += 1.6;
       });
-      if (first) columns.set(goal);
-      else columns.goal = goal;
-    }
+      warm.goal = goal;
 
-    draw(frame) {
-      const { ORDER, KEY, columns, wave } = this;
-      for (let c = 0; c < ORDER; c++) {
-        for (let d = 0; d < ORDER; d++) {
-          const place = [c - 11, d - 11];
-          const share = columns.now[modulo(KEY * c - d, ORDER)];
-          const height = Math.max(0.25 + 6.4 * share + wave.lift(place), 0.05);
-          frame.box([place[0], height / 2, place[1]], [0.5, height / 2, 0.5], clamp(0.02 + 0.62 * share));
-        }
+      this.places = HYPERTREE.map(({ at: [x, y, z], tree }) => [x, y + floats.now[tree], z]);
+      const ends = this.places.map((at, id) => {
+        const { kind } = HYPERTREE[id];
+        const tone = mix(kind === 'leaf' ? 0.05 : 0.14, 1, clamp(warm.now[id]));
+        if (kind !== 'leaf') return [at, HALF[kind][0] * (1 + pops.now[id]), tone];
+        frame.box(at, HALF.leaf, tone);
+        return [at, 0, tone];
+      });
+      HYPERTREE.forEach(({ kind, parent }, id) => {
+        if (kind !== 'leaf') frame.ball(...ends[id]);
+        if (parent === undefined) return;
+        // The bars stand on the upper side of the leaves, or hang from the lower one.
+        const [from, to] = kind === 'root' ? [parent, id] : [id, parent];
+        const [at, radius, tone] = ends[from];
+        const side = radius ? 0 : HALF.leaf[1] * (kind === 'root' ? -1 : 1);
+        frame.link([add(at, [0, side, 0]), radius, tone], ends[to], 0.055, mix(0.12, 1, clamp(Math.min(warm.now[id], warm.now[parent]))));
+      });
+      const last = Math.floor(way);
+      if (last >= 0 && last + 1 < path.length) {
+        const [from, to] = [path[last], path[last + 1]].map((id) => this.places[id]);
+        frame.ball(blend(from, to, smooth(way - last)), 0.17, 1);
       }
     }
 
+    find(pointer) {
+      const gaps = this.places.map((at, id) => pointer.hits(at, this.HALF[HYPERTREE[id].kind]));
+      const id = gaps.indexOf(Math.min(...gaps));
+      return gaps[id] < Infinity ? { id, only: 'press' } : undefined;
+    }
+
+    // The trees float, and the pointer rocks those that it passes over.
     brush(pointer) {
-      const [x, , z] = pointer.floor(0.25);
-      if (this.last) this.wave.push([x, z], 1.6 * Math.min(distance([x, z], this.last), 2), 1.1);
-      this.last = [x, z];
+      const { places, last, floats } = this;
+      if (last) {
+        const speed = Math.min(Math.hypot(pointer.x - last[0], pointer.y - last[1]) * pointer.camera.unit, 2);
+        places.forEach((at, id) => {
+          if (HYPERTREE[id].kind !== 'node') return;
+          floats.velocity[HYPERTREE[id].tree] -= 0.6 * speed * Math.exp(-((pointer.to(at) * pointer.camera.unit) ** 2) / 5);
+        });
+      }
+      this.last = [pointer.x, pointer.y];
     }
 
     leave() {
       this.last = undefined;
     }
 
-    press(pointer) {
-      const [x, , z] = pointer.floor(0.25);
-      this.wave.push([x, z], 12, 1.3);
+    // Signs with a leaf below the part that the visitor presses.
+    press(pointer, handle, t) {
+      if (!handle) return;
+      this.floats.velocity[HYPERTREE[handle.id].tree] -= 3;
+      this.sign(t, this.PATHS.filter((path) => path.includes(handle.id)));
     }
   }
 
@@ -1570,7 +1642,7 @@
     sheet: () => new Sheet(),
     token: () => new Token(),
     vote: () => new Vote(),
-    quantum: () => new Shor(),
+    hypertree: () => new Hypertree(),
     search: () => new Search(),
   };
   Object.assign(studio, { Springs, math: { clamp, mix, add, dot, distance, bend, pull } });

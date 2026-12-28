@@ -326,7 +326,7 @@
         vec2 run = vec2(vTouch, 1.) * exp(-6. * max(vAway, 0.));
         float tone = mix(mix(vLook.z, vLook.x, run.x), vLook.y, run.y);
         vec3 normal = normalize(vNormal);
-        float amount = soft(normal) * mix(1., open(vPosition, vNear), run.x);
+        float amount = texel > 0. ? direct(vPosition, normal) : soft(normal) * mix(1., open(vPosition, vNear), run.x);
         float shine = gloss(normal, transpose(mat3(view))[2]) * pow(vArc, 8.);
         emit(shade(tone, normal, amount) + shine * .35 * tone * (1. - dark), visible(vDepth), 1.);
       }`],
@@ -838,7 +838,7 @@
   // caster has a center, a radius and half of its height, which is zero for the spheres.
   function shaded(frame, level) {
     const discs = split(frame.discs, 10);
-    if (!discs.length) return { casters: [], discs, links: [], ground: [] };
+    if (!discs.length) return { casters: [], discs, links: split(frame.links, 15).flatMap((link) => [...link, ...pad([], 16)]), ground: [] };
     // The small spheres are part of the bars, which cast no shadow.
     const casters = [
       ...discs.map(([x, y, z, radius, , , , half]) => [x, y, z, radius, half]),
@@ -877,7 +877,7 @@
       arrows: Array.from({ length: 16 }, (_, i) => frame.arrows[i] ?? 0),
     };
     const shadows = shaded(frame, values.level);
-    values.casters = shadows.casters.flatMap((caster) => caster.slice(0, 4));
+    if (shadows.casters.length) values.casters = shadows.casters.flatMap((caster) => caster.slice(0, 4));
     values.heights = Array.from({ length: CASTERS }, (_, i) => shadows.casters[i]?.[4] ?? 0);
 
     gl.activeTexture(gl.TEXTURE0);
