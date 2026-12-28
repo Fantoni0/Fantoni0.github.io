@@ -419,6 +419,8 @@
       const { drag } = figure;
       if (drag?.id !== event.pointerId) return;
       figure.drag = undefined;
+      // What was dropped rests until the pointer moves.
+      figure.over &&= drag.held ? undefined : drag.at;
       if (drag.held) scene.drop(figure.time);
       else if (!drag.moved && event.type === 'pointerup') scene.press(point(event), drag.handle, figure.time);
       if (event.timeStamp - drag.time > 80) turn.speed = tilt.speed = 0;

@@ -585,24 +585,51 @@
     fit = [9.6, 7.9];
     hull = [...corners([-2.9, 0, -2.9], [2.9, 0.6, 2.9]), [0, 5.6, 0]];
     rest = 13.2;
-    camera = { ...ISOMETRIC, target: [0, 2.2, 0], reach: 6.5, ground: 0 };
+    camera = { ...ISOMETRIC, target: [0, 2.2, 0], ground: 0 };
     ORDER = [5, 10, 0, 15, 6, 9, 3, 12, 1, 14, 7, 8, 2, 13, 4, 11];
+    // Height of the top of the pads, and radius and half of the height of a note.
+    PAD = 0.12;
+    NOTE = [0.42, 0.13];
     lights = [];
     next = 0;
-    warm = new Springs(NODES.map(() => 0), 14, 0.95);
+    warm = new Springs(NODES.map(() => 0), 24, 0.95);
     pops = new Springs(NODES.map(() => 0), 20, 0.4);
     tiles = new Springs(range(16, () => 0.02), 16, 0.95);
+    pads = new Membrane(4, { pace: 5, hold: 190, drag: 7 });
+    // How much the bar of each slot follows the last note that the visitor took.
+    ties = new Springs(range(16, () => 0), 26, 0.9);
 
     get parts() {
-      return [this.warm, this.pops, this.tiles, ...this.notes.flatMap(({ body, weight, size }) => [body, weight, size])];
+      const { warm, pops, tiles, pads, ties, notes } = this;
+      return [warm, pops, tiles, pads, ties, ...notes.flatMap(({ body, weight, size, tilt, glow }) => [body, weight, size, tilt, glow])];
     }
 
     notes = this.ORDER.slice(0, 4).map((slot) => this.note(slot, 0));
 
     note(slot, height) {
       const [x, , z] = NODES[slot].at;
-      const weight = new Weight(height, { bounce: 0.3 });
-      return { slot, weight, body: new Springs([x, z], 16, 0.7), size: new Springs([1], 14, 0.7) };
+      const note = {
+        slot,
+        body: new Springs([x, z], 16, 0.7),
+        size: new Springs([1], 14, 0.7),
+        tilt: new Springs([0, 0], 26, 0.16),
+        glow: new Springs([0], 24, 0.95),
+      };
+      note.weight = new Weight(height, { bounce: 0.3, hit: (speed) => this.land(note, speed) });
+      return note;
+    }
+
+    // The pad gives way under the note, and the note rocks.
+    land({ slot, tilt }, speed) {
+      const { x, z } = NODES[slot];
+      this.pads.push([x - 1.5, z - 1.5], -0.12 * speed, 0.5);
+      const way = 2 * Math.PI * noise(slot);
+      tilt.velocity = add(tilt.velocity, [Math.cos(way), Math.sin(way)], 0.35 * speed);
+    }
+
+    // How much the bar of a pad has come up to meet the note that falls on it.
+    joined({ weight }) {
+      return 1 - smooth(clamp((weight.height - 0.2) / 0.4));
     }
 
     free(slot) {
@@ -620,7 +647,7 @@
       note.weight.fall();
       note.size.now = [0];
       this.notes.push(note);
-      this.light(slot, t + 0.35, 0.22);
+      this.light(slot, t + 0.35, 0.28);
     }
 
     progress() {
@@ -634,9 +661,9 @@
       }
       if (this.notes.length >= 12) {
         this.gone = true;
-        for (const { size } of this.notes.slice(4)) Object.assign(size, { goal: [0], damping: 0.95 });
+        this.notes.slice(4).forEach((note, i) => (note.leaves = t + 0.05 * i));
         this.light(undefined, t, 0);
-        this.next = t + 1.2;
+        this.next = t + 1.4;
       } else {
         this.add(this.ORDER.find((slot) => this.free(slot)), t);
         this.next = t + (this.notes.length < 12 ? 2.8 : 3.8);
@@ -645,7 +672,7 @@
 
     draw(frame, t) {
       while (!this.held && t >= this.next) this.step(this.next);
-      const { held, hover, warm, pops } = this;
+      const { held, hover, taken, warm, pops, tiles, pads, ties, PAD, NOTE: [RADIUS, HALF] } = this;
 
       // How far the light has gone from each node to its parent.
       const reach = NODES.map(() => 0);
@@ -655,7 +682,7 @@
         path.forEach((id, level) => {
           const way = (t - start) / pace - level;
           if (way < 0) return;
-          reach[id] = Math.max(reach[id], Math.min(way, 1));
+          reach[id] = Math.max(reach[id], smooth(Math.min(way, 1)));
           if (t < end + level * 0.05) goal[id] = 1;
         });
       }
@@ -664,56 +691,89 @@
       });
       warm.goal = goal;
 
-      this.tiles.goal = range(16, (slot) => (held?.slot === slot ? 0.45 : hover?.slot === slot ? 0.12 : 0.02));
-      this.tiles.now.forEach((tone, slot) => {
-        const [x, , z] = NODES[slot].at;
-        frame.box([x, 0.02, z], [0.6, 0.02, 0.6], clamp(tone));
+      tiles.goal = range(16, (slot) => (held?.slot === slot ? 0.45 : hover?.slot === slot ? 0.12 : 0.02));
+      ties.goal = range(16, (slot) => Number(slot === (held ?? taken)?.slot));
+      // Where the bars end: at the center of a node, on a pad, or on a note.
+      const ends = NODES.map(({ level, x, z, at }, id) => {
+        const pop = pops.now[id];
+        if (level) return [add(at, [0, 0.3 * pop, 0]), (0.21 + 0.04 * level) * (1 + pop), mix(0.12, 1, clamp(warm.now[id]))];
+        const top = PAD + Math.max(pads.lift([x - 1.5, z - 1.5]), -0.05);
+        return [[at[0], top, at[2]], 0, clamp(tiles.now[id]), [0, 0, 1]];
       });
-      NODES.forEach(({ level, at, parent }, id) => {
-        const heat = clamp(warm.now[id]);
-        if (level) {
-          const half = (0.19 + level * 0.035) * (1 + pops.now[id]);
-          frame.box(at, [half, half, half], mix(0.12, 1, heat));
-        }
-        if (parent < 0) return;
-        frame.rod(at, NODES[parent].at, 0.028, 0.14);
-        if (reach[id] > 0.01 && heat > 0.02) frame.rod(at, blend(at, NODES[parent].at, reach[id]), 0.03 + 0.022 * heat, mix(0.14, 1, heat));
-      });
+      const tops = ends.slice(0, 16).map(([at]) => at[1]);
+      for (const [at, , tone] of ends.slice(0, 16)) frame.disc(add(at, [0, -0.03, 0]), [0.58, 0.03, 0.03], tone);
+
       for (const note of this.notes) {
-        const { slot, body, weight } = note;
+        const { slot, body, weight, tilt, glow } = note;
         if (!held && hover?.note === note) weight.hung = 0.14;
         else if (!held && weight.hung) weight.fall();
+        if (t >= note.leaves) Object.assign(note.size, { goal: [0], damping: 0.95 });
         const [size] = note.size.now;
         if (size < 0.01) continue;
         const [x, z] = body.now;
-        const lean = body.velocity.map((v) => clamp(v * 0.05, -0.45, 0.45));
-        const tone = held?.note === note ? 1 : mix(0.2, 1, clamp(warm.now[slot]));
-        frame.crate([x, NODES[slot].at[1] - 0.28 * (1 - size) + weight.height, z], [0.29 * size, 0.28 * size, 0.29 * size], lean, tone);
+        const lean = body.velocity.map((v, i) => clamp(v * 0.05, -0.45, 0.45) + tilt.now[i]);
+        glow.goal = [held?.note === note ? 1 : goal[slot]];
+        const tone = mix(0.2, 1, clamp(glow.now[0]));
+        // A note that leans stands on its edge.
+        const center = [x, tops[slot] + weight.height + RADIUS * Math.hypot(...lean) + HALF * size, z];
+        const top = add(center, [lean[0], 1, lean[1]], (HALF * size) / Math.hypot(1, ...lean));
+        frame.disc(center, [RADIUS, HALF, 0.07].map((c) => c * size), tone, lean);
+        // The bar of a pad goes up to the note.
+        const tie = (id, joined) => {
+          const [at, , shade] = ends[id];
+          const end = blend(at, top, joined);
+          const touch = 1 - smooth(clamp(Math.min(distance(end, at), distance(end, top)) / 0.15));
+          ends[id] = [end, 0, mix(shade, tone, joined * size), [...lean.map((c) => c * joined), touch]];
+        };
+        if (note === taken) ties.now.forEach((joined, id) => tie(id, joined));
+        else tie(slot, this.joined(note));
       }
+
+      NODES.forEach(({ level, parent }, id) => {
+        const [from, to] = [ends[id], ends[parent]];
+        if (level) frame.ball(...from);
+        if (!to) return;
+        const bar = (end, radius, tone) => {
+          frame.link(from, end, radius, tone);
+          // A bar in the air has a round tip.
+          if (from[3]?.[2] < 1) frame.ball(from[0], radius, tone);
+        };
+        bar(to, 0.028, 0.14);
+        const heat = clamp(warm.now[id]);
+        if (reach[id] < 0.01 || heat < 0.02) return;
+        // The light goes up as a drop, until the parent takes it.
+        const tone = mix(0.14, 1, heat);
+        const drop = [blend(from[0], to[0], reach[id]), 0.09, tone];
+        const arrived = distance(drop[0], to[0]) < to[1];
+        if (!arrived) frame.ball(...drop);
+        bar(arrived ? to : drop, 0.03 + 0.022 * heat, tone);
+      });
     }
 
     // A note, or a free leaf that can get one.
     find(pointer) {
       if (this.gone) return undefined;
-      const { notes } = this;
-      const note = notes[pointer.nearest(notes.map(({ body, weight }) => [body.now[0], 0.32 + weight.height, body.now[1]]), 0.4)];
+      const { notes, PAD, NOTE: [radius, half] } = this;
+      const note = notes[pointer.nearest(notes.map(({ body, weight }) => [body.now[0], PAD + half + weight.height, body.now[1]]), radius)];
       if (note) return { id: note.slot, slot: note.slot, note, lock: true };
-      const [x, , z] = pointer.floor(0.04).map((c) => Math.floor(c / 1.5 + 2));
+      const [x, , z] = pointer.floor(PAD).map((c) => Math.floor(c / 1.5 + 2));
       const slot = z * 4 + x;
       return x >= 0 && x < 4 && z >= 0 && z < 4 && this.free(slot) ? { id: slot, slot, only: 'press' } : undefined;
     }
 
     hold(pointer, { note }, t) {
       this.held = { note, slot: note.slot };
+      if (note !== this.taken) this.ties.set(range(16, (slot) => (slot === note.slot ? this.joined(note) : 0)));
+      this.taken = note;
       this.light(note.slot, t, 0.05);
     }
 
     move(pointer, t) {
       const { held } = this;
       const { note } = held;
-      const [x, , z] = pointer.floor(1).map((c) => clamp(c, -2.9, 2.9));
+      const [x, , z] = pointer.floor(0.8).map((c) => clamp(c, -2.9, 2.9));
       note.body.goal = [x, z];
-      note.weight.hung = 0.75;
+      note.weight.hung = 0.55;
       const ahead = add(note.body.now, note.body.velocity, 0.06);
       const slot = closest(this.ORDER.filter((s) => s === note.slot || this.free(s)), (s) => distance([NODES[s].at[0], NODES[s].at[2]], ahead));
       if (slot === held.slot) return;

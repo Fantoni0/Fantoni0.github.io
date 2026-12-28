@@ -1,4 +1,4 @@
-// Small WebGL2 renderer for grey scenes made of boxes, spheres, arrows and flat strokes, with soft shadows.
+// Small WebGL2 renderer for grey scenes made of boxes, discs, spheres, bars, arrows and flat strokes, with soft shadows.
 // All the figures share one context, which draws off screen at full resolution and copies the result to each canvas.
 (function () {
   'use strict';
@@ -7,6 +7,12 @@
   const LIGHT = unit([-0.42, 0.8, 0.44]);
   // Radius of the shaft of an arrow, and radius and length of its head.
   const [SHAFT, HEAD, POINT] = [0.03, 0.095, 0.32];
+  // Radius of the curve where a bar meets something.
+  const FLARE = 0.12;
+  // How many discs and spheres can cast a shadow without a shadow map.
+  const CASTERS = 64;
+  // Side of the squares of the ground that take those shadows.
+  const SQUARE = 1.5;
 
   const source = document.createElement('canvas');
   const gl = source.getContext('webgl2', { antialias: false, depth: false });
@@ -50,7 +56,36 @@
       return most;
     }`;
 
-  const SHADE = `${COMMON}${ARROWS}
+  // Shadows of discs and spheres, without a shadow map. The light is a wide lamp, so they blur and fade out with the distance.
+  // Each caster holds its center and its radius. Those that are discs also have a height, which counts from the center.
+  const LAMP = `
+    uniform vec4 casters[${CASTERS}], heights[${CASTERS / 4}];
+    float hidden(vec3 position, vec4 caster, float height) {
+      vec3 to = caster.xyz - position;
+      float t = dot(to, light);
+      if (height > 0.) {
+        // The ray to the light comes closest to the axis of a disc somewhere between its two faces.
+        float top = (to.y + height) / light.y;
+        if (top < .001) return 0.;
+        t = clamp(dot(to.xz, light.xz) / dot(light.xz, light.xz), max((to.y - height) / light.y, 0.), top);
+        to.y = t * light.y;
+      } else if (t <= 0.) return 0.;
+      float gap = length(to - t * light), blur = .2 * t + pixel.x;
+      if (gap > caster.w + blur) return 0.;
+      return min(caster.w * caster.w / (blur * blur), 1.) * (1. - smoothstep(abs(caster.w - blur), caster.w + blur, gap));
+    }
+    // Each shape brings the list of the casters whose shadow can reach it. The first caster is number one, and the list ends in zeros.
+    float open(vec3 position, mat4 near) {
+      float left = 1.;
+      for (int k = 0; k < 16; k++) {
+        int i = int(near[k / 4][k % 4]) - 1;
+        if (i < 0) break;
+        left *= 1. - hidden(position, casters[i], heights[i / 4][i % 4]);
+      }
+      return left;
+    }`;
+
+  const SHADE = `${COMMON}${ARROWS}${LAMP}
     out vec4 color;
 
     // Tent filter over 7x7 texels of the shadow map, where each read compares 2x2 of them.
@@ -86,6 +121,11 @@
     float shade(float tone, vec3 normal, float amount) {
       float albedo = mix(mix(1.05, .11, tone), mix(.5, 1.08, tone), dark);
       return albedo * (.42 + .08 * normal.y + .56 * amount);
+    }
+
+    // Reflection of the light on a surface seen from a direction.
+    float gloss(vec3 normal, vec3 toward) {
+      return pow(max(dot(reflect(-toward, normal), light), 0.), 24.);
     }
 
     // The first channel is an amount of ink and the second one of its opposite, white or black. The page shows through the rest.
@@ -179,11 +219,116 @@
         gl_FragDepth = clip.z / clip.w * .5 + .5;
         if (depthOnly > .5) return;
         mat3 toWorld = transpose(mat3(view));
-        float brightness = shade(vTone, toWorld * normal, direct(toWorld * (hit - view[3].xyz), toWorld * normal));
-        float gloss = pow(max(dot(reflect(-toward, normal), mat3(view) * light), 0.), 24.);
+        normal = toWorld * normal;
+        float brightness = shade(vTone, normal, direct(toWorld * (hit - view[3].xyz), normal));
         // The marked spheres stand out also where the others fade away.
         float strength = max(visible(-hit.z), smoothstep(.6, 1., vTone));
-        emit(brightness + gloss * .35 * vTone * (1. - dark), strength, coverage);
+        emit(brightness + gloss(normal, toWorld * toward) * .35 * vTone * (1. - dark), strength, coverage);
+      }`],
+
+    // An upright disc with a round edge. Each vertex holds the cosine and the sine of its angle around the axis, its face, its
+    // distance to the axis, zero or one, and the cosine and the sine of the angle of its normal.
+    disc: [`${COMMON}
+      layout(location = 0) in vec4 turn;
+      layout(location = 1) in vec2 rise;
+      layout(location = 2) in vec4 center;
+      layout(location = 3) in vec4 axis;
+      layout(location = 4) in vec2 look;
+      layout(location = 6) in mat4 near;
+      out vec3 vPosition, vNormal;
+      out float vDepth;
+      flat out float vTone;
+      flat out mat4 vNear;
+      void main() {
+        vec3 right = normalize(cross(axis.xyz, vec3(0., 0., 1.)));
+        vec3 side = right * turn.x + cross(right, axis.xyz) * turn.y;
+        float edge = look.x;
+        vNormal = axis.xyz * rise.y + side * rise.x;
+        vPosition = center.xyz + axis.xyz * turn.z * (axis.w - edge) + side * turn.w * (center.w - edge) + vNormal * edge;
+        vTone = look.y;
+        vNear = near;
+        vec4 p = view * vec4(vPosition, 1.);
+        vDepth = -p.z;
+        gl_Position = projection * p;
+      }`, `${SHADE}
+      in vec3 vPosition, vNormal;
+      in float vDepth;
+      flat in float vTone;
+      flat in mat4 vNear;
+      void main() {
+        vec3 normal = normalize(vNormal);
+        float brightness = shade(vTone, normal, soft(normal) * open(vPosition, vNear));
+        emit(brightness + gloss(normal, transpose(mat3(view))[2]) * .35 * vTone * (1. - dark), visible(vDepth), 1.);
+      }`],
+
+    // A bar between two spheres. It flares out along an arc that touches the bar and the sphere, so that they look like one piece.
+    // An end without a radius stands on a plane, given by its slopes, and flares out as much as it touches it. Each vertex holds the
+    // cosine and the sine of its angle around the axis, its end of the bar and its place on the arc.
+    link: [`${COMMON}
+      layout(location = 0) in vec4 turn;
+      layout(location = 2) in vec4 start;
+      layout(location = 3) in vec4 end;
+      layout(location = 4) in vec4 look;
+      layout(location = 5) in vec3 foot;
+      layout(location = 6) in mat4 near;
+      out vec3 vPosition, vNormal;
+      out vec2 vAway;
+      out float vDepth, vArc;
+      flat out float vTouch;
+      flat out vec4 vLook;
+      flat out mat4 vNear;
+      void main() {
+        vec3 along = end.xyz - start.xyz;
+        float size = length(along);
+        vec3 axis = along / size;
+        vec3 right = normalize(cross(axis, abs(axis.y) > .9 ? vec3(1., 0., 0.) : vec3(0., 1., 0.)));
+        vec3 side = right * turn.x + cross(right, axis) * turn.y;
+        vec4 from = turn.z < 0. ? start : end;
+        vec3 way = turn.z < 0. ? axis : -axis;
+        bool stands = from.w == 0.;
+        vec3 plane = normalize(vec3(foot.x, 1., foot.y));
+        // A bar that runs almost along the plane would have a very long foot.
+        float slope = dot(axis, plane);
+        slope = (slope < 0. ? -1. : 1.) * max(abs(slope), .35);
+        float flare = min(${FLARE}, max(size - start.w - end.w, 0.) / 2.);
+        if (stands) flare = foot.z * min(flare, max(.36 * abs(slope) - look.w, 0.));
+        float across = look.w + flare, reach = from.w + flare;
+        float away = stands ? flare : sqrt(max(reach * reach - across * across, 0.));
+        float angle = turn.w * (stands ? ${Math.PI / 2} : asin(min(away / reach, 1.)));
+        vec2 arc = vec2(sin(angle), cos(angle));
+        vec2 place = vec2(away, across) - flare * arc;
+        vNormal = (stands ? plane * sign(slope) : way) * arc.x + side * arc.y;
+        // The section of the bar by the plane.
+        if (stands) {
+          side -= way * dot(side, plane) / slope;
+          way /= abs(slope);
+        }
+        vPosition = from.xyz + way * place.x + side * place.y;
+        vec3 gone = vPosition - start.xyz;
+        float far = start.w == 0. ? dot(gone, plane) / slope : dot(gone, axis);
+        vAway = vec2(far - start.w, size - far - end.w);
+        vArc = turn.w;
+        vTouch = foot.z;
+        vLook = look;
+        vNear = near;
+        vec4 p = view * vec4(vPosition, 1.);
+        vDepth = -p.z;
+        gl_Position = projection * p;
+      }`, `${SHADE}
+      in vec3 vPosition, vNormal;
+      in vec2 vAway;
+      in float vDepth, vArc;
+      flat in float vTouch;
+      flat in vec4 vLook;
+      flat in mat4 vNear;
+      void main() {
+        // Next to its ends the bar looks like what it touches, so that no line shows between them.
+        vec2 run = vec2(vTouch, 1.) * exp(-6. * max(vAway, 0.));
+        float tone = mix(mix(vLook.z, vLook.x, run.x), vLook.y, run.y);
+        vec3 normal = normalize(vNormal);
+        float amount = soft(normal) * mix(1., open(vPosition, vNear), run.x);
+        float shine = gloss(normal, transpose(mat3(view))[2]) * pow(vArc, 8.);
+        emit(shade(tone, normal, amount) + shine * .35 * tone * (1. - dark), visible(vDepth), 1.);
       }`],
 
     // Each vertex of an arrow has a place on its outline, which turns around the axis.
@@ -255,6 +400,34 @@
         float shadow = 1. - lit(vPosition, vec3(0., 1., 0.));
         float inside = 1. - smoothstep(.6, 1., max(abs(vEdge.x), abs(vEdge.y)));
         color = vec4(1. - dark, dark, 0., shadow * mix(.2, .4, dark) * inside * visible(vDepth));
+      }`],
+
+    // Shadows of discs and spheres on a square of the ground, without a shadow map.
+    square: [`${COMMON}
+      layout(location = 0) in vec2 corner;
+      layout(location = 2) in vec2 place;
+      layout(location = 6) in mat4 near;
+      out vec3 vPosition;
+      out vec2 vEdge;
+      out float vDepth;
+      flat out mat4 vNear;
+      void main() {
+        vec2 at = (place + corner * .5 + .5) * ${SQUARE.toFixed(1)};
+        vPosition = vec3(at.x, level, at.y);
+        vNear = near;
+        vec4 p = view * vec4(vPosition, 1.);
+        vDepth = -p.z;
+        gl_Position = projection * p;
+        vEdge = gl_Position.xy * (1. - perspective);
+      }`, `${COMMON}${LAMP}
+      in vec3 vPosition;
+      in vec2 vEdge;
+      in float vDepth;
+      flat in mat4 vNear;
+      out vec4 color;
+      void main() {
+        float inside = 1. - smoothstep(.6, 1., max(abs(vEdge.x), abs(vEdge.y)));
+        color = vec4(1. - dark, dark, 0., (1. - open(vPosition, vNear)) * mix(.2, .4, dark) * inside * visible(vDepth));
       }`],
 
     // Shadows of a lattice of spheres on the ground, without a shadow map. They get softer with the distance.
@@ -340,6 +513,8 @@
 
   class Frame {
     boxes = [];
+    discs = [];
+    links = [];
     balls = [];
     flats = [];
     arrows = [];
@@ -353,19 +528,15 @@
       this.boxes.push(...center, tone, ...ax, ...ay, ...az);
     }
 
-    // Upright box that leans to a side. The lean holds the slopes of its axis.
-    crate(center, half, [x, z], tone) {
-      const up = unit([x, 1, z]);
-      const right = unit(cross(up, [0, 0, 1]));
-      const axes = [right, up, cross(right, up)];
-      this.slab(center, ...axes.map((axis, i) => axis.map((c) => c * half[i])), tone);
+    // Disc with a round edge, for scenes without a shadow map. The lean holds the slopes of its axis.
+    disc(center, [radius, half, edge], tone, [x, z] = [0, 0]) {
+      this.discs.push(...center, radius, ...unit([x, 1, z]), half, edge, tone);
     }
 
-    rod(a, b, width, tone) {
-      const along = b.map((x, i) => (x - a[i]) / 2);
-      const u = unit(along);
-      const v = unit(cross(u, Math.abs(u[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0])).map((x) => x * width);
-      this.slab(a.map((x, i) => x + along[i]), along, v, cross(u, v), tone);
+    // Bar between two spheres, given by their centers, radii and tones. A start without a radius stands on a plane. Its foot holds
+    // the slopes of the plane, and how much the bar touches it.
+    link([a, ra, ta, foot = [0, 0, 1]], [b, rb, tb], radius, tone) {
+      this.links.push(...a, ra, ...b, rb, ta, tb, tone, radius, ...foot);
     }
 
     ball(center, radius, tone) {
@@ -406,7 +577,7 @@
     }
 
     equals(other) {
-      return ['boxes', 'balls', 'flats', 'arrows'].every((name) =>
+      return ['boxes', 'discs', 'links', 'balls', 'flats', 'arrows'].every((name) =>
         this[name].length === other[name].length && this[name].every((x, i) => x === other[name][i]));
     }
   }
@@ -426,7 +597,7 @@
     const uniforms = {};
     for (let i = 0; i < (gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS) ?? 0); i++) {
       const { name, type } = gl.getActiveUniform(program, i);
-      uniforms[name] = { at: gl.getUniformLocation(program, name), type };
+      uniforms[name.replace('[0]', '')] = { at: gl.getUniformLocation(program, name), type };
     }
     return { program, uniforms };
   }
@@ -466,9 +637,22 @@
     return vertices;
   }
 
-  // The outline of an arrow in three parts: the shaft, the back of the head and the head. Each vertex holds the cosine and
-  // the sine of its angle, its normal along and across the axis, and its radius, its end of the arrow and the distance to it.
-  function lathe(sides = 48) {
+  // Strip of triangles of a surface that turns around an axis. Each vertex holds the cosine and the sine of its angle, and the
+  // numbers of its ring.
+  function lathe(rings, sides = 48) {
+    const vertices = [];
+    for (let ring = 0; ring + 1 < rings.length; ring++) {
+      for (let i = 0; i <= sides; i++) {
+        const angle = (i * 2 * Math.PI) / sides;
+        for (const numbers of [rings[ring], rings[ring + 1]]) vertices.push(Math.cos(angle), Math.sin(angle), ...numbers);
+      }
+    }
+    return vertices;
+  }
+
+  // The outline of an arrow in three parts: the shaft, the back of the head and the head. Each ring holds its normal along and
+  // across the axis, and its radius, its end of the arrow and the distance to it.
+  function arrow() {
     const slope = Math.hypot(HEAD, POINT);
     const neck = [HEAD, 1, -POINT];
     const parts = [
@@ -476,16 +660,20 @@
       [[SHAFT, 1, -POINT], neck, [-1, 0]],
       [neck, [0, 1, 0], [HEAD / slope, POINT / slope]],
     ];
-    const vertices = [];
-    for (const [a, b, normal] of parts) {
-      for (let i = 0; i < sides; i++) {
-        for (const [k, point] of [[0, a], [1, a], [1, b], [0, a], [1, b], [0, b]]) {
-          const angle = ((i + k) * 2 * Math.PI) / sides;
-          vertices.push(Math.cos(angle), Math.sin(angle), ...normal, ...point);
-        }
-      }
-    }
-    return vertices;
+    return parts.flatMap(([a, b, normal]) => lathe([a, b].map((point) => [...normal, ...point])));
+  }
+
+  function disc(steps = 4) {
+    const edge = [-1, 1].flatMap((face) => Array.from({ length: steps + 1 }, (_, i) => {
+      const angle = ((i / steps + (face - 1) / 2) * Math.PI) / 2;
+      return [face, 1, Math.cos(angle), Math.sin(angle)];
+    }));
+    return lathe([[-1, 0, 0, -1], ...edge, [1, 0, 0, 1]]);
+  }
+
+  function link(steps = 5) {
+    const arc = Array.from({ length: steps + 1 }, (_, i) => i / steps);
+    return lathe([...arc.map((x) => [-1, 1 - x]), ...arc.map((x) => [1, x])], 20);
   }
 
   function texture(format, width, height) {
@@ -509,12 +697,16 @@
       return { array, target, corners, ...attributes(instances, 1, stride) };
     };
     const square = [[-1, -1, 1, -1, -1, 1, 1, 1], [[0, 2]]];
+    const list = [[6, 4], [7, 4], [8, 4], [9, 4]];
     quad = mesh(...square, []).array;
     meshes = {
       box: mesh(cube(), [[0, 3], [1, 3]], [[2, 4], [3, 3], [4, 3], [5, 3]]),
-      arrow: mesh(lathe(), [[0, 4], [1, 3]], [[2, 4], [3, 4]]),
+      disc: mesh(disc(), [[0, 4], [1, 2]], [[2, 4], [3, 4], [4, 2], ...list]),
+      link: mesh(link(), [[0, 4]], [[2, 4], [3, 4], [4, 4], [5, 3], ...list]),
+      arrow: mesh(arrow(), [[0, 4], [1, 3]], [[2, 4], [3, 4]]),
       ball: mesh(...square, [[2, 4], [3, 1]]),
       flat: mesh(...square, [[1, 4], [2, 4], [3, 4], [4, 4]], 8),
+      square: mesh(...square, [[2, 2], ...list]),
     };
 
     shadow = { texture: texture(gl.DEPTH_COMPONENT24, SHADOW_SIZE, SHADOW_SIZE), target: gl.createFramebuffer() };
@@ -582,7 +774,7 @@
     gl.bindVertexArray(array);
     gl.bindBuffer(gl.ARRAY_BUFFER, target);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.DYNAMIC_DRAW);
-    gl.drawArraysInstanced(corners > 4 ? gl.TRIANGLES : gl.TRIANGLE_STRIP, 0, corners, data.length / stride - overlap);
+    gl.drawArraysInstanced(name === 'box' ? gl.TRIANGLES : gl.TRIANGLE_STRIP, 0, corners, data.length / stride - overlap);
   }
 
   function drawQuad(name, values) {
@@ -598,6 +790,73 @@
       return [view[2] * x + view[6] * y + view[10] * z, i * 5];
     });
     return order.sort((a, b) => a[0] - b[0]).flatMap(([, i]) => balls.slice(i, i + 5));
+  }
+
+  // The casters whose shadow can reach an upright disc.
+  function near([x, y, z, radius], half, casters, own) {
+    const [lx, ly, lz] = LIGHT;
+    const list = [];
+    for (let i = 0; i < casters.length; i++) {
+      if (i === own) continue;
+      const [cx, cy, cz, r, height] = casters[i];
+      const [dx, dy, dz] = [cx - x, cy - y, cz - z];
+      // Distance along the light to the point that is closest to the caster, and the longest one.
+      let t = dx * lx + dy * ly + dz * lz;
+      let most = t + radius + half;
+      if (height) {
+        most = (dy + height + half) / ly;
+        t = Math.min(Math.max((t - dy * ly) / (1 - ly * ly), 0), most);
+      }
+      const gap = Math.hypot(dx - t * lx, height ? 0 : dy - t * ly, dz - t * lz);
+      if (most > 0.001 && gap < radius + (height ? 0 : half) + r + 0.2 * most) list.push(i + 1);
+    }
+    return pad(list, 16);
+  }
+
+  const pad = (list, size) => Array.from({ length: size }, (_, i) => list[i] ?? 0);
+  const split = (list, size) => Array.from({ length: list.length / size }, (_, i) => list.slice(i * size, (i + 1) * size));
+
+  // The squares of the ground where a shadow falls, with the casters of each one.
+  function squares(casters, level) {
+    const lists = {};
+    casters.forEach(([x, y, z, radius, height], i) => {
+      // The shadow of a disc goes from the one of its lower face to the one of its upper face.
+      const ways = [-height, height].map((h) => (y + h - level) / LIGHT[1]);
+      const size = (radius + 0.2 * ways[1]) * (height ? 1 : 1.2) + 0.02;
+      const [a, b] = [[x, LIGHT[0]], [z, LIGHT[2]]].map(([c, slope]) => {
+        const ends = ways.map((way) => c - slope * way);
+        return [Math.min(...ends) - size, Math.max(...ends) + size].map((end) => Math.floor(end / SQUARE));
+      });
+      for (let u = a[0]; u <= a[1]; u++) {
+        for (let v = b[0]; v <= b[1]; v++) (lists[[u, v]] ??= [u, v]).push(i + 1);
+      }
+    });
+    return Object.values(lists).flatMap((list) => pad(list, 18));
+  }
+
+  // What needs shadows when there is no shadow map: the discs, the bars and the ground. Each shape gets its list of casters, and each
+  // caster has a center, a radius and half of its height, which is zero for the spheres.
+  function shaded(frame, level) {
+    const discs = split(frame.discs, 10);
+    if (!discs.length) return { casters: [], discs, links: [], ground: [] };
+    // The small spheres are part of the bars, which cast no shadow.
+    const casters = [
+      ...discs.map(([x, y, z, radius, , , , half]) => [x, y, z, radius, half]),
+      ...split(frame.balls, 5).filter((ball) => ball[3] > 0.1).map(([x, y, z, radius]) => [x, y, z, radius, 0]),
+    ];
+    // Only the foot of a bar takes shadows, the same ones as the disc below it.
+    const foot = ([x, y, z, radius]) => {
+      if (radius) return pad([], 16);
+      const below = discs.findIndex(([dx, dy, dz, , ax, ay, az, half]) =>
+        Math.hypot(dx + ax * half - x, dy + ay * half - y, dz + az * half - z) < 0.01);
+      return near([x, y, z, 0.5], 0, casters, below);
+    };
+    return {
+      casters,
+      discs: discs.flatMap((disc, i) => [...disc, ...near(disc, disc[7], casters, i)]),
+      links: split(frame.links, 15).flatMap((link) => [...link, ...foot(link)]),
+      ground: squares(casters, level),
+    };
   }
 
   // `unit` is the size of a pixel in the scene, measured at the target of the camera.
@@ -617,6 +876,9 @@
       pixel: camera.perspective ? [0, camera.unit / distance] : [camera.unit, 0], texel: (2 * reach) / SHADOW_SIZE,
       arrows: Array.from({ length: 16 }, (_, i) => frame.arrows[i] ?? 0),
     };
+    const shadows = shaded(frame, values.level);
+    values.casters = shadows.casters.flatMap((caster) => caster.slice(0, 4));
+    values.heights = Array.from({ length: CASTERS }, (_, i) => shadows.casters[i]?.[4] ?? 0);
 
     gl.activeTexture(gl.TEXTURE0);
     gl.disable(gl.BLEND);
@@ -650,10 +912,15 @@
       drawQuad('floor', { ...values, loose: [0, 0, 0, 0], ...lattice, count: size });
       gl.bindTexture(gl.TEXTURE_2D, shadow.texture);
     }
-    if (!lattice && ground !== undefined) drawQuad('ground', values);
+    if (reach && ground !== undefined) drawQuad('ground', values);
+    draw('square', shadows.ground, values);
     draw('flat', frame.flats, values);
     gl.enable(gl.DEPTH_TEST);
     draw('box', frame.boxes, values);
+    gl.enable(gl.CULL_FACE);
+    draw('disc', shadows.discs, values);
+    draw('link', shadows.links, values);
+    gl.disable(gl.CULL_FACE);
     draw('arrow', frame.arrows, values);
     draw('ball', sorted(frame.balls, view), values);
     gl.disable(gl.DEPTH_TEST);
