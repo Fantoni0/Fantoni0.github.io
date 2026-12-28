@@ -73,8 +73,8 @@
     <div class="hero">
       <div class="intro">
         <h1>Antonio M. Larriba</h1>
-        <p class="role">Cryptography Research Engineer at Nethermind. PhD in cryptography.</p>
-        <p class="lede">I sit between research and engineering, and turn privacy protocols into code. <br>Now I also guide AI agents, opinionatedly, through the new <a href="https://www.nethermind.io/blog/pqai-two-clocks-on-digital-asset-cryptography">PQAI</a> era.</p>
+        <p class="role">PhD in cryptography. Research Engineer at Nethermind.</p>
+        <p class="lede">I sit between research and engineering. I love turning privacy protocols into code. <br>Now I also guide AI agents, opinionatedly, through the new post-quantum and AI era.</p>
         <p class="quip"><span>Hashes and lattices may break my brain,</span> <span>but Shor will never hurt them.</span></p>
         <p class="links">
           <a href="https://github.com/Fantoni0" rel="me">GitHub</a>
@@ -104,8 +104,8 @@
           </figure>
           <div class="body">
             <h3>Stellar Private Payments</h3>
-            <p>A shielded pool for the Stellar network, commissioned by the Stellar Development Foundation. Inside the pool, amounts and counterparties stay hidden. Each transaction still proves that its user is on the allow list and not on the block list.</p>
-            <p>I am the tech lead, and work across the stack: the Circom circuits, the Soroban contracts, the client that proves in the browser, selective disclosure and viewing keys. It is a developer preview on the Stellar testnet, open source and not audited.</p>
+            <p>A shielded pool for the Stellar network. Inside the pool, amounts and counterparties stay hidden. Each transaction still proves that its user is on the allow list and not on the block list.</p>
+            <p>As the tech lead, I worked across the stack: the Circom circuits, the Soroban contracts, the WASM client that proves in the browser, selective disclosure and viewing keys. It is a developer preview on the Stellar testnet and open source.</p>
             <p class="links"><a href="https://www.nethermind.io/blog/stellar-private-payments-confidential-and-compliant-transfers-on-public-rails">Article</a> <a href="https://github.com/NethermindEth/stellar-private-payments">Code</a> <a href="https://nethermindeth.github.io/stellar-private-payments/">Demo</a> <a href="https://www.youtube.com/watch?v=aR8gxnue4V4&amp;t=1190s">Talk</a></p>
           </div>
         </article>
@@ -117,9 +117,9 @@
           </figure>
           <div class="body">
             <h3>Verifiable AI</h3>
-            <p>Two ways to prove that an output comes from a given model. The strong one proves the inference itself, starting with a folding scheme for its matrix products. The fast one proves that a text carries the model's watermark, without revealing the watermark. The proof of concept takes under half a second per text.</p>
-            <p>I designed the zero-knowledge watermarking scheme, and wrote the proof of concept and the article. I also implemented the first version of the folding scheme, in a fork of <a href="https://github.com/privacy-scaling-explorations/sonobe">Sonobe</a>, and compared Hyrax and Pedersen as commitments for the matrices.</p>
-            <p class="links"><a href="https://www.nethermind.io/blog/proving-ai-authorship-without-revealing-the-watermark">Article</a> <a href="https://github.com/NethermindEth/sonobe">Folding code</a></p>
+            <p>I worked on two ways to prove that an output comes from a given model. The strong one proves the inference itself, starting with a folding scheme for its matrix products. The fast one proves that a text carries the model's watermark, without revealing the watermark. The proof of concept takes under half a second per text.</p>
+            <p>I co-designed the zero-knowledge watermarking scheme, and wrote the proof of concept and the article. I also implemented the first version of the folding scheme, in a fork of <a href="https://github.com/privacy-scaling-explorations/sonobe">Sonobe</a>, and compared Hyrax and Pedersen as commitments for the matrices.</p>
+            <p class="links"><a href="https://www.nethermind.io/blog/proving-ai-authorship-without-revealing-the-watermark">Watermarking article</a> <a href="https://github.com/NethermindEth/sonobe">Folding code</a></p>
           </div>
         </article>
         <article class="work">
@@ -129,9 +129,9 @@
             </div>
           </figure>
           <div class="body">
-            <h3>LatticeFold in Rust</h3>
-            <p>A proof of concept of LatticeFold, the folding scheme by Dan Boneh and Binyi Chen. It rests on lattice assumptions where earlier schemes need discrete logarithms, so it is a candidate for recursive proofs that resist quantum computers.</p>
-            <p>I added the BabyBear ring, fixed the folding prover for small fields such as Goldilocks, and wrote folding tests and the benchmarks of every step.</p>
+            <h3>LatticeFold</h3>
+            <p>A proof of concept in Rust of LatticeFold, the folding scheme by Dan Boneh and Binyi Chen. It rests on lattice assumptions where earlier schemes need discrete logarithms, so it is a candidate for recursive proofs that resist quantum computers.</p>
+            <p>I added the BabyBear ring, worked on the folding prover for small fields such as Goldilocks, and wrote folding tests and the benchmarks of every step.</p>
             <p class="links"><a href="https://eprint.iacr.org/2024/257">Paper</a> <a href="https://github.com/NethermindEth/latticefold">Code</a></p>
           </div>
         </article>
@@ -157,9 +157,9 @@
           </figure>
           <div class="body">
             <h3>Electronic voting</h3>
-            <p>Six years on one question: whom do we have to trust to count a vote? The <a href="https://doi.org/10.1016/j.cose.2020.101940">first scheme</a> needs two authorities that never share information. The <a href="https://doi.org/10.15388/20-INFOR440">second</a> makes the political parties partners in the election, on a public blockchain.</p>
+            <p>I started researching e-voting during my PhD, trying to answer one question: whom do we have to trust to count a vote? The <a href="https://doi.org/10.1016/j.cose.2020.101940">first scheme</a> needs two authorities that never share information. The <a href="https://doi.org/10.15388/20-INFOR440">second</a> makes the political parties partners in the election, on a public blockchain.</p>
             <p><a href="https://doi.org/10.15388/22-INFOR503">SUVS</a> splits each vote among those parties instead of encrypting it. Unless they all collude, no computer can recover it. The most recent, <a href="https://doi.org/10.15388/25-INFOR616">DiReCT</a>, identifies who is at fault when a voter is blocked or a ballot is refused.</p>
-            <p>I am first author of three of these four papers, and implemented the two-authority scheme in <a href="https://github.com/Fantoni0/svs">Solidity</a>.</p>
+            <p>I also implemented the two-authority scheme in <a href="https://github.com/Fantoni0/svs">Solidity</a>.</p>
           </div>
         </article>
       </div>
@@ -171,7 +171,7 @@
       <div class="entry">
         <p class="when">Since 2023</p>
         <div class="body">
-          <p>I am a <strong>Cryptography Research Engineer</strong> at <a href="https://www.nethermind.com/">Nethermind</a>. I design and implement zero-knowledge protocols, from the circuit to the contract that verifies it, and I <a href="https://www.nethermind.io/authors/antonio-larriba">write about how they work</a>. I work in Rust with arkworks, Circom and Soroban, and with proof systems such as Groth16, folding schemes, sumcheck and GKR.</p>
+          <p>I am a <strong>Cryptography Research Engineer</strong> at <a href="https://www.nethermind.com/">Nethermind</a>. I design and implement zero-knowledge protocols, from the circuit to the contract that verifies it, and I <a href="https://www.nethermind.io/authors/antonio-larriba">write about how they work</a>.</p>
         </div>
       </div>
       <div class="entry">
