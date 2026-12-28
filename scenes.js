@@ -1371,14 +1371,16 @@
     }
   };
   plant(0, 0, 0);
+  const PLATE = HYPERTREE.push({ kind: 'plate', at: [5.2, FLOORS[2], 12.5], tree: trees++ }) - 1;
 
   // SPHINCS signs each message with a random leaf of the lowest floor. The light goes up from it to the last root, the public key.
+  // Then the parts of the signature leave the trees and line up on a plate.
   class Hypertree extends Scene {
-    fit = [31, 30.5];
-    rest = 3.4;
-    camera = { ...ISOMETRIC, yaw: 0.36, target: [0, 6.3, 0], reach: 21, ground: 0, seam: 0.03 };
+    fit = [31, 32];
+    rest = 4.4;
+    camera = { ...ISOMETRIC, yaw: 0.36, target: [0, 5.5, 0], reach: 21, ground: 0, seam: 0.03 };
     PACE = 0.26;
-    HALF = { leaf: [0.83, 0.13, 0.83], node: [0.27, 0.27, 0.27], root: [0.36, 0.36, 0.36] };
+    HALF = { leaf: [0.83, 0.13, 0.83], node: [0.27, 0.27, 0.27], root: [0.36, 0.36, 0.36], plate: [6.3, 0.13, 0.9] };
     PATHS = HYPERTREE.flatMap(({ kind, at }, id) => (kind === 'leaf' && at[1] === FLOORS[2] ? [this.climb(id)] : []));
     // The paths near the middle of the figure.
     SEEN = this.PATHS.filter(([leaf]) => {
@@ -1403,10 +1405,40 @@
       return id === undefined ? [] : [id, ...this.climb(HYPERTREE[id].parent)];
     }
 
+    // Each floor adds three parts to the signature: the leaf with its one-time signature, and the two neighbors that lead from it to
+    // the root.
     sign(t, paths = this.SEEN) {
-      this.path = paths[Math.floor(noise(this.count++) * paths.length)];
+      const path = paths[Math.floor(noise(this.count++) * paths.length)];
+      const beside = (id) => HYPERTREE.findIndex(({ parent }, other) => other !== id && parent === HYPERTREE[id].parent);
+      this.old = this.shares?.map((share, k) => [this.signature[k], share]);
+      this.shares = undefined;
+      this.signature = [0, 3, 6].flatMap((i) => [path[i], beside(path[i]), beside(path[i + 1])]);
+      this.path = path;
       this.start = t;
       this.until = t + this.rest;
+    }
+
+    // A one-time key is a set of hash chains, and the signed value says where to stop on each of them.
+    chains(frame, id, [x, y, z], size, tone, rise = 1) {
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([i, j], k) => {
+        const half = (0.18 + 0.38 * noise(4 * id + k)) * size * rise;
+        frame.box([x + 0.44 * i * size, y + half, z + 0.44 * j * size], [0.2 * size, half, 0.2 * size], tone);
+      });
+    }
+
+    // One of the parts, on its way from the tree to the plate.
+    part(frame, k, id, share, size = 1) {
+      const kind = k % 3;
+      const [side, half] = this.HALF.leaf;
+      const place = add(this.places[PLATE], [1.25 * (k - 4) + 0.5 * (Math.floor(k / 3) - 1), kind === 2 ? 0.5 : 2 * half, 0]);
+      const at = add(blend(this.places[id], place, share), [0, 9 * share * (1 - share), 0]);
+      if (kind === 2) {
+        frame.ball(at, mix(0.27, 0.37, share) * size, 0.5);
+        return;
+      }
+      const scale = mix(1, 0.7, share) * size;
+      frame.box(at, [side * scale, half * size, side * scale], kind ? 0.5 : 0.72);
+      if (!kind) this.chains(frame, id, add(at, [0, half, 0]), scale, 1);
     }
 
     // Signs another message each time that the figure moves by a quarter of the screen.
@@ -1419,7 +1451,13 @@
     draw(frame, t) {
       const { path, start, warm, pops, floats, PACE, HALF, hover } = this;
       const way = (t - start) / PACE;
-      const goal = HYPERTREE.map((_, id) => (path.indexOf(id) >= 0 && way >= path.indexOf(id) ? 1 : hover?.id === id ? 0.35 : 0));
+      const { signature, old } = this;
+      const goal = HYPERTREE.map((_, id) => {
+        const [step, part] = [path.indexOf(id), signature.indexOf(id)];
+        if (step >= 0 && way >= step) return 1;
+        if (step < 0 && part >= 0 && way >= part + 1) return 0.5;
+        return hover?.id === id ? 0.35 : 0;
+      });
       if (this.clock === undefined) warm.set(goal);
       this.clock = t;
       goal.forEach((x, id) => {
@@ -1432,13 +1470,15 @@
       this.places = HYPERTREE.map(({ at: [x, y, z], tree }) => [x, y + floats.now[tree], z]);
       const ends = this.places.map((at, id) => {
         const { kind } = HYPERTREE[id];
-        const tone = mix(kind === 'leaf' ? 0.05 : 0.14, 1, clamp(warm.now[id]));
-        if (kind !== 'leaf') return [at, HALF[kind][0] * (1 + pops.now[id]), tone];
-        frame.box(at, HALF.leaf, tone);
+        const tone = mix(kind === 'leaf' || kind === 'plate' ? 0.05 : 0.14, 1, clamp(warm.now[id]));
+        if (kind === 'node' || kind === 'root') return [at, HALF[kind][0] * (1 + pops.now[id]), tone];
+        frame.box(at, HALF[kind], Math.min(tone, 0.72));
+        const rise = (warm.now[id] - 0.55) / 0.45 + pops.now[id];
+        if (rise > 0) this.chains(frame, id, add(at, [0, HALF.leaf[1], 0]), 1, tone, rise);
         return [at, 0, tone];
       });
       HYPERTREE.forEach(({ kind, parent }, id) => {
-        if (kind !== 'leaf') frame.ball(...ends[id]);
+        if (ends[id][1]) frame.ball(...ends[id]);
         if (parent === undefined) return;
         // The bars stand on the upper side of the leaves, or hang from the lower one.
         const [from, to] = kind === 'root' ? [parent, id] : [id, parent];
@@ -1451,6 +1491,13 @@
         const [from, to] = [path[last], path[last + 1]].map((id) => this.places[id]);
         frame.ball(blend(from, to, smooth(way - last)), 0.17, 1);
       }
+
+      const left = 1 - smooth(clamp((t - start) / 0.4));
+      if (left) old?.forEach(([id, share], k) => share && this.part(frame, k, id, share, left));
+      const shares = signature.map((_, k) => smooth(clamp((t - start - path.length * PACE - 0.08 * k) / 0.8)));
+      shares.forEach((share, k) => share && this.part(frame, k, signature[k], share));
+      if (this.shares?.some((share, k) => share < 1 && shares[k] === 1)) floats.velocity[HYPERTREE[PLATE].tree] -= 0.7;
+      this.shares = shares;
     }
 
     find(pointer) {
@@ -1465,7 +1512,7 @@
       if (last) {
         const speed = Math.min(Math.hypot(pointer.x - last[0], pointer.y - last[1]) * pointer.camera.unit, 2);
         places.forEach((at, id) => {
-          if (HYPERTREE[id].kind !== 'node') return;
+          if (HYPERTREE[id].kind !== 'node' && id !== PLATE) return;
           floats.velocity[HYPERTREE[id].tree] -= 0.6 * speed * Math.exp(-((pointer.to(at) * pointer.camera.unit) ** 2) / 5);
         });
       }
@@ -1476,11 +1523,11 @@
       this.last = undefined;
     }
 
-    // Signs with a leaf below the part that the visitor presses.
+    // Signs with a leaf below the part that the visitor presses, or with any leaf when it is the plate.
     press(pointer, handle, t) {
       if (!handle) return;
       this.floats.velocity[HYPERTREE[handle.id].tree] -= 3;
-      this.sign(t, this.PATHS.filter((path) => path.includes(handle.id)));
+      this.sign(t, handle.id === PLATE ? this.SEEN : this.PATHS.filter((path) => path.includes(handle.id)));
     }
   }
 
