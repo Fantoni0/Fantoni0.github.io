@@ -609,7 +609,7 @@ p + p,
   margin-top: 1rem;
 }
 
-.work .when + p {
+.work h3 + p {
   margin-top: 0.75rem;
 }
 
