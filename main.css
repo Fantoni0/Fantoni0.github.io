@@ -420,6 +420,17 @@ html:not(.figures) .hint,
   display: none;
 }
 
+.quip {
+  margin-top: 1rem;
+  color: var(--soft);
+  text-wrap: balance;
+}
+
+/* Narrow screens break the line at the comma. */
+.quip span {
+  display: inline-block;
+}
+
 .intro .links {
   margin-top: 1.25rem;
 }
@@ -705,7 +716,7 @@ footer h2 {
   }
 
   .hero .stage {
-    height: clamp(17.5rem, 100svh - 27rem, 48rem);
+    height: clamp(15rem, 100svh - 29.5rem, 48rem);
   }
 
   section,
