@@ -1,6 +1,6 @@
 # fantoni0.github.io
 
-The personal page of Antonio M. Larriba, cryptography research engineer. It is live at <https://fantoni0.github.io/>.
+My personal webpage as cryptography research engineer. It is live at <https://fantoni0.github.io/>.
 
 [![A field of lattice points with two basis vectors, below the name of the author](imgs/card.png)](https://fantoni0.github.io/)
 
@@ -8,7 +8,7 @@ The page is plain HTML, CSS and JavaScript, without dependencies, a build step o
 
 ## Figures
 
-Most figures show a piece of cryptography, and visitors can turn them and move their parts.
+Most figures show a piece of cryptography
 
 | Scene | What it shows |
 |---|---|
