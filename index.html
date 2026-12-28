@@ -119,7 +119,7 @@
             <h3>Folding for verifiable inference</h3>
             <p class="when">2025</p>
             <p>A fork of the <a href="https://github.com/privacy-scaling-explorations/sonobe">Sonobe</a> library with a folding scheme for matrix products, the core operation of neural network inference. The goal is to prove that an output comes from a given model.</p>
-            <p>I implemented the matrix folding scheme, and compared Hyrax and Pedersen as commitments for the matrices.</p>
+            <p>I wrote the first version of the matrix folding scheme, and compared Hyrax and Pedersen as commitments for the matrices.</p>
             <p class="links"><a href="https://github.com/NethermindEth/sonobe">Code</a></p>
           </div>
         </article>
@@ -133,7 +133,7 @@
             <h3>LatticeFold in Rust</h3>
             <p class="when">2024</p>
             <p>A proof of concept of LatticeFold, the folding scheme by Dan Boneh and Binyi Chen. It rests on lattice assumptions where earlier schemes need discrete logarithms, so it is a candidate for recursive proofs that resist quantum computers.</p>
-            <p>I wrote tests, and the benchmarks of its linearization, decomposition and folding steps.</p>
+            <p>I added the BabyBear ring, fixed the folding prover for small fields such as Goldilocks, and wrote folding tests and the benchmarks of every step.</p>
             <p class="links"><a href="https://eprint.iacr.org/2024/257">Paper</a> <a href="https://github.com/NethermindEth/latticefold">Code</a></p>
           </div>
         </article>
@@ -163,6 +163,7 @@
             <p class="when">2020 to 2026</p>
             <p>Six years on one question: whom do we have to trust to count a vote? The <a href="https://doi.org/10.1016/j.cose.2020.101940">first scheme</a> needs two authorities that never share information. The <a href="https://doi.org/10.15388/20-INFOR440">second</a> makes the political parties partners in the election, on a public blockchain.</p>
             <p><a href="https://doi.org/10.15388/22-INFOR503">SUVS</a> splits each vote among those parties instead of encrypting it. Unless they all collude, no computer can recover it. The most recent, <a href="https://doi.org/10.15388/25-INFOR616">DiReCT</a>, identifies who is at fault when a voter is blocked or a ballot is refused.</p>
+            <p>I am first author of three of these four papers, and implemented the two-authority scheme in <a href="https://github.com/Fantoni0/svs">Solidity</a>.</p>
           </div>
         </article>
       </div>
