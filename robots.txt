@@ -1,4 +1,5 @@
 # www.robotstxt.org/
 
 User-agent: *
+Allow: /doc/cv.pdf
 Disallow: /doc/
