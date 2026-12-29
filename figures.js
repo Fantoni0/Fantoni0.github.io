@@ -2,12 +2,8 @@
 (function () {
   'use strict';
 
-  const root = document.documentElement;
   const { studio } = window;
-  if (!studio) {
-    root.classList.add('stills');
-    return;
-  }
+  if (!studio?.scenes) return;
   const { Springs, math: { clamp, mix, add, dot, distance, bend, pull } } = studio;
 
   // What the visitor points at. Its place is measured in pixels of the canvas.
@@ -73,9 +69,13 @@
     <path class="pause" d="M16 15h4v14h-4zM24 15h4v14h-4z"/><path class="go" d="M18 14.5v15L30 22z"/>
   </svg>`;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const phone = matchMedia('(max-width: 799px) and (pointer: coarse)');
+  // On phones, let the visitor start the main figure with its timeline.
+  const autoplay = (scene) => !reduced.matches && !(scene.timeline && phone.matches);
+  const figures = [];
   let detail = 1;
 
-  const figures = [...document.querySelectorAll('[data-scene]')].map((stage) => {
+  function createFigure(stage) {
     const canvas = document.createElement('canvas');
     const label = stage.querySelector('img')?.alt;
     if (label) {
@@ -87,6 +87,7 @@
     stage.prepend(canvas);
     const backdrop = stage.classList.contains('backdrop');
     const scene = studio.scenes[stage.dataset.scene]();
+    const start = autoplay(scene);
     return {
       stage,
       canvas,
@@ -94,9 +95,9 @@
       context: canvas.getContext('2d'),
       labels: [...stage.querySelectorAll('.tag')],
       backdrop,
-      time: reduced.matches ? scene.rest : scene.first,
-      playing: !reduced.matches && !backdrop,
-      pace: new Springs([Number(!reduced.matches)], 9, 0.95),
+      time: start ? scene.first : scene.rest,
+      playing: start && !backdrop,
+      pace: new Springs([Number(start)], 9, 0.95),
       turn: { value: 0, speed: 0, range: [-scene.turn, scene.turn] },
       tilt: { value: 0, speed: 0, range: scene.tilt },
       // Small turns that follow the pointer, and the place of the figure on the screen.
@@ -104,7 +105,7 @@
       visible: false,
       calm: 0,
     };
-  });
+  }
 
   function view({ scene, canvas, turn, tilt, lean, time }) {
     const camera = { ...scene.camera };
@@ -140,8 +141,9 @@
 
     const state = [camera.yaw, camera.pitch, camera.unit, canvas.width, canvas.height, ...figure.colors.ink].join();
     if (state === figure.state && frame.equals(figure.frame)) return false;
+    if (!studio.render(context, frame, camera, figure.colors)) return false;
+    if (!figure.camera) figure.stage.classList.add('ready');
     Object.assign(figure, { frame, camera, state });
-    studio.render(context, frame, camera, figure.colors);
     return true;
   }
 
@@ -262,7 +264,8 @@
 
   function setPlaying(figure, value) {
     figure.playing = value;
-    figure.button?.setAttribute('aria-pressed', String(!value));
+    figure.button.setAttribute('aria-label', `${value ? 'Pause' : 'Play'} the ${figure.scene.name} animation`);
+    figure.button.classList.toggle('playing', value);
     if (!value) {
       figure.scene.until = 0;
       if (detail < 1 && !figures.some((other) => other.visible && other.playing)) refine(1);
@@ -275,7 +278,6 @@
     const { stage, scene } = figure;
     const button = document.createElement('button');
     Object.assign(button, { type: 'button', className: 'play', innerHTML: CONTROL });
-    button.setAttribute('aria-label', `Pause the ${scene.name}`);
     button.addEventListener('click', () => setPlaying(figure, !figure.playing));
     if (scene.timeline) addTimeline(figure, button);
     else stage.append(button);
@@ -332,7 +334,13 @@
 
   const watcher = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
-      const figure = figures.find(({ stage }) => stage === target);
+      let figure = figures.find(({ stage }) => stage === target);
+      if (!figure) {
+        if (!isIntersecting) continue;
+        figure = createFigure(target);
+        figures.push(figure);
+        connect(figure);
+      }
       figure.visible = isIntersecting;
       figure.stale = true;
     }
@@ -351,10 +359,9 @@
     }
   });
 
-  for (const figure of figures) {
-    const { canvas, stage, scene, turn, tilt, lean } = figure;
+  function connect(figure) {
+    const { canvas, scene, turn, tilt, lean } = figure;
     if (!figure.backdrop) addControl(figure);
-    watcher.observe(stage);
     try {
       sizes.observe(canvas, { box: 'device-pixel-content-box' });
     } catch {
@@ -434,6 +441,9 @@
     }, { passive: false });
   }
 
+  document.documentElement.classList.add('figures');
+  document.querySelectorAll('[data-scene]').forEach((stage) => watcher.observe(stage));
+
   // Not every browser reports a change of the screen scale as a change of size.
   function watchRatio() {
     matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener('change', () => {
@@ -456,7 +466,7 @@
     schedule();
   }, { passive: true });
 
-  reduced.addEventListener('change', () => figures.forEach((figure) => figure.button && setPlaying(figure, !reduced.matches)));
+  reduced.addEventListener('change', () => figures.forEach((figure) => figure.button && setPlaying(figure, autoplay(figure.scene))));
 
   document.addEventListener('themechange', () => figures.forEach(repaint));
   studio.restored = () => figures.forEach(repaint);

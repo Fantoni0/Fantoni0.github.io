@@ -861,7 +861,7 @@
 
   // `unit` is the size of a pixel in the scene, measured at the target of the camera.
   function render(context, frame, camera, { ink, dark }) {
-    if (gl.isContextLost()) return;
+    if (gl.isContextLost()) return false;
     const { width, height } = context.canvas;
     const { target, distance = 40, reach = 0, fog = CLEAR, ground, offset, lattice, seam = 0 } = camera;
     const multisampled = reserve(width, height);
@@ -935,6 +935,7 @@
     drawQuad('screen', { ink, opposite: Array(3).fill(dark ? 0 : 1) });
     context.globalCompositeOperation = 'copy';
     context.drawImage(source, 0, source.height - height, width, height, 0, 0, width, height);
+    return true;
   }
 
   // Position on the canvas, in pixels, of a point of the scene.
