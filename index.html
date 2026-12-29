@@ -7,14 +7,14 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <title>Antonio M. Larriba | Cryptography Research Engineer</title>
-  <meta name="description" content="Antonio M. Larriba, cryptography research engineer at Nethermind. Zero-knowledge proofs, privacy protocols, electronic voting and post-quantum security, from the paper to the code.">
+  <meta name="description" content="Antonio M. Larriba, cryptography research engineer at Nethermind. Research and implementations in zero-knowledge proofs, privacy protocols and post-quantum cryptography.">
   <meta name="author" content="Antonio M. Larriba">
   <link rel="canonical" href="https://fantoni0.github.io/">
 
   <meta property="og:title" content="Antonio M. Larriba | Cryptography Research Engineer">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fantoni0.github.io/">
-  <meta property="og:description" content="Zero-knowledge proofs, privacy protocols, electronic voting and post-quantum security, from the paper to the code.">
+  <meta property="og:description" content="I turn cryptographic research into working code. I work on zero-knowledge proofs and privacy protocols, with a particular interest in post-quantum cryptography.">
   <meta property="og:image" content="https://fantoni0.github.io/imgs/card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -43,6 +43,7 @@
     "jobTitle": "Cryptography Research Engineer",
     "worksFor": { "@type": "Organization", "name": "Nethermind" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universitat Politècnica de València" },
+    "award": "Extraordinary Doctoral Thesis Award, Universitat Politècnica de València, 2026",
     "url": "https://fantoni0.github.io/",
     "image": "https://fantoni0.github.io/imgs/me.jpeg",
     "sameAs": [
@@ -63,6 +64,7 @@
     <a class="mark" href="#top">AML</a>
     <nav aria-label="Main">
       <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
       <a href="#papers">Papers</a>
       <a href="doc/cv.pdf">CV</a>
     </nav>
@@ -74,14 +76,14 @@
       <div class="intro">
         <h1>Antonio M. Larriba</h1>
         <p class="role">PhD in cryptography. Research Engineer at Nethermind.</p>
-        <p class="lede">I sit between research and engineering. I love turning privacy protocols into code. <br>Now I also guide AI agents, opinionatedly, through the new post-quantum and AI era.</p>
+        <p class="lede">I love turning cryptographic research into working code. <br>I work on zero-knowledge proofs and privacy protocols. I'm particularly interested in post-quantum cryptography and the evolving capabilities of AI-enhanced adversaries.</p>
         <p class="quip"><span>Hashes and lattices may break my brain,</span> <span>but Shor will never hurt them.</span></p>
         <p class="links">
           <a href="https://github.com/Fantoni0" rel="me">GitHub</a>
           <a href="https://scholar.google.es/citations?user=bKQXy50AAAAJ" rel="me">Scholar</a>
           <a href="https://www.linkedin.com/in/antoniomlarribaflor/" rel="me">LinkedIn</a>
           <a href="https://www.researchgate.net/profile/Antonio-Larriba" rel="me">ResearchGate</a>
-          <a href="#contact">Email</a>
+          <a href="mailto:antoniomlf@protonmail.com">Email</a>
         </p>
       </div>
       <figure>
@@ -104,22 +106,9 @@
           </figure>
           <div class="body">
             <h3>Stellar Private Payments</h3>
-            <p>A shielded pool for the Stellar network. Inside the pool, amounts and counterparties stay hidden. Each transaction still proves that its user is on the allow list and not on the block list.</p>
-            <p>As the tech lead, I worked across the stack: the Circom circuits, the Soroban contracts, the WASM client that proves in the browser, selective disclosure and viewing keys. It is a developer preview on the Stellar testnet and open source.</p>
-            <p class="links"><a href="https://www.nethermind.io/blog/stellar-private-payments-confidential-and-compliant-transfers-on-public-rails">Article</a> <a href="https://github.com/NethermindEth/stellar-private-payments">Code</a> <a href="https://nethermindeth.github.io/stellar-private-payments/">Demo</a> <a href="https://www.youtube.com/watch?v=aR8gxnue4V4&amp;t=1190s">Talk</a></p>
-          </div>
-        </article>
-        <article class="work">
-          <figure>
-            <div class="stage" data-scene="matrices">
-              <img src="imgs/matrices.svg" width="720" height="540" loading="lazy" alt="A grid of columns floats above another one and lands on it, and the two become one.">
-            </div>
-          </figure>
-          <div class="body">
-            <h3>Verifiable AI</h3>
-            <p>I worked on two ways to prove that an output comes from a given model. The strong one proves the inference itself, starting with a folding scheme for its matrix products. The fast one proves that a text carries the model's watermark, without revealing the watermark. The proof of concept takes under half a second per text.</p>
-            <p>I co-designed the zero-knowledge watermarking scheme, and wrote the proof of concept and the article. I also implemented the first version of the folding scheme, in a fork of <a href="https://github.com/privacy-scaling-explorations/sonobe">Sonobe</a>, and compared Hyrax and Pedersen as commitments for the matrices.</p>
-            <p class="links"><a href="https://www.nethermind.io/blog/proving-ai-authorship-without-revealing-the-watermark">Watermarking article</a> <a href="https://github.com/NethermindEth/sonobe">Folding code</a></p>
+            <p>As tech lead, I helped build an open-source shielded pool for Stellar. The developer preview runs on Stellar testnet. Each transfer hides the amount and counterparties while proving that the user is on the allow list and not on the block list.</p>
+            <p>I worked on the Circom circuits, Soroban contracts and WebAssembly client that generates proofs in the browser. My contributions include the <a href="https://github.com/NethermindEth/stellar-private-payments/pull/735">key ownership circuit and tests</a>, selective disclosure and viewing keys.</p>
+            <p class="links"><a href="https://www.nethermind.io/blog/stellar-private-payments-confidential-and-compliant-transfers-on-public-rails">Article</a> <a href="https://github.com/NethermindEth/stellar-private-payments" aria-label="Code for Stellar Private Payments">Code</a> <a href="https://nethermindeth.github.io/stellar-private-payments/">Demo</a> <a href="https://www.youtube.com/watch?v=aR8gxnue4V4&amp;t=1190s">Talk</a></p>
           </div>
         </article>
         <article class="work">
@@ -130,9 +119,9 @@
           </figure>
           <div class="body">
             <h3>LatticeFold</h3>
-            <p>A proof of concept in Rust of LatticeFold, the folding scheme by Dan Boneh and Binyi Chen. It rests on lattice assumptions where earlier schemes need discrete logarithms, so it is a candidate for recursive proofs that resist quantum computers.</p>
-            <p>I added the BabyBear ring, worked on the folding prover for small fields such as Goldilocks, and wrote folding tests and the benchmarks of every step.</p>
-            <p class="links"><a href="https://eprint.iacr.org/2024/257">Paper</a> <a href="https://github.com/NethermindEth/latticefold">Code</a></p>
+            <p>I contributed to a Rust implementation of LatticeFold, a folding scheme by Dan Boneh and Binyi Chen. Its use of lattices makes it a candidate for post-quantum recursive proofs.</p>
+            <p>I added the BabyBear ring, worked on the folding prover for small fields such as Goldilocks, and wrote tests and <a href="https://github.com/NethermindEth/latticefold/pull/51">benchmarks for each step of folding</a>.</p>
+            <p class="links"><a href="https://eprint.iacr.org/2024/257" aria-label="Paper by Boneh and Chen on LatticeFold">Paper</a> <a href="https://github.com/NethermindEth/latticefold" aria-label="Code for LatticeFold">Code</a></p>
           </div>
         </article>
         <article class="work">
@@ -143,9 +132,22 @@
           </figure>
           <div class="body">
             <h3>Anonymous access</h3>
-            <p>Three protocols that share the power to grant anonymous access among competing authorities. No subset of them can forge or alter an access token, and two of the protocols resist quantum computers.</p>
-            <p>I designed them with Damián López, and wrote the proof of concept.</p>
-            <p class="links"><a href="https://doi.org/10.1109/TIFS.2022.3226561">Paper</a> <a href="https://github.com/Fantoni0/ara2">Code</a></p>
+            <p>Damián López and I designed three protocols that let competing authorities jointly grant anonymous access. No proper subset of the authorities can forge or alter an access token.</p>
+            <p>We designed two of the protocols for post-quantum security. I wrote the proof of concept.</p>
+            <p class="links"><a href="https://doi.org/10.1109/TIFS.2022.3226561" aria-label="Paper on granting anonymous access">Paper</a> <a href="https://github.com/Fantoni0/ara2" aria-label="Code for anonymous access">Code</a></p>
+          </div>
+        </article>
+        <article class="work">
+          <figure>
+            <div class="stage" data-scene="matrices">
+              <img src="imgs/matrices.svg" width="720" height="540" loading="lazy" alt="A grid of columns floats above another one and lands on it, and the two become one.">
+            </div>
+          </figure>
+          <div class="body">
+            <h3>Verifiable AI</h3>
+            <p>I co-designed a zero-knowledge scheme to prove that a text carries a model's watermark without revealing the watermark. I wrote the proof of concept and the article. In our benchmarks, proving and verifying took 305–455 ms for 2,048–4,096 tokens on a Ryzen 7 3700X.</p>
+            <p>To explore proving the inference itself, I implemented the first version of a <a href="https://github.com/NethermindEth/sonobe/pull/2">folding scheme for matrix products</a> in a fork of <a href="https://github.com/ethereum/sonobe">Sonobe</a> and <a href="https://github.com/NethermindEth/sonobe/pull/18">benchmarked Hyrax and Pedersen commitments</a>.</p>
+            <p class="links"><a href="https://www.nethermind.io/blog/proving-ai-authorship-without-revealing-the-watermark">Watermarking article</a> <a href="https://github.com/NethermindEth/sonobe">Folding code</a></p>
           </div>
         </article>
         <article class="work">
@@ -171,13 +173,13 @@
       <div class="entry">
         <p class="when">Since 2023</p>
         <div class="body">
-          <p>I am a <strong>Cryptography Research Engineer</strong> at <a href="https://www.nethermind.com/">Nethermind</a>. I design and implement zero-knowledge protocols, from the circuit to the contract that verifies it, and I <a href="https://www.nethermind.io/authors/antonio-larriba">write about how they work</a>.</p>
+          <p>I am a <strong>Cryptography Research Engineer</strong> at <a href="https://www.nethermind.io/">Nethermind</a>. I design and implement zero-knowledge protocols, from the circuit to the contract that verifies it, and I <a href="https://www.nethermind.io/authors/antonio-larriba">write about how they work</a>.</p>
         </div>
       </div>
       <div class="entry">
         <p class="when">2021 to 2023</p>
         <div class="body">
-          <p>I was <strong>Head of Research</strong> at Advanced Blockchain and Composable Finance. I managed a small team of researchers and developers, and we designed bridges between blockchains.</p>
+          <p>As <strong>Head of Research</strong> at Advanced Blockchain and Composable Finance, I led a small team of researchers and developers designing bridges between blockchains. I also researched zero-knowledge protocols for decentralized finance.</p>
         </div>
       </div>
       <div class="entry">
@@ -190,6 +192,7 @@
         <p class="when">2017 to 2023</p>
         <div class="body">
           <p>I was a <strong>predoctoral researcher</strong> at the <a href="https://www.upv.es/">Universitat Politècnica de València</a>. I started in the PRHLT group with neural machine translation, and moved to cryptography in 2019 with the <a href="https://alfa.webs.upv.es/">ALFA</a> group. There I worked on electronic voting and anonymous access, and supervised four bachelor's and master's theses.</p>
+          <p>My thesis, <cite>Distributed Cryptographic Protocols</cite>, received the university's <strong>Extraordinary Doctoral Thesis Award</strong> in 2026.</p>
         </div>
       </div>
     </section>
@@ -205,42 +208,42 @@
             <span class="when">2026</span>
             <div class="body">
               <h4>DiReCT Voting: Dispute Resolution with Cast Timeliness</h4>
-              <p>Jose Luis Martin-Navarro, <strong>Antonio M. Larriba</strong>, Damián López. <cite>Informatica</cite> 37(2), 349–382. <span class="links"><a href="https://doi.org/10.15388/25-INFOR616">Paper</a></span></p>
+              <p>Jose Luis Martin-Navarro, <strong>Antonio M. Larriba</strong>, Damián López. <cite>Informatica</cite> 37(2), 349–382. <span class="links"><a href="https://doi.org/10.15388/25-INFOR616" aria-label="Paper for DiReCT Voting">Paper</a></span></p>
             </div>
           </li>
           <li>
             <span class="when">2023</span>
             <div class="body">
               <h4>A Solidity implementation of TAVS</h4>
-              <p><strong>Antonio M. Larriba</strong>, Damián López. <cite>Frontiers in Blockchain</cite> 6, 1105119. <span class="links"><a href="https://doi.org/10.3389/fbloc.2023.1105119">Paper</a> <a href="https://github.com/Fantoni0/svs">Code</a></span></p>
+              <p><strong>Antonio M. Larriba</strong>, Damián López. <cite>Frontiers in Blockchain</cite> 6, 1105119. <span class="links"><a href="https://doi.org/10.3389/fbloc.2023.1105119" aria-label="Paper for the Solidity implementation of TAVS">Paper</a> <a href="https://github.com/Fantoni0/svs" aria-label="Code for the Solidity implementation of TAVS">Code</a></span></p>
             </div>
           </li>
           <li>
-            <span class="when">2022</span>
+            <span class="when">2023</span>
             <div class="body">
               <h4>How to Grant Anonymous Access</h4>
-              <p><strong>Antonio M. Larriba</strong>, Damián López. <cite>IEEE Transactions on Information Forensics and Security</cite> 18, 613–625. <span class="links"><a href="https://doi.org/10.1109/TIFS.2022.3226561">Paper</a> <a href="https://www.researchgate.net/publication/366144662_How_to_Grant_Anonymous_Access">Preprint</a> <a href="https://github.com/Fantoni0/ara2">Code</a></span></p>
+              <p><strong>Antonio M. Larriba</strong>, Damián López. <cite>IEEE Transactions on Information Forensics and Security</cite> 18, 613–625. <span class="links"><a href="https://doi.org/10.1109/TIFS.2022.3226561" aria-label="Paper for How to Grant Anonymous Access">Paper</a> <a href="https://www.researchgate.net/publication/366144662_How_to_Grant_Anonymous_Access" aria-label="Preprint of How to Grant Anonymous Access">Preprint</a> <a href="https://github.com/Fantoni0/ara2" aria-label="Code for How to Grant Anonymous Access">Code</a></span></p>
             </div>
           </li>
           <li>
             <span class="when">2022</span>
             <div class="body">
               <h4>SUVS: Secure Unencrypted Voting Scheme</h4>
-              <p><strong>Antonio M. Larriba</strong>, Damián López. <cite>Informatica</cite> 33(4), 749–769. <span class="links"><a href="https://doi.org/10.15388/22-INFOR503">Paper</a></span></p>
+              <p><strong>Antonio M. Larriba</strong>, Damián López. <cite>Informatica</cite> 33(4), 749–769. <span class="links"><a href="https://doi.org/10.15388/22-INFOR503" aria-label="Paper for SUVS">Paper</a></span></p>
             </div>
           </li>
           <li>
             <span class="when">2021</span>
             <div class="body">
               <h4>Distributed Trust, a Blockchain Election Scheme</h4>
-              <p><strong>Antonio M. Larriba</strong>, Aleix Cerdà i Cucó, José M. Sempere, Damián López. <cite>Informatica</cite> 32(2), 321–355. <span class="links"><a href="https://doi.org/10.15388/20-INFOR440">Paper</a> <a href="https://github.com/Fantoni0/RingCTPerformance">Code</a></span></p>
+              <p><strong>Antonio M. Larriba</strong>, Aleix Cerdà i Cucó, José M. Sempere, Damián López. <cite>Informatica</cite> 32(2), 321–355. <span class="links"><a href="https://doi.org/10.15388/20-INFOR440" aria-label="Paper for Distributed Trust">Paper</a> <a href="https://github.com/Fantoni0/RingCTPerformance" aria-label="Code for Distributed Trust">Code</a></span></p>
             </div>
           </li>
           <li>
             <span class="when">2020</span>
             <div class="body">
               <h4>A two authorities electronic vote scheme</h4>
-              <p><strong>Antonio M. Larriba</strong>, José M. Sempere, Damián López. <cite>Computers &amp; Security</cite> 97, 101940. <span class="links"><a href="https://doi.org/10.1016/j.cose.2020.101940">Paper</a> <a href="https://www.researchgate.net/publication/342431273_A_two_authorities_electronic_vote_scheme">Preprint</a></span></p>
+              <p><strong>Antonio M. Larriba</strong>, José M. Sempere, Damián López. <cite>Computers &amp; Security</cite> 97, 101940. <span class="links"><a href="https://doi.org/10.1016/j.cose.2020.101940" aria-label="Paper for the two-authority voting scheme">Paper</a> <a href="https://www.researchgate.net/publication/342431273_A_two_authorities_electronic_vote_scheme" aria-label="Preprint of the two-authority voting scheme">Preprint</a></span></p>
             </div>
           </li>
         </ol>
@@ -252,21 +255,21 @@
             <span class="when">2024</span>
             <div class="body">
               <h4><span lang="es">Cómo votar electrónicamente sin una autoridad central: papeletas distribuidas y seguridad por suspicacia</span></h4>
-              <p>José Luis Martín Navarro, <strong>Antonio M. Larriba</strong>, Damián López. <cite>RECSI</cite>, 231–235. <span class="links"><a href="https://dialnet.unirioja.es/servlet/articulo?codigo=10094411">Paper</a></span></p>
+              <p>José Luis Martín Navarro, <strong>Antonio M. Larriba</strong>, Damián López. <cite>RECSI</cite>, 231–235. <span class="links"><a href="https://dialnet.unirioja.es/servlet/articulo?codigo=10094411" aria-label="Paper for distributed ballots and electronic voting">Paper</a></span></p>
             </div>
           </li>
           <li>
             <span class="when">2023</span>
             <div class="body">
               <h4>Study and Automatic Translation of Toki Pona</h4>
-              <p>Pablo Baggetto, Damián López, <strong>Antonio M. Larriba</strong>. <cite>IbPRIA</cite>, 654–664. <span class="links"><a href="https://link.springer.com/chapter/10.1007/978-3-031-36616-1_52">Paper</a></span></p>
+              <p>Pablo Baggetto, Damián López, <strong>Antonio M. Larriba</strong>. <cite>IbPRIA</cite>, 654–664. <span class="links"><a href="https://link.springer.com/chapter/10.1007/978-3-031-36616-1_52" aria-label="Paper for Toki Pona translation">Paper</a></span></p>
             </div>
           </li>
           <li>
             <span class="when">2017</span>
             <div class="body">
               <h4>Stance detection at IberEval 2017: A Biased Representation for a Biased Problem</h4>
-              <p>Diego Aineto García, <strong>Antonio M. Larriba</strong>. <cite>IberEval</cite>. <span class="links"><a href="https://ceur-ws.org/Vol-1881/StanceCat2017_paper_5.pdf">Paper</a></span></p>
+              <p>Diego Aineto García, <strong>Antonio M. Larriba</strong>. <cite>IberEval</cite>. <span class="links"><a href="https://ceur-ws.org/Vol-1881/StanceCat2017_paper_5.pdf" aria-label="Paper for IberEval stance detection">Paper</a></span></p>
             </div>
           </li>
         </ol>
@@ -337,21 +340,21 @@
             <span class="when">2023</span>
             <div class="body">
               <h4>Distributed Cryptographic Protocols</h4>
-              <p>Doctoral thesis, supervised by Damián López Rodríguez and José María Sempere Luna. Universitat Politècnica de València. <span class="links"><a href="https://riunet.upv.es/bitstream/handle/10251/198106/Larriba%20-%20Distributed%20Cryptographic%20Protocols.pdf?sequence=4">Text</a></span></p>
+              <p>Doctoral thesis, supervised by Damián López Rodríguez and José María Sempere Luna. Universitat Politècnica de València. <span class="links"><a href="https://riunet.upv.es/bitstream/handle/10251/198106/Larriba%20-%20Distributed%20Cryptographic%20Protocols.pdf?sequence=4" aria-label="Text of Distributed Cryptographic Protocols">Text</a></span></p>
             </div>
           </li>
           <li>
             <span class="when">2017</span>
             <div class="body">
               <h4>Character-based Neural Machine Translation</h4>
-              <p>Master's thesis, supervised by Francisco Casacuberta Nolla and <a href="https://lvapeab.github.io/">Álvaro Peris Abril</a>. Universitat Politècnica de València. <span class="links"><a href="https://riunet.upv.es/handle/10251/89965">Text</a></span></p>
+              <p>Master's thesis, supervised by Francisco Casacuberta Nolla and <a href="https://lvapeab.github.io/">Álvaro Peris Abril</a>. Universitat Politècnica de València. <span class="links"><a href="https://riunet.upv.es/handle/10251/89965" aria-label="Text of character-based neural machine translation">Text</a></span></p>
             </div>
           </li>
           <li>
             <span class="when">2016</span>
             <div class="body">
               <h4>Design, implementation and evaluation of update mechanism for distributed system based on passive replication</h4>
-              <p>Bachelor's thesis, supervised by <a href="https://dialnet.unirioja.es/servlet/autor?codigo=571740">Francisco Daniel Muñoz Escoí</a>. Universitat Politècnica de València. <span class="links"><a href="https://riunet.upv.es/handle/10251/68601">Text</a> <a href="https://github.com/Fantoni0/Proyecto">Code</a></span></p>
+              <p>Bachelor's thesis, supervised by <a href="https://dialnet.unirioja.es/servlet/autor?codigo=571740">Francisco Daniel Muñoz Escoí</a>. Universitat Politècnica de València. <span class="links"><a href="https://riunet.upv.es/handle/10251/68601" aria-label="Text of distributed system updates">Text</a> <a href="https://github.com/Fantoni0/Proyecto" aria-label="Code for distributed system updates">Code</a></span></p>
             </div>
           </li>
         </ol>
@@ -363,28 +366,28 @@
             <span class="when">2023</span>
             <div class="body">
               <h4><span lang="es">Interfaz web 3.0 para un protocolo de voto electrónico desplegado en blockchain</span></h4>
-              <p>Héctor González Campos. Master's thesis. <span class="links"><a href="https://riunet.upv.es/bitstream/handle/10251/198269/Gonzalez%20-%20Interfaz%20web%2030%20para%20un%20protocolo%20de%20voto%20electronico%20desplegado%20en%20blockchain.pdf?sequence=1&amp;isAllowed=y">Text</a></span></p>
+              <p>Héctor González Campos. Master's thesis. <span class="links"><a href="https://riunet.upv.es/bitstream/handle/10251/198269/Gonzalez%20-%20Interfaz%20web%2030%20para%20un%20protocolo%20de%20voto%20electronico%20desplegado%20en%20blockchain.pdf?sequence=1&amp;isAllowed=y" aria-label="Text of Héctor González Campos’s thesis">Text</a></span></p>
             </div>
           </li>
           <li>
             <span class="when">2023</span>
             <div class="body">
               <h4><span lang="es">Implementación distribuida de un protocolo de voto electrónico</span></h4>
-              <p>Óscar Roselló Ibáñez. Bachelor's thesis. <span class="links"><a href="https://riunet.upv.es/bitstream/handle/10251/197197/Rosello%20-%20Implementacion%20distribuida%20de%20un%20protocolo%20de%20voto%20electronico.pdf?sequence=1&amp;isAllowed=y">Text</a></span></p>
+              <p>Óscar Roselló Ibáñez. Bachelor's thesis. <span class="links"><a href="https://riunet.upv.es/bitstream/handle/10251/197197/Rosello%20-%20Implementacion%20distribuida%20de%20un%20protocolo%20de%20voto%20electronico.pdf?sequence=1&amp;isAllowed=y" aria-label="Text of Óscar Roselló Ibáñez’s thesis">Text</a></span></p>
             </div>
           </li>
           <li>
             <span class="when">2022</span>
             <div class="body">
               <h4>Study and automatic translation of a language with limited resources</h4>
-              <p>José Pablo Baggetto Chamero. Bachelor's thesis. <span class="links"><a href="https://riunet.upv.es/bitstream/handle/10251/185062/Baggetto%20-%20Study%20and%20automatic%20translation%20of%20a%20language%20with%20limited%20resources.pdf?sequence=1&amp;isAllowed=y">Text</a></span></p>
+              <p>José Pablo Baggetto Chamero. Bachelor's thesis. <span class="links"><a href="https://riunet.upv.es/bitstream/handle/10251/185062/Baggetto%20-%20Study%20and%20automatic%20translation%20of%20a%20language%20with%20limited%20resources.pdf?sequence=1&amp;isAllowed=y" aria-label="Text of José Pablo Baggetto Chamero’s thesis">Text</a></span></p>
             </div>
           </li>
           <li>
             <span class="when">2020</span>
             <div class="body">
               <h4>An e-voting scheme based on Blockchain</h4>
-              <p>Aleix Cerdà i Cucó. Bachelor's thesis. <span class="links"><a href="https://riunet.upv.es/bitstream/handle/10251/150385/Cerd%c3%a0%20-%20Un%20sistema%20de%20voto%20electr%c3%b3nico%20basado%20en%20la%20tecnolog%c3%ada%20blockchain.pdf?sequence=1&amp;isAllowed=y">Text</a></span></p>
+              <p>Aleix Cerdà i Cucó. Bachelor's thesis. <span class="links"><a href="https://riunet.upv.es/bitstream/handle/10251/150385/Cerd%c3%a0%20-%20Un%20sistema%20de%20voto%20electr%c3%b3nico%20basado%20en%20la%20tecnolog%c3%ada%20blockchain.pdf?sequence=1&amp;isAllowed=y" aria-label="Text of Aleix Cerdà i Cucó’s thesis">Text</a></span></p>
             </div>
           </li>
         </ol>

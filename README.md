@@ -14,9 +14,9 @@ Most figures show a piece of cryptography
 |---|---|
 | `field` | LLL reduces the basis of a lattice, step by step |
 | `tree` | A new leaf updates its path to the root of a Merkle tree |
-| `matrices` | A folding scheme merges two matrices into one |
 | `sheet` | A sheet folds in half until sixteen panels become one |
 | `token` | An access token exists only while three authorities hold it together |
+| `matrices` | A folding scheme merges two matrices into one |
 | `vote` | A secret-shared vote, recovered only with the points of all the parties |
 | `hypertree` | SPHINCS signs a message, from a random leaf up to the public key |
 | `search` | Many searches run downhill, and few reach the deepest valley |
@@ -26,10 +26,10 @@ Most figures show a piece of cryptography
 
 - `studio.js` is the renderer: shaders, soft shadows and cameras. All the figures share one WebGL2 context.
 - `scenes.js` holds the scenes, and the springs, weights and membranes that move them.
-- `figures.js` connects the scenes to the page: size, controls, pointer and drawing loop. It stops when nothing moves, and lowers the resolution on slow devices.
+- `figures.js` sets up each scene as it approaches the viewport and handles sizing, controls and pointer input. The drawing loop stops when nothing moves and lowers the resolution on slow devices.
 - `theme.js` and `main.js` handle the color theme and the navigation.
 
-Without WebGL2, the SVG pictures in `imgs/` take the place of the figures. Visitors who prefer reduced motion get figures that stay still until they are used.
+The SVG pictures in `imgs/` stand in for the figures if WebGL2 is unavailable or a rendering script fails to load. On phones the lattice starts paused. Visitors who prefer reduced motion get figures that stay still until they are used.
 
 ## Run it locally
 

@@ -324,15 +324,15 @@ canvas {
   transition: opacity var(--quick), transform var(--quick);
 }
 
-[aria-pressed='true'] .pause,
-[aria-pressed='false'] .go {
+.play:not(.playing) .pause,
+.play.playing .go {
   transform: scale(0.4);
   opacity: 0;
 }
 
 /* With a mouse, the control of a figure that moves only shows up when it can be used. */
 @media (hover: hover) {
-  .stage:not(:hover) .play[aria-pressed='false']:not(:focus-visible) {
+  .stage:not(:hover) .play.playing:not(:focus-visible) {
     opacity: 0;
   }
 }
@@ -342,7 +342,7 @@ canvas {
   bottom: 0.25rem;
 }
 
-/* The still pictures replace the figures when WebGL is not available. They are black on a clear background. */
+/* SVGs are black on a clear background. */
 .stage img {
   display: block;
   width: 100%;
@@ -365,8 +365,18 @@ canvas {
   filter: invert(1);
 }
 
-.figures:not(.stills) .stage img {
+/* Wait for the renderer and the viewport. Keep the SVG during the first draw. */
+.preparing .stage img,
+.figures .stage:not(:has(canvas)) img,
+.stage.ready img {
   display: none;
+}
+
+.stage:not(.ready) canvas,
+.stage:not(.ready) .tag,
+.stage:not(.ready) .play,
+.stage:not(.ready) + .timeline {
+  visibility: hidden;
 }
 
 .tag {
@@ -385,10 +395,7 @@ sub {
   font-style: normal;
 }
 
-html:not(.figures) .tag,
-html:not(.figures) .hint,
-.stills .tag,
-.stills .hint {
+.hero:not(:has(.ready)) .hint {
   display: none;
 }
 
@@ -440,7 +447,7 @@ html:not(.figures) .hint,
 }
 
 .hero .stage {
-  height: 15rem;
+  height: clamp(11rem, 48vw, 15rem);
 }
 
 /* The main figure stands on a line with a stop for each step. */
@@ -561,8 +568,7 @@ footer {
   width: fit-content;
 }
 
-html:not(.figures) .backdrop,
-.stills .backdrop {
+html:not(.figures) .backdrop {
   display: none;
 }
 
@@ -571,7 +577,7 @@ html:not(.figures) .backdrop,
 }
 
 /* The link of the menu goes to the title, and leaves most of the figure above. */
-.figures:not(.stills) #papers {
+.figures :is(#experience, #papers) {
   scroll-margin-top: -15rem;
 }
 
@@ -754,7 +760,7 @@ footer h2 {
     margin: -4rem calc(-1 * var(--gutter)) -7rem 35%;
   }
 
-  .figures:not(.stills) #papers {
+  .figures :is(#experience, #papers) {
     scroll-margin-top: -19rem;
   }
 }
@@ -771,7 +777,7 @@ footer h2 {
     mask: linear-gradient(to right, transparent, rgb(0 0 0 / 0.1) 12.5rem, #000 26rem);
   }
 
-  .figures:not(.stills) #papers {
+  .figures :is(#experience, #papers) {
     scroll-margin-top: -4rem;
   }
 }

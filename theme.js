@@ -1,7 +1,12 @@
-// Runs before first paint, so that neither the wrong theme nor the still pictures flash.
+// Apply the saved theme before first paint.
 (function () {
   const root = document.documentElement;
-  if (window.WebGL2RenderingContext) root.classList.add('figures');
+  // Hold lazy SVG requests until the deferred scripts have run, even if one fails to load.
+  if (window.WebGL2RenderingContext) {
+    root.classList.add('preparing');
+    document.addEventListener('DOMContentLoaded', () => root.classList.remove('preparing'));
+  }
+
   const system = matchMedia('(prefers-color-scheme: dark)');
   const notify = () => document.dispatchEvent(new Event('themechange'));
 
